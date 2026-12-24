@@ -54,16 +54,16 @@ export function AmbientBackground() {
         }}
       />
 
-      {/* Dark Mode: Refined Deep Slate-Obsidian #0E1424 + Restrained Pure CSS Gradients */}
+      {/* Dark Mode: Refined Deep Midnight Slate #090D18 + Restrained Pure CSS Gradients */}
       <div
         className="absolute inset-0 hidden dark:block"
         style={{
-          backgroundColor: "#0E1424",
+          backgroundColor: "#090D18",
           backgroundImage: [
-            `radial-gradient(58% 48% at 18% 6%, rgba(${darkPrimary}, 0.18) 0%, rgba(${darkPrimary}, 0.08) 38%, rgba(${darkPrimary}, 0.02) 68%, transparent 100%)`,
-            `radial-gradient(52% 46% at 88% 24%, rgba(139, 92, 246, 0.15) 0%, rgba(167, 139, 250, 0.055) 42%, transparent 76%)`,
-            `radial-gradient(54% 44% at 46% 96%, rgba(16, 185, 129, 0.13) 0%, rgba(6, 182, 212, 0.04) 44%, transparent 78%)`,
-            `radial-gradient(72% 44% at 50% 0%, rgba(148, 163, 184, 0.06) 0%, transparent 65%)`,
+            `radial-gradient(58% 48% at 18% 6%, rgba(${darkPrimary}, 0.16) 0%, rgba(${darkPrimary}, 0.07) 38%, rgba(${darkPrimary}, 0.015) 68%, transparent 100%)`,
+            `radial-gradient(52% 46% at 88% 24%, rgba(139, 92, 246, 0.14) 0%, rgba(167, 139, 250, 0.05) 42%, transparent 76%)`,
+            `radial-gradient(54% 44% at 46% 96%, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.035) 44%, transparent 78%)`,
+            `radial-gradient(72% 44% at 50% 0%, rgba(148, 163, 184, 0.045) 0%, transparent 65%)`,
           ].join(", "),
         }}
       />

@@ -176,10 +176,10 @@ export function FloatingNavbar() {
                           stiffness: 440,
                           damping: 35,
                         }}
-                        className={`liquid-pill-active absolute inset-0 -z-10 rounded-full ${item.lightPillTintClass}`}
+                        className={`liquid-pill-active absolute inset-0 z-0 rounded-full ${item.lightPillTintClass}`}
                       />
                     )}
-                    <span className="flex items-center gap-1.5">
+                    <span className="relative z-10 flex items-center gap-1.5">
                       {item.accentHex && (
                         <span
                           className="h-1.5 w-1.5 rounded-full"
