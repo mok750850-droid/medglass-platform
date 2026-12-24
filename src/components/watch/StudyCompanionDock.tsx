@@ -495,8 +495,8 @@ export function StudyCompanionDock({
                             title="Toggle clinical explanation"
                             className={`flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold transition-colors sm:h-7 sm:w-7 ${
                               isDrawerOpen
-                                ? "border-sky-500/40 bg-sky-500/18 text-sky-700 dark:text-sky-300"
-                                : "border-slate-900/12 bg-white/85 text-slate-600 hover:border-slate-900/25 hover:text-slate-950 dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/14 dark:hover:text-white"
+                                ? "border-[#0D9488]/40 bg-[#0D9488]/16 text-[#0F766E] dark:border-[#2DD4BF]/40 dark:bg-[#2DD4BF]/18 dark:text-[#5EEAD4]"
+                                : "border-slate-900/12 bg-white/85 text-slate-600 hover:border-[#0D9488]/35 hover:text-[#0F766E] dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:border-[#2DD4BF]/35 dark:hover:text-[#5EEAD4]"
                             }`}
                           >
                             ?
@@ -591,7 +591,7 @@ export function StudyCompanionDock({
                             <button
                               type="button"
                               onClick={() => toggleExplanation(question.id)}
-                              className="text-[11.5px] font-semibold text-sky-700 underline-offset-2 hover:underline dark:text-sky-400"
+                              className="text-[11.5px] font-semibold text-[#0D9488] underline-offset-2 transition-colors hover:text-[#0F766E] hover:underline dark:text-[#2DD4BF] dark:hover:text-[#5EEAD4]"
                             >
                               {isDrawerOpen
                                 ? "Hide explanation"
@@ -610,8 +610,8 @@ export function StudyCompanionDock({
                               transition={{ duration: 0.2 }}
                               className="overflow-hidden"
                             >
-                              <div className="mt-3 rounded-xl border border-sky-500/20 bg-sky-500/[0.07] p-3 text-[12.5px] leading-relaxed text-slate-700 dark:border-sky-400/20 dark:bg-sky-500/[0.08] dark:text-slate-200">
-                                <p className="text-[10.5px] font-bold tracking-wider text-sky-700 uppercase dark:text-sky-300">
+                              <div className="mt-3 rounded-xl border border-[#0D9488]/22 bg-[#0D9488]/[0.07] p-3 text-[12.5px] leading-relaxed text-slate-700 dark:border-[#2DD4BF]/22 dark:bg-[#2DD4BF]/[0.08] dark:text-slate-200">
+                                <p className="text-[10.5px] font-bold tracking-wider text-[#0F766E] uppercase dark:text-[#5EEAD4]">
                                   Explanation · Answer{" "}
                                   {String.fromCharCode(
                                     65 + question.correctIndex
@@ -619,7 +619,7 @@ export function StudyCompanionDock({
                                 </p>
                                 <p className="mt-1">{question.explanation}</p>
                                 {question.clinicalPearl && (
-                                  <p className="mt-2 border-t border-sky-500/15 pt-2 text-[12px] font-medium text-slate-800 dark:text-sky-100">
+                                  <p className="mt-2 border-t border-[#0D9488]/18 pt-2 text-[12px] font-medium text-slate-800 dark:border-[#2DD4BF]/18 dark:text-teal-100">
                                     Clinical Pearl: {question.clinicalPearl}
                                   </p>
                                 )}

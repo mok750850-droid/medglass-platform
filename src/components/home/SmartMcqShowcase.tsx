@@ -167,8 +167,8 @@ export function SmartMcqShowcase() {
     <section className="cv-auto mt-20 sm:mt-24">
       <div className="mb-7 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span className="tabular-nums inline-flex items-center gap-1.5 rounded-full border border-amber-600/22 bg-amber-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-amber-800 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
-            <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+          <span className="brand-eyebrow tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
+            <Sparkles className="h-3.5 w-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
             <span>5-Tier Smart MCQ Architecture</span>
           </span>
           <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">

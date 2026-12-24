@@ -30,7 +30,8 @@ export function AmbientBackground() {
     }
   }
 
-  const darkPrimary = activeRgb ?? "56, 189, 248";
+  const darkPrimary = activeRgb ?? "45, 212, 191";
+  const isSubjectContext = Boolean(activeRgb);
 
   return (
     <div
@@ -38,33 +39,35 @@ export function AmbientBackground() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{ contain: "strict" }}
     >
-      {/* Light Mode: Luminous Sunlit Pastel Mesh Wash over #F4F8FF */}
+      {/* Light Mode: Luminous Sunlit Pastel Mesh Wash with Subtle Medical Teal Brand Atmosphere over #F4F8FF */}
       <div
         className="absolute inset-0 dark:hidden"
         style={{
           backgroundColor: "#F4F8FF",
           backgroundImage: [
             activeLightRgb
-              ? `radial-gradient(64% 56% at 14% 8%, rgba(${activeLightRgb}, 0.24) 0%, rgba(125, 211, 252, 0.20) 36%, transparent 72%)`
-              : `radial-gradient(64% 56% at 14% 8%, rgba(125, 211, 252, 0.34) 0%, rgba(125, 211, 252, 0.16) 38%, transparent 74%)`,
-            `radial-gradient(56% 52% at 88% 16%, rgba(167, 139, 250, 0.22) 0%, rgba(167, 139, 250, 0.10) 40%, transparent 74%)`,
-            `radial-gradient(62% 54% at 48% 92%, rgba(94, 234, 212, 0.26) 0%, rgba(94, 234, 212, 0.11) 42%, transparent 78%)`,
-            `radial-gradient(48% 42% at 84% 78%, rgba(125, 211, 252, 0.22) 0%, rgba(167, 139, 250, 0.08) 46%, transparent 78%)`,
+              ? `radial-gradient(64% 56% at 14% 8%, rgba(${activeLightRgb}, 0.24) 0%, rgba(125, 211, 252, 0.18) 36%, transparent 72%)`
+              : `radial-gradient(64% 56% at 14% 8%, rgba(13, 148, 136, 0.14) 0%, rgba(45, 212, 191, 0.12) 34%, transparent 72%)`,
+            `radial-gradient(56% 52% at 88% 16%, rgba(167, 139, 250, 0.18) 0%, rgba(125, 211, 252, 0.10) 40%, transparent 74%)`,
+            `radial-gradient(62% 54% at 48% 92%, rgba(13, 148, 136, 0.12) 0%, rgba(94, 234, 212, 0.14) 42%, transparent 78%)`,
+            `radial-gradient(48% 42% at 84% 78%, rgba(45, 212, 191, 0.14) 0%, rgba(125, 211, 252, 0.08) 46%, transparent 78%)`,
             `radial-gradient(70% 38% at 50% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.14) 54%, transparent 100%)`,
           ].join(", "),
         }}
       />
 
-      {/* Dark Mode: Refined Deep Midnight Slate #090D18 + Restrained Pure CSS Gradients */}
+      {/* Dark Mode: Refined Deep Midnight Slate #090D18 + Restrained Medical Teal / Subject Ambient Glow */}
       <div
         className="absolute inset-0 hidden dark:block"
         style={{
           backgroundColor: "#090D18",
           backgroundImage: [
-            `radial-gradient(58% 48% at 18% 6%, rgba(${darkPrimary}, 0.16) 0%, rgba(${darkPrimary}, 0.07) 38%, rgba(${darkPrimary}, 0.015) 68%, transparent 100%)`,
-            `radial-gradient(52% 46% at 88% 24%, rgba(139, 92, 246, 0.14) 0%, rgba(167, 139, 250, 0.05) 42%, transparent 76%)`,
-            `radial-gradient(54% 44% at 46% 96%, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.035) 44%, transparent 78%)`,
-            `radial-gradient(72% 44% at 50% 0%, rgba(148, 163, 184, 0.045) 0%, transparent 65%)`,
+            isSubjectContext
+              ? `radial-gradient(58% 48% at 18% 6%, rgba(${darkPrimary}, 0.16) 0%, rgba(${darkPrimary}, 0.07) 38%, rgba(${darkPrimary}, 0.015) 68%, transparent 100%)`
+              : `radial-gradient(58% 48% at 18% 6%, rgba(45, 212, 191, 0.13) 0%, rgba(13, 148, 136, 0.055) 40%, rgba(13, 148, 136, 0.012) 68%, transparent 100%)`,
+            `radial-gradient(52% 46% at 88% 24%, rgba(139, 92, 246, 0.11) 0%, rgba(45, 212, 191, 0.045) 44%, transparent 76%)`,
+            `radial-gradient(54% 44% at 46% 96%, rgba(45, 212, 191, 0.10) 0%, rgba(13, 148, 136, 0.035) 44%, transparent 78%)`,
+            `radial-gradient(72% 44% at 50% 0%, rgba(94, 234, 212, 0.04) 0%, transparent 65%)`,
           ].join(", "),
         }}
       />

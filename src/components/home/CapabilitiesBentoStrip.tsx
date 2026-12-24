@@ -9,8 +9,8 @@ export function CapabilitiesBentoStrip() {
     <section className="cv-auto mt-20 sm:mt-24">
       <div className="mb-7 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-600/22 bg-violet-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-violet-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-violet-600 dark:bg-violet-400" />
+          <span className="brand-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
             Platform Capabilities
           </span>
           <h2 className="mt-2.5 font-serif text-3xl tracking-tight text-slate-950 sm:text-4xl dark:text-white">
