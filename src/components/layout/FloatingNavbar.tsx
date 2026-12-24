@@ -46,9 +46,9 @@ const NAV_LIGHT_STYLES: Record<
   { activeText: string; pillTint: string }
 > = {
   home: {
-    activeText: "text-[#0F766E] dark:text-[#5EEAD4]",
+    activeText: "text-[#3730A3] dark:text-[#A5B4FC]",
     pillTint:
-      "ring-1 ring-[#0D9488]/30 dark:ring-[#2DD4BF]/38",
+      "ring-1 ring-[#4338CA]/30 dark:ring-[#818CF8]/40",
   },
   physiology: {
     activeText: "text-violet-700 dark:text-white",
@@ -204,10 +204,10 @@ export function FloatingNavbar() {
               onClick={() => setOptimisticId("home")}
               className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-full py-1 pr-2.5 pl-1.5 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-3"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0D9488]/12 text-[#0D9488] ring-1 ring-[#0D9488]/22 transition-colors group-hover:bg-[#0D9488]/18 dark:bg-[#2DD4BF]/14 dark:text-[#2DD4BF] dark:ring-[#2DD4BF]/28 dark:group-hover:bg-[#2DD4BF]/20">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4338CA]/12 text-[#4338CA] ring-1 ring-[#4338CA]/22 transition-colors group-hover:bg-[#4338CA]/18 dark:bg-[#6366F1]/18 dark:text-[#818CF8] dark:ring-[#818CF8]/30 dark:group-hover:bg-[#6366F1]/24">
                 <BrandMark className="h-5 w-5" />
               </span>
-              <span className="font-serif text-[21px] leading-none tracking-tight text-slate-900 transition-colors group-hover:text-[#0F766E] dark:text-white dark:group-hover:text-[#5EEAD4]">
+              <span className="font-serif text-[21px] leading-none tracking-tight text-slate-900 transition-colors group-hover:text-[#3730A3] dark:text-white dark:group-hover:text-[#A5B4FC]">
                 {BRAND_NAME}
               </span>
             </Link>
@@ -264,10 +264,10 @@ export function FloatingNavbar() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="liquid-chip group flex h-11 w-11 items-center justify-center gap-2 rounded-full text-[13px] font-medium text-slate-700 hover:text-[#0F766E] sm:h-9 sm:w-auto sm:px-3 dark:text-slate-200 dark:hover:text-[#5EEAD4]"
+                className="liquid-chip group flex h-11 w-11 items-center justify-center gap-2 rounded-full text-[13px] font-medium text-slate-700 hover:text-[#3730A3] sm:h-9 sm:w-auto sm:px-3 dark:text-slate-200 dark:hover:text-[#A5B4FC]"
                 aria-label="Search lectures, chapters, and subjects"
               >
-                <Search className="h-4 w-4 transition-colors group-hover:text-[#0D9488] sm:h-3.5 sm:w-3.5 dark:group-hover:text-[#2DD4BF]" />
+                <Search className="h-4 w-4 transition-colors group-hover:text-[#4338CA] sm:h-3.5 sm:w-3.5 dark:group-hover:text-[#818CF8]" />
                 <span className="hidden md:inline">Search...</span>
                 <kbd className="tabular-nums hidden rounded-md border border-slate-900/10 bg-white/70 px-1.5 py-0.5 text-[10.5px] font-semibold tracking-tight text-slate-500 xl:inline dark:border-white/12 dark:bg-white/10 dark:text-slate-300">
                   Ctrl K
@@ -325,7 +325,7 @@ export function FloatingNavbar() {
                       aria-label="Open account menu"
                       className="liquid-chip inline-flex h-9 items-center gap-2 rounded-full pr-3 pl-1 text-xs font-semibold text-slate-800 hover:text-slate-950 dark:text-slate-100 dark:hover:text-white"
                     >
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#0F766E] to-[#0D9488] text-[11px] font-bold text-white shadow-xs dark:from-[#2DD4BF] dark:to-[#14B8A6] dark:text-[#042F2E]">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#3730A3] to-[#4338CA] text-[11px] font-bold text-white shadow-xs dark:from-[#6366F1] dark:to-[#4F46E5] dark:text-white">
                         {initials}
                       </span>
                       <span className="max-w-[92px] truncate">{firstName}</span>
@@ -341,7 +341,7 @@ export function FloatingNavbar() {
                           className="liquid-glass-strong absolute right-0 mt-2.5 w-72 overflow-hidden rounded-[24px] p-3"
                         >
                           <div className="flex items-center gap-3 border-b border-slate-900/8 px-2 pb-3 dark:border-white/10">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0F766E] to-[#0D9488] text-xs font-bold text-white dark:from-[#2DD4BF] dark:to-[#14B8A6] dark:text-[#042F2E]">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3730A3] to-[#4338CA] text-xs font-bold text-white dark:from-[#6366F1] dark:to-[#4F46E5] dark:text-white">
                               {initials}
                             </span>
                             <div className="min-w-0">
@@ -357,13 +357,13 @@ export function FloatingNavbar() {
                           {/* Synced Progress Mini-Summary */}
                           <div className="mt-2.5 rounded-2xl border border-slate-900/8 bg-white/60 p-3 dark:border-white/10 dark:bg-white/[0.04]">
                             <div className="flex items-center justify-between text-[11px] font-semibold">
-                              <span className="inline-flex items-center gap-1.5 text-[#0F766E] dark:text-[#5EEAD4]">
+                              <span className="inline-flex items-center gap-1.5 text-[#3730A3] dark:text-[#A5B4FC]">
                                 <Cloud className="h-3.5 w-3.5" />
                                 {syncStatus === "syncing"
                                   ? "Syncing Progress..."
                                   : "Progress Synced"}
                               </span>
-                              <CheckCircle2 className="h-3.5 w-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
+                              <CheckCircle2 className="h-3.5 w-3.5 text-[#4338CA] dark:text-[#818CF8]" />
                             </div>
                             <div className="tabular-nums mt-2 grid grid-cols-2 gap-2 text-xs">
                               <div className="rounded-xl bg-slate-900/[0.04] px-2.5 py-1.5 dark:bg-white/[0.05]">
@@ -390,7 +390,7 @@ export function FloatingNavbar() {
                               <Link
                                 href="/admin"
                                 onClick={() => setAccountMenuOpen(false)}
-                                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#0F766E] transition-colors hover:bg-[#0D9488]/10 dark:text-[#5EEAD4] dark:hover:bg-[#2DD4BF]/14"
+                                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#3730A3] transition-colors hover:bg-[#4338CA]/10 dark:text-[#A5B4FC] dark:hover:bg-[#6366F1]/16"
                               >
                                 <span className="inline-flex items-center gap-2">
                                   <ShieldCheck className="h-4 w-4" />
@@ -463,7 +463,7 @@ export function FloatingNavbar() {
                         className={`flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                           isActive
                             ? item.id === "home"
-                              ? "bg-[#0D9488]/12 text-[#0F766E] ring-1 ring-[#0D9488]/22 dark:bg-[#2DD4BF]/14 dark:text-[#5EEAD4] dark:ring-[#2DD4BF]/26"
+                              ? "bg-[#4338CA]/12 text-[#3730A3] ring-1 ring-[#4338CA]/22 dark:bg-[#6366F1]/16 dark:text-[#A5B4FC] dark:ring-[#818CF8]/30"
                               : "bg-slate-900/8 text-slate-950 dark:bg-white/12 dark:text-white"
                             : "text-slate-600 hover:bg-slate-900/5 dark:text-slate-300 dark:hover:bg-white/6"
                         }`}
@@ -475,7 +475,7 @@ export function FloatingNavbar() {
                               style={{ backgroundColor: item.accentHex }}
                             />
                           ) : (
-                            <span className="h-2 w-2 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
+                            <span className="h-2 w-2 rounded-full bg-[#4338CA] dark:bg-[#818CF8]" />
                           )}
                           {item.label}
                         </span>
@@ -491,14 +491,14 @@ export function FloatingNavbar() {
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-900/8 bg-white/60 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0F766E] to-[#0D9488] text-xs font-bold text-white dark:from-[#2DD4BF] dark:to-[#14B8A6] dark:text-[#042F2E]">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3730A3] to-[#4338CA] text-xs font-bold text-white dark:from-[#6366F1] dark:to-[#4F46E5] dark:text-white">
                             {initials}
                           </span>
                           <div className="min-w-0">
                             <p className="truncate text-sm font-semibold text-slate-950 dark:text-white">
                               {fullName || "MedGlass Student"}
                             </p>
-                            <p className="tabular-nums truncate text-[11px] text-[#0F766E] dark:text-[#5EEAD4]">
+                            <p className="tabular-nums truncate text-[11px] text-[#3730A3] dark:text-[#A5B4FC]">
                               {watchedTotal} watched · {answeredMcqTotal} MCQs
                               synced
                             </p>
@@ -539,7 +539,7 @@ export function FloatingNavbar() {
                       <Link
                         href="/signup"
                         prefetch={true}
-                        className="liquid-chip flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#0D9488]/28 px-4 py-2.5 text-xs font-semibold text-[#0F766E] hover:bg-[#0D9488]/10 dark:border-[#2DD4BF]/30 dark:text-[#5EEAD4] dark:hover:bg-[#2DD4BF]/12"
+                        className="liquid-chip flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#4338CA]/28 px-4 py-2.5 text-xs font-semibold text-[#3730A3] hover:bg-[#4338CA]/10 dark:border-[#818CF8]/34 dark:text-[#A5B4FC] dark:hover:bg-[#6366F1]/16"
                       >
                         <UserPlus className="h-3.5 w-3.5" />
                         <span>Create Account</span>
@@ -573,15 +573,15 @@ export function FloatingNavbar() {
               className="liquid-glass-strong w-full max-w-2xl overflow-hidden rounded-[28px]"
             >
               {/* Search Bar */}
-              <div className="group flex items-center gap-3 border-b border-slate-900/8 px-5 py-4 transition-colors focus-within:border-[#0D9488]/45 dark:border-white/10 dark:focus-within:border-[#2DD4BF]/45">
-                <Search className="h-4.5 w-4.5 shrink-0 text-slate-400 transition-colors group-focus-within:text-[#0D9488] dark:group-focus-within:text-[#2DD4BF]" />
+              <div className="group flex items-center gap-3 border-b border-slate-900/8 px-5 py-4 transition-colors focus-within:border-[#4338CA]/45 dark:border-white/10 dark:focus-within:border-[#818CF8]/50">
+                <Search className="h-4.5 w-4.5 shrink-0 text-slate-400 transition-colors group-focus-within:text-[#4338CA] dark:group-focus-within:text-[#818CF8]" />
                 <input
                   ref={inputRef}
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Module 103 lectures, chapters, enzymes, fascia, cartilage..."
-                  className="w-full bg-transparent text-[15px] text-slate-900 caret-[#0D9488] placeholder:text-slate-400 focus:outline-none dark:text-white dark:caret-[#2DD4BF] dark:placeholder:text-slate-500"
+                  className="w-full bg-transparent text-[15px] text-slate-900 caret-[#4338CA] placeholder:text-slate-400 focus:outline-none dark:text-white dark:caret-[#818CF8] dark:placeholder:text-slate-500"
                 />
                 {query && (
                   <button
@@ -632,7 +632,7 @@ export function FloatingNavbar() {
                                 setOptimisticId(subject.id);
                                 router.push(`/module-103/${subject.id}`);
                               }}
-                              className="flex items-center gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-left transition-colors hover:border-[#0D9488]/22 hover:bg-[#0D9488]/[0.05] dark:hover:border-[#2DD4BF]/24 dark:hover:bg-[#2DD4BF]/[0.07]"
+                              className="flex items-center gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-left transition-colors hover:border-[#4338CA]/24 hover:bg-[#4338CA]/[0.05] dark:hover:border-[#818CF8]/28 dark:hover:bg-[#6366F1]/[0.09]"
                             >
                               <span
                                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl"
@@ -676,7 +676,7 @@ export function FloatingNavbar() {
                                   setSearchOpen(false);
                                   router.push(`/watch/${lecture.id}`);
                                 }}
-                                className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-left transition-colors hover:border-[#0D9488]/22 hover:bg-[#0D9488]/[0.05] dark:hover:border-[#2DD4BF]/24 dark:hover:bg-[#2DD4BF]/[0.07]"
+                                className="group flex w-full items-center justify-between gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-left transition-colors hover:border-[#4338CA]/24 hover:bg-[#4338CA]/[0.05] dark:hover:border-[#818CF8]/28 dark:hover:bg-[#6366F1]/[0.09]"
                               >
                                 <div className="flex min-w-0 items-center gap-3">
                                   <span

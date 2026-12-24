@@ -836,7 +836,7 @@ export function HeroPearlGlassCenterpiece({
           className="pointer-events-none absolute -inset-12 rounded-full dark:hidden"
           style={{
             background:
-              "radial-gradient(circle at 50% 48%, rgba(13, 148, 136, 0.11) 0%, rgba(147, 197, 253, 0.10) 36%, transparent 66%)",
+              "radial-gradient(circle at 50% 48%, rgba(67, 56, 202, 0.11) 0%, rgba(147, 197, 253, 0.10) 36%, transparent 66%)",
           }}
         />
         <div
@@ -844,7 +844,7 @@ export function HeroPearlGlassCenterpiece({
           className="pointer-events-none absolute -inset-12 hidden rounded-full dark:block"
           style={{
             background:
-              "radial-gradient(circle at 50% 48%, rgba(45, 212, 191, 0.13) 0%, rgba(96, 165, 250, 0.10) 38%, transparent 66%)",
+              "radial-gradient(circle at 50% 48%, rgba(99, 102, 241, 0.16) 0%, rgba(129, 140, 248, 0.10) 38%, transparent 66%)",
           }}
         />
 
@@ -880,14 +880,14 @@ export function HeroPearlGlassCenterpiece({
             aria-live="polite"
             className="pointer-events-none absolute inset-0 flex items-center justify-center"
           >
-            <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-400/25 border-t-[#0D9488] dark:border-t-[#2DD4BF]" />
+            <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-400/25 border-t-[#4338CA] dark:border-t-[#818CF8]" />
           </div>
         )}
       </div>
 
       {/* Single Ultra-Clean Compact Apple Liquid Glass Hint Pill */}
       <div className="liquid-pill mt-1 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-medium text-slate-700 sm:mt-1.5 sm:text-[11.5px] dark:text-slate-200">
-        <Rotate3d className="h-3.5 w-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
+        <Rotate3d className="h-3.5 w-3.5 text-[#4338CA] dark:text-[#818CF8]" />
         <span className="tabular-nums">Drag to rotate 360°</span>
       </div>
     </div>

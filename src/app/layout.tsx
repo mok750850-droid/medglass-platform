@@ -59,7 +59,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen antialiased selection:bg-[#0D9488]/22 selection:text-[#042F2E] dark:selection:bg-[#2DD4BF]/28 dark:selection:text-white">
+      <body className="min-h-screen antialiased selection:bg-[#4338CA]/20 selection:text-[#1E1B4B] dark:selection:bg-[#6366F1]/34 dark:selection:text-white">
         <ThemeProvider>
           <AuthProvider>
             <ProgressProvider>

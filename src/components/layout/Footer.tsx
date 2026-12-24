@@ -16,10 +16,10 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-3 lg:col-span-5">
             <Link href="/" className="group inline-flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0D9488]/12 text-[#0D9488] ring-1 ring-[#0D9488]/22 transition-colors group-hover:bg-[#0D9488]/18 dark:bg-[#2DD4BF]/14 dark:text-[#2DD4BF] dark:ring-[#2DD4BF]/28 dark:group-hover:bg-[#2DD4BF]/20">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4338CA]/12 text-[#4338CA] ring-1 ring-[#4338CA]/22 transition-colors group-hover:bg-[#4338CA]/18 dark:bg-[#6366F1]/18 dark:text-[#818CF8] dark:ring-[#818CF8]/30 dark:group-hover:bg-[#6366F1]/24">
                 <BrandMark className="h-5 w-5" />
               </span>
-              <span className="font-serif text-2xl text-slate-950 transition-colors group-hover:text-[#0F766E] dark:text-white dark:group-hover:text-[#5EEAD4]">
+              <span className="font-serif text-2xl text-slate-950 transition-colors group-hover:text-[#3730A3] dark:text-white dark:group-hover:text-[#A5B4FC]">
                 {BRAND_NAME}
               </span>
             </Link>
@@ -29,7 +29,7 @@ export function Footer() {
               380 verified 5-tier exam MCQs with local browser progress.
             </p>
             <div className="brand-eyebrow inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#4338CA] dark:bg-[#818CF8]" />
               Open Free Access · Zero Login Required
             </div>
           </div>
@@ -44,7 +44,7 @@ export function Footer() {
                 <li key={mod.id}>
                   <Link
                     href="/module-103/physiology"
-                    className="tabular-nums inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-[#0F766E] dark:text-slate-300 dark:hover:text-[#5EEAD4]"
+                    className="tabular-nums inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-[#3730A3] dark:text-slate-300 dark:hover:text-[#A5B4FC]"
                   >
                     <span>{mod.label}</span>
                     {mod.status === "active" ? (
@@ -72,7 +72,7 @@ export function Footer() {
                 <li key={subject.id}>
                   <Link
                     href={`/module-103/${subject.id}`}
-                    className="inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-[#0F766E] dark:text-slate-300 dark:hover:text-[#5EEAD4]"
+                    className="inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-[#3730A3] dark:text-slate-300 dark:hover:text-[#A5B4FC]"
                   >
                     <span
                       className="h-2 w-2 rounded-full"
@@ -135,7 +135,7 @@ export function Footer() {
             </span>
             <Link
               href="/admin"
-              className="text-slate-400 transition-colors hover:text-[#0F766E] dark:text-slate-500 dark:hover:text-[#5EEAD4]"
+              className="text-slate-400 transition-colors hover:text-[#3730A3] dark:text-slate-500 dark:hover:text-[#A5B4FC]"
             >
               Admin
             </Link>

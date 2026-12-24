@@ -145,7 +145,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
         <Link
           href="/"
           prefetch={true}
-          className="liquid-pill inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#0F766E] sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-[#5EEAD4]"
+          className="liquid-pill inline-flex min-h-[42px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#3730A3] sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-[#A5B4FC]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to {BRAND_NAME}</span>
@@ -153,13 +153,13 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
       </div>
 
       <div className="liquid-card relative overflow-hidden rounded-[30px] p-6 sm:p-8">
-        {/* Subtle Medical Teal top accent wash */}
+        {/* Subtle Royal Indigo top accent wash */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-80 dark:hidden"
           style={{
             background:
-              "radial-gradient(65% 55% at 96% 4%, rgba(13, 148, 136, 0.15) 0%, rgba(45, 212, 191, 0.07) 46%, transparent 78%)",
+              "radial-gradient(65% 55% at 96% 4%, rgba(67, 56, 202, 0.14) 0%, rgba(99, 102, 241, 0.06) 46%, transparent 78%)",
           }}
         />
         <div
@@ -167,19 +167,19 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
           className="pointer-events-none absolute inset-0 hidden opacity-65 dark:block"
           style={{
             background:
-              "radial-gradient(65% 55% at 96% 4%, rgba(45, 212, 191, 0.14) 0%, rgba(13, 148, 136, 0.06) 46%, transparent 78%)",
+              "radial-gradient(65% 55% at 96% 4%, rgba(99, 102, 241, 0.16) 0%, rgba(129, 140, 248, 0.06) 46%, transparent 78%)",
           }}
         />
 
         <div className="relative">
           {/* Header */}
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#0D9488]/28 bg-[#0D9488]/12 text-[#0D9488] dark:border-[#2DD4BF]/30 dark:bg-[#2DD4BF]/14 dark:text-[#2DD4BF]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#4338CA]/26 bg-[#4338CA]/12 text-[#4338CA] dark:border-[#818CF8]/32 dark:bg-[#6366F1]/18 dark:text-[#818CF8]">
               <BrandMark className="h-6 w-6" />
             </span>
             <div>
               <span className="brand-eyebrow inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider uppercase">
-                <Sparkles className="h-3 w-3 text-[#0D9488] dark:text-[#2DD4BF]" />
+                <Sparkles className="h-3 w-3 text-[#4338CA] dark:text-[#818CF8]" />
                 Cloud Progress Sync
               </span>
               <h1 className="mt-1 font-serif text-3xl leading-none tracking-tight text-slate-950 dark:text-white">
@@ -216,7 +216,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
                   onClick={() => switchMode(tab.id)}
                   className={`relative min-h-[40px] rounded-full text-xs font-semibold transition-colors ${
                     isSelected
-                      ? "text-[#0F766E] dark:text-[#5EEAD4]"
+                      ? "text-[#3730A3] dark:text-[#A5B4FC]"
                       : "text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
                   }`}
                 >
@@ -228,7 +228,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
                         stiffness: 500,
                         damping: 35,
                       }}
-                      className="liquid-pill-active absolute inset-0 z-0 rounded-full ring-1 ring-[#0D9488]/28 dark:ring-[#2DD4BF]/35"
+                      className="liquid-pill-active absolute inset-0 z-0 rounded-full ring-1 ring-[#4338CA]/28 dark:ring-[#818CF8]/38"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -277,7 +277,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g., Dr. Sara Ahmed"
-                    className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#0D9488] focus:bg-white focus:ring-2 focus:ring-[#0D9488]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#2DD4BF] dark:focus:bg-white/[0.1] dark:focus:ring-[#2DD4BF]/22"
+                    className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#4338CA] focus:bg-white focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#818CF8] dark:focus:bg-white/[0.1] dark:focus:ring-[#6366F1]/28"
                   />
                 </div>
               </div>
@@ -301,7 +301,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@university.edu"
-                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#0D9488] focus:bg-white focus:ring-2 focus:ring-[#0D9488]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#2DD4BF] dark:focus:bg-white/[0.1] dark:focus:ring-[#2DD4BF]/22"
+                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#4338CA] focus:bg-white focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#818CF8] dark:focus:bg-white/[0.1] dark:focus:ring-[#6366F1]/28"
                 />
               </div>
             </div>
@@ -331,7 +331,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
                       ? "Enter your password"
                       : "Create a password (min 6 characters)"
                   }
-                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-12 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#0D9488] focus:bg-white focus:ring-2 focus:ring-[#0D9488]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#2DD4BF] dark:focus:bg-white/[0.1] dark:focus:ring-[#2DD4BF]/22"
+                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-12 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#4338CA] focus:bg-white focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#818CF8] dark:focus:bg-white/[0.1] dark:focus:ring-[#6366F1]/28"
                 />
                 <button
                   type="button"

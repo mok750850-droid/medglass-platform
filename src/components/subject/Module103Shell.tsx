@@ -62,7 +62,7 @@ export function Module103Shell({ subjects, children }: Module103ShellProps) {
         <Link
           href="/"
           prefetch={true}
-          className="liquid-pill inline-flex min-h-[42px] w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#0F766E] sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-[#5EEAD4]"
+          className="liquid-pill inline-flex min-h-[42px] w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#3730A3] sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-[#A5B4FC]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>All Subjects</span>

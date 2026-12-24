@@ -21,7 +21,7 @@ export function BrandMark({ className = "h-6 w-6" }: IconProps) {
         width="27"
         height="27"
         rx="9"
-        className="fill-[#0D9488]/16 stroke-current dark:fill-[#2DD4BF]/18"
+        className="fill-[#4338CA]/16 stroke-current dark:fill-[#6366F1]/22"
         strokeWidth="1.5"
       />
       <path
