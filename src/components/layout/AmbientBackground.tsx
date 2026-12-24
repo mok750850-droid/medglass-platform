@@ -1,0 +1,74 @@
+"use client";
+
+import React from "react";
+import { usePathname } from "next/navigation";
+import { getLectureById, isValidSubjectId, SUBJECTS } from "@/data/curriculum";
+
+/**
+ * Zero-lag pure CSS multi-stop radial-gradient ambient canvas + organic 540px
+ * Poisson-scattered medical line-art SVG tile (.medical-doodle-pattern in globals.css).
+ * Light Mode: Luminous sunlit pastel mesh (sky-blue, sea-mint, lavender-periwinkle) over #F4F8FF.
+ * Dark Mode: Deep restrained obsidian #03060E (untouched).
+ */
+export function AmbientBackground() {
+  const pathname = usePathname();
+
+  let activeRgb: string | null = null;
+  let activeLightRgb: string | null = null;
+  if (pathname?.startsWith("/module-103/")) {
+    const slug = pathname.split("/")[2];
+    if (slug && isValidSubjectId(slug)) {
+      activeRgb = SUBJECTS[slug].accentRgb;
+      activeLightRgb = SUBJECTS[slug].lightAccentRgb;
+    }
+  } else if (pathname?.startsWith("/watch/")) {
+    const lectureId = pathname.split("/")[2];
+    const lecture = lectureId ? getLectureById(lectureId) : undefined;
+    if (lecture) {
+      activeRgb = SUBJECTS[lecture.subjectId].accentRgb;
+      activeLightRgb = SUBJECTS[lecture.subjectId].lightAccentRgb;
+    }
+  }
+
+  const darkPrimary = activeRgb ?? "56, 189, 248";
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+    >
+      {/* Light Mode: Luminous Sunlit Pastel Mesh Wash over #F4F8FF */}
+      <div
+        className="absolute inset-0 dark:hidden"
+        style={{
+          backgroundColor: "#F4F8FF",
+          backgroundImage: [
+            activeLightRgb
+              ? `radial-gradient(64% 56% at 14% 8%, rgba(${activeLightRgb}, 0.24) 0%, rgba(125, 211, 252, 0.20) 36%, transparent 72%)`
+              : `radial-gradient(64% 56% at 14% 8%, rgba(125, 211, 252, 0.34) 0%, rgba(125, 211, 252, 0.16) 38%, transparent 74%)`,
+            `radial-gradient(56% 52% at 88% 16%, rgba(167, 139, 250, 0.22) 0%, rgba(167, 139, 250, 0.10) 40%, transparent 74%)`,
+            `radial-gradient(62% 54% at 48% 92%, rgba(94, 234, 212, 0.26) 0%, rgba(94, 234, 212, 0.11) 42%, transparent 78%)`,
+            `radial-gradient(48% 42% at 84% 78%, rgba(125, 211, 252, 0.22) 0%, rgba(167, 139, 250, 0.08) 46%, transparent 78%)`,
+            `radial-gradient(70% 38% at 50% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.14) 54%, transparent 100%)`,
+          ].join(", "),
+        }}
+      />
+
+      {/* Dark Mode: Deep Obsidian #03060E + Restrained Pure CSS Gradients (Untouched) */}
+      <div
+        className="absolute inset-0 hidden dark:block"
+        style={{
+          backgroundColor: "#03060E",
+          backgroundImage: [
+            `radial-gradient(58% 48% at 18% 6%, rgba(${darkPrimary}, 0.16) 0%, rgba(${darkPrimary}, 0.07) 36%, rgba(${darkPrimary}, 0.015) 66%, transparent 100%)`,
+            `radial-gradient(52% 46% at 88% 24%, rgba(139, 92, 246, 0.13) 0%, rgba(167, 139, 250, 0.045) 40%, transparent 74%)`,
+            `radial-gradient(54% 44% at 46% 96%, rgba(16, 185, 129, 0.12) 0%, rgba(6, 182, 212, 0.035) 42%, transparent 76%)`,
+          ].join(", "),
+        }}
+      />
+
+      {/* Organic 540x540 Poisson-Scattered Medical Line-Art Pattern Tile */}
+      <div className="medical-doodle-pattern absolute inset-0" />
+    </div>
+  );
+}
