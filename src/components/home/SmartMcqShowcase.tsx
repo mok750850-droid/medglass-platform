@@ -167,11 +167,9 @@ export function SmartMcqShowcase() {
     <section className="cv-auto mt-20 sm:mt-24">
       <div className="mb-7 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span className="brain-eyebrow tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-            <Sparkles className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#7DD3FC]" />
-            <span className="brain-eyebrow-text">
-              5-Tier Smart MCQ Architecture
-            </span>
+          <span className="theme-eyebrow tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
+            <Sparkles className="theme-ink h-3.5 w-3.5" />
+            <span>5-Tier Smart MCQ Architecture</span>
           </span>
           <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
             Every question tagged by{" "}
@@ -226,11 +224,11 @@ export function SmartMcqShowcase() {
         </div>
       </div>
 
-      {/* Showcase Card (inner elements use zero nested backdrop-filter) */}
+      {/* Showcase Card (richer Sapphire-tinted frosted glass for visual hierarchy) */}
       <LiquidCard
-        accentRgb={current.accentRgb}
+        accentRgb="59, 130, 246"
         accentRim
-        className="overflow-hidden rounded-[30px] p-6 sm:p-8"
+        className="liquid-glass-featured overflow-hidden rounded-[30px] p-6 sm:p-8"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -297,8 +295,8 @@ export function SmartMcqShowcase() {
               </div>
             </div>
 
-            {/* Right Interactive Example Question Panel (7 cols, zero nested blur) */}
-            <div className="rounded-2xl border border-slate-900/8 bg-white/68 p-5 lg:col-span-7 dark:border-white/10 dark:bg-white/[0.04]">
+            {/* Right Interactive Example Question Panel (7 cols, Sapphire-tinted frosted panel) */}
+            <div className="theme-panel rounded-2xl border p-5 lg:col-span-7">
               <p className="tabular-nums text-[14.5px] leading-relaxed font-semibold text-slate-900 dark:text-white">
                 {current.stem}
               </p>

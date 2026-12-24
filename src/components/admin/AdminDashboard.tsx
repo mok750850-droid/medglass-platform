@@ -626,7 +626,7 @@ export function AdminDashboard({
                 value={lectureSearch}
                 onChange={(e) => setLectureSearch(e.target.value)}
                 placeholder="Search lectures..."
-                className="min-h-[42px] w-full rounded-full border border-slate-900/12 bg-white/75 py-2 pr-4 pl-10 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/12 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                className="min-h-[42px] w-full rounded-full border border-slate-900/12 bg-white/75 py-2 pr-4 pl-10 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/12 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
               />
             </div>
           </div>
@@ -800,7 +800,7 @@ export function AdminDashboard({
                 <select
                   value={selectedLectureId}
                   onChange={(e) => setSelectedLectureId(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 >
                   <option value="">All Lectures ({mcqs.length} MCQs)</option>
                   {lectures.map((lec) => (
@@ -823,7 +823,7 @@ export function AdminDashboard({
                     value={mcqSearch}
                     onChange={(e) => setMcqSearch(e.target.value)}
                     placeholder="Filter by stem or explanation..."
-                    className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 py-2 pr-4 pl-10 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                    className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 py-2 pr-4 pl-10 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                   />
                 </div>
               </div>

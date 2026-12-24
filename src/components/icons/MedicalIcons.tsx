@@ -1,4 +1,4 @@
-import React, { useId } from "react";
+import React from "react";
 import type { SubjectMeta } from "@/types/curriculum";
 
 interface IconProps {
@@ -7,9 +7,6 @@ interface IconProps {
 }
 
 export function BrandMark({ className = "h-6 w-6" }: IconProps) {
-  const uid = useId().replace(/:/g, "");
-  const nodeGradId = `medglass-brain-node-${uid}`;
-
   return (
     <svg
       viewBox="0 0 32 32"
@@ -18,28 +15,14 @@ export function BrandMark({ className = "h-6 w-6" }: IconProps) {
       className={className}
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient
-          id={nodeGradId}
-          x1="12"
-          y1="12"
-          x2="20"
-          y2="20"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#7DD3FC" />
-          <stop offset="52%" stopColor="#C4B5FD" />
-          <stop offset="100%" stopColor="#F9A8D4" />
-        </linearGradient>
-      </defs>
       <rect
         x="2.5"
         y="2.5"
         width="27"
         height="27"
         rx="9"
-        fill="rgba(255,255,255,0.12)"
-        stroke="rgba(255,255,255,0.48)"
+        fill="rgba(255,255,255,0.14)"
+        stroke="rgba(255,255,255,0.52)"
         strokeWidth="1.45"
       />
       <path
@@ -52,9 +35,9 @@ export function BrandMark({ className = "h-6 w-6" }: IconProps) {
         cx="16"
         cy="16"
         r="3.25"
-        fill={`url(#${nodeGradId})`}
+        fill="rgba(255,255,255,0.28)"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.55"
       />
     </svg>
   );

@@ -34,9 +34,9 @@ const THUMBNAIL_CONFIG: Record<
     imageSrc: "/images/lectures/anatomy-l01.jpg",
     imageAlt:
       "Frosted translucent glass upper torso showing sculpted muscles and ribcage in rose and crimson tones",
-    fallbackGradient: "linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%)",
-    lightAccentHex: "#E11D48",
-    accentHex: "#FF4D6D",
+    fallbackGradient: "linear-gradient(135deg, #FFF1F2 0%, #FEE2E2 100%)",
+    lightAccentHex: "#DC2626",
+    accentHex: "#F87171",
     label: "ANATOMY",
   },
   biochemistry: {
@@ -45,7 +45,7 @@ const THUMBNAIL_CONFIG: Record<
       "Frosted translucent glass hexagonal molecular rings and DNA double helix in emerald and mint tones",
     fallbackGradient: "linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)",
     lightAccentHex: "#059669",
-    accentHex: "#10B981",
+    accentHex: "#34D399",
     label: "BIOCHEMISTRY",
   },
   histology: {

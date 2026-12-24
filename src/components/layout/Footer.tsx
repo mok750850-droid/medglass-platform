@@ -48,8 +48,8 @@ export function Footer() {
                   >
                     <span>{mod.label}</span>
                     {mod.status === "active" ? (
-                      <span className="brain-eyebrow rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide">
-                        <span className="brain-eyebrow-text">LIVE</span>
+                      <span className="theme-eyebrow rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide">
+                        LIVE
                       </span>
                     ) : (
                       <span className="text-[11px] font-medium text-slate-400">

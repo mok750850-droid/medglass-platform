@@ -81,16 +81,23 @@ function PdfVariantCards({
 }) {
   return (
     <div className="space-y-3">
-      {/* Light Edition PDF Card (zero nested backdrop-filter) */}
-      <div className="group relative overflow-hidden rounded-2xl border border-amber-500/22 bg-gradient-to-br from-white/95 via-amber-50/45 to-white/85 p-4 shadow-sm transition-colors hover:border-amber-500/40 dark:border-amber-400/20 dark:from-white/[0.08] dark:via-amber-500/[0.05] dark:to-white/[0.03]">
+      {/* Light Edition PDF Card (subject-tinted glass, zero nested backdrop-filter) */}
+      <div className="theme-panel group relative overflow-hidden rounded-2xl border p-4 shadow-sm transition-colors hover:border-[rgba(var(--theme-accent-rgb),0.4)]">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/14 text-amber-600 dark:text-amber-300">
+            <span
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
+              style={{
+                backgroundColor: "rgba(var(--theme-accent-rgb), 0.14)",
+                borderColor: "rgba(var(--theme-accent-rgb), 0.28)",
+                color: "var(--theme-ink)",
+              }}
+            >
               <Sun className="h-4.5 w-4.5" />
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-bold tracking-wider text-amber-700 uppercase dark:text-amber-300">
+                <span className="theme-ink text-[11px] font-bold tracking-wider uppercase">
                   Light Mode PDF
                 </span>
                 <span className="text-slate-300 dark:text-slate-600">·</span>
@@ -114,7 +121,7 @@ function PdfVariantCards({
             href={asset.lightUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-slate-950"
+            className="crystal-cta inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Open Light {kindLabel}</span>
@@ -122,7 +129,7 @@ function PdfVariantCards({
           <a
             href={asset.lightUrl}
             download
-            className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-xl border border-slate-900/12 bg-white/85 text-slate-700 transition-colors hover:bg-slate-900/8 dark:border-white/14 dark:bg-white/8 dark:text-slate-200 dark:hover:bg-white/15"
+            className="liquid-chip inline-flex h-8.5 w-8.5 items-center justify-center rounded-xl text-slate-700 dark:text-slate-200"
             title={`Download Light ${kindLabel} PDF`}
             aria-label={`Download Light ${kindLabel} PDF`}
           >
@@ -252,21 +259,18 @@ export function StudyCompanionDock({
       <LiquidCard
         accentRgb={subject.accentRgb}
         accentRim
-        className="flex flex-col overflow-hidden rounded-[28px]"
+        className="liquid-glass-featured flex flex-col overflow-hidden rounded-[28px]"
       >
         {/* Dock Header */}
-        <div className="border-b border-slate-900/8 px-4 pt-4 pb-3 dark:border-white/10">
+        <div className="border-b border-[var(--panel-border)] px-4 pt-4 pb-3">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: subject.accentHex }}
-              />
-              <span className="text-[11px] font-bold tracking-wider text-slate-600 uppercase dark:text-slate-300">
+              <span className="theme-dot h-2 w-2 rounded-full" />
+              <span className="text-[11px] font-bold tracking-wider text-slate-700 uppercase dark:text-slate-200">
                 Study Companion Dock
               </span>
             </div>
-            <span className="tabular-nums text-[11px] font-semibold text-slate-400">
+            <span className="tabular-nums text-[11px] font-semibold text-slate-500 dark:text-slate-400">
               L{String(lecture.lectureNumber).padStart(2, "0")} ·{" "}
               {subject.shortName}
             </span>
@@ -276,7 +280,7 @@ export function StudyCompanionDock({
           <div
             role="tablist"
             aria-label="Study Companion Tabs"
-            className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-900/8 bg-slate-900/[0.04] p-1 dark:border-white/10 dark:bg-white/[0.04]"
+            className="theme-panel grid grid-cols-3 gap-1 rounded-2xl border p-1"
           >
             {tabs.map((tab) => {
               const Icon = tab.icon;
@@ -290,8 +294,8 @@ export function StudyCompanionDock({
                   onClick={() => setActiveTab(tab.id)}
                   className={`relative flex min-h-[44px] items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11.5px] font-semibold transition-colors sm:min-h-0 sm:gap-1.5 sm:px-2 sm:text-[12px] ${
                     isSelected
-                      ? "text-slate-950 dark:text-white"
-                      : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                      ? "theme-ink dark:text-white"
+                      : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                   }`}
                 >
                   {isSelected && (
@@ -312,8 +316,8 @@ export function StudyCompanionDock({
                     <span
                       className="tabular-nums rounded-full px-1.5 py-0.2 text-[10.5px] font-bold"
                       style={{
-                        backgroundColor: `rgba(${subject.accentRgb}, 0.16)`,
-                        color: subject.accentHex,
+                        backgroundColor: "rgba(var(--theme-accent-rgb), 0.16)",
+                        color: "var(--theme-ink)",
                       }}
                     >
                       {tab.badge}
@@ -344,12 +348,9 @@ export function StudyCompanionDock({
                   accentHex={subject.accentHex}
                 />
 
-                <div className="rounded-2xl border border-slate-900/8 bg-white/65 p-4 dark:border-white/10 dark:bg-white/[0.035]">
+                <div className="theme-panel rounded-2xl border p-4">
                   <div className="flex items-center gap-2">
-                    <Sparkles
-                      className="h-4 w-4"
-                      style={{ color: subject.accentHex }}
-                    />
+                    <Sparkles className="theme-ink h-4 w-4" />
                     <h4 className="text-[11px] font-bold tracking-wider text-slate-700 uppercase dark:text-slate-200">
                       High-Yield Key Takeaways
                     </h4>
@@ -360,10 +361,7 @@ export function StudyCompanionDock({
                         key={index}
                         className="flex items-start gap-2.5 text-[13px] leading-relaxed text-slate-700 dark:text-slate-300"
                       >
-                        <span
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: subject.accentHex }}
-                        />
+                        <span className="theme-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -388,7 +386,7 @@ export function StudyCompanionDock({
                   accentHex={subject.accentHex}
                 />
 
-                <div className="rounded-2xl border border-slate-900/8 bg-white/65 p-4 dark:border-white/10 dark:bg-white/[0.035]">
+                <div className="theme-panel rounded-2xl border p-4">
                   <h4 className="tabular-nums text-[11px] font-bold tracking-wider text-slate-700 uppercase dark:text-slate-200">
                     5-Tier Exam Tagging System
                   </h4>
@@ -428,7 +426,7 @@ export function StudyCompanionDock({
                 className="space-y-4"
               >
                 {/* Quiz Score Bar */}
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-900/8 bg-white/70 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.045]">
+                <div className="theme-panel flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5">
                   <div>
                     <p className="tabular-nums text-xs font-semibold text-slate-800 dark:text-slate-100">
                       {answeredCount === 0
@@ -468,7 +466,7 @@ export function StudyCompanionDock({
                     return (
                       <div
                         key={question.id}
-                        className="rounded-2xl border border-slate-900/8 bg-white/72 p-4 dark:border-white/10 dark:bg-white/[0.04]"
+                        className="theme-panel rounded-2xl border p-4"
                       >
                         {/* Question Header */}
                         <div className="flex items-center justify-between gap-2">
@@ -495,8 +493,8 @@ export function StudyCompanionDock({
                             title="Toggle clinical explanation"
                             className={`flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold transition-colors sm:h-7 sm:w-7 ${
                               isDrawerOpen
-                                ? "border-sky-500/40 bg-sky-500/18 text-sky-700 dark:text-sky-300"
-                                : "border-slate-900/12 bg-white/85 text-slate-600 hover:border-slate-900/25 hover:text-slate-950 dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/14 dark:hover:text-white"
+                                ? "border-[rgba(var(--theme-accent-rgb),0.45)] bg-[rgba(var(--theme-accent-rgb),0.16)] text-[var(--theme-ink)]"
+                                : "border-[var(--panel-border)] bg-white/85 text-slate-600 hover:border-[rgba(var(--theme-accent-rgb),0.36)] hover:text-[var(--theme-ink)] dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/14"
                             }`}
                           >
                             ?
@@ -591,7 +589,7 @@ export function StudyCompanionDock({
                             <button
                               type="button"
                               onClick={() => toggleExplanation(question.id)}
-                              className="text-[11.5px] font-semibold text-sky-700 underline-offset-2 hover:underline dark:text-sky-400"
+                              className="theme-ink text-[11.5px] font-semibold underline-offset-2 hover:underline"
                             >
                               {isDrawerOpen
                                 ? "Hide explanation"
@@ -610,8 +608,16 @@ export function StudyCompanionDock({
                               transition={{ duration: 0.2 }}
                               className="overflow-hidden"
                             >
-                              <div className="mt-3 rounded-xl border border-sky-500/20 bg-sky-500/[0.07] p-3 text-[12.5px] leading-relaxed text-slate-700 dark:border-sky-400/20 dark:bg-sky-500/[0.08] dark:text-slate-200">
-                                <p className="text-[10.5px] font-bold tracking-wider text-sky-700 uppercase dark:text-sky-300">
+                              <div
+                                className="mt-3 rounded-xl border p-3 text-[12.5px] leading-relaxed text-slate-700 dark:text-slate-200"
+                                style={{
+                                  borderColor:
+                                    "rgba(var(--theme-accent-rgb), 0.26)",
+                                  backgroundColor:
+                                    "rgba(var(--theme-accent-rgb), 0.08)",
+                                }}
+                              >
+                                <p className="theme-ink text-[10.5px] font-bold tracking-wider uppercase">
                                   Explanation · Answer{" "}
                                   {String.fromCharCode(
                                     65 + question.correctIndex
@@ -619,7 +625,13 @@ export function StudyCompanionDock({
                                 </p>
                                 <p className="mt-1">{question.explanation}</p>
                                 {question.clinicalPearl && (
-                                  <p className="mt-2 border-t border-sky-500/15 pt-2 text-[12px] font-medium text-slate-800 dark:text-sky-100">
+                                  <p
+                                    className="mt-2 border-t pt-2 text-[12px] font-medium text-slate-800 dark:text-slate-100"
+                                    style={{
+                                      borderColor:
+                                        "rgba(var(--theme-accent-rgb), 0.2)",
+                                    }}
+                                  >
                                     Clinical Pearl: {question.clinicalPearl}
                                   </p>
                                 )}

@@ -41,6 +41,18 @@ const themeInitScript = `
     } else if (stored === 'light') {
       document.documentElement.classList.remove('dark');
     }
+    var p = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
+    var rt = 'sapphire';
+    if (p.indexOf('/module-103/physiology') === 0 || p.indexOf('/subjects/physiology') === 0 || (p.indexOf('/watch/') === 0 && p.indexOf('phys') !== -1)) {
+      rt = 'physiology';
+    } else if (p.indexOf('/module-103/anatomy') === 0 || p.indexOf('/subjects/anatomy') === 0 || (p.indexOf('/watch/') === 0 && p.indexOf('anat') !== -1)) {
+      rt = 'anatomy';
+    } else if (p.indexOf('/module-103/biochemistry') === 0 || p.indexOf('/subjects/biochemistry') === 0 || (p.indexOf('/watch/') === 0 && p.indexOf('bioc') !== -1)) {
+      rt = 'biochemistry';
+    } else if (p.indexOf('/module-103/histology') === 0 || p.indexOf('/subjects/histology') === 0 || (p.indexOf('/watch/') === 0 && p.indexOf('hist') !== -1)) {
+      rt = 'histology';
+    }
+    document.documentElement.dataset.routeTheme = rt;
   } catch (e) {}
 })();
 `;

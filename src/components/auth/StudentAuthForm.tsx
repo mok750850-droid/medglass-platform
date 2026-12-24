@@ -153,13 +153,13 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
       </div>
 
       <div className="liquid-card relative overflow-hidden rounded-[30px] p-6 sm:p-8">
-        {/* Subtle Brain-Prism top corner sheen */}
+        {/* Subtle Clinical Sapphire top corner sheen */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-75 dark:opacity-45"
+          className="pointer-events-none absolute inset-0 opacity-75 dark:opacity-50"
           style={{
             background:
-              "radial-gradient(62% 52% at 96% 4%, rgba(56, 189, 248, 0.12) 0%, rgba(139, 92, 246, 0.06) 46%, transparent 76%)",
+              "radial-gradient(62% 52% at 96% 4%, rgba(37, 99, 235, 0.14) 0%, rgba(59, 130, 246, 0.05) 46%, transparent 76%)",
           }}
         />
 
@@ -170,9 +170,9 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
               <BrandMark className="h-6 w-6" />
             </span>
             <div>
-              <span className="brain-eyebrow inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider uppercase">
-                <Sparkles className="h-3 w-3 text-[#2563EB] dark:text-[#7DD3FC]" />
-                <span className="brain-eyebrow-text">Cloud Progress Sync</span>
+              <span className="theme-eyebrow inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider uppercase">
+                <Sparkles className="theme-ink h-3 w-3" />
+                <span>Cloud Progress Sync</span>
               </span>
               <h1 className="mt-1 font-serif text-3xl leading-none tracking-tight text-slate-950 dark:text-white">
                 {mode === "login" ? "Welcome Back" : "Create Account"}
@@ -269,7 +269,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g., Dr. Sara Ahmed"
-                    className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#3B82F6]/70 focus:bg-white focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#60A5FA]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#A78BFA]/22"
+                    className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#2563EB]/75 focus:bg-white focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#60A5FA]/75 dark:focus:bg-white/[0.1] dark:focus:ring-[#60A5FA]/24"
                   />
                 </div>
               </div>
@@ -293,7 +293,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@university.edu"
-                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#3B82F6]/70 focus:bg-white focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#60A5FA]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#2563EB]/75 focus:bg-white focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#60A5FA]/75 dark:focus:bg-white/[0.1] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
             </div>
@@ -323,7 +323,7 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
                       ? "Enter your password"
                       : "Create a password (min 6 characters)"
                   }
-                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-12 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#3B82F6]/70 focus:bg-white focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#60A5FA]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-12 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#2563EB]/75 focus:bg-white focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#60A5FA]/75 dark:focus:bg-white/[0.1] dark:focus:ring-[#60A5FA]/24"
                 />
                 <button
                   type="button"

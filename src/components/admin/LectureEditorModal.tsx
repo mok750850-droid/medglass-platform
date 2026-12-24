@@ -228,7 +228,7 @@ export function LectureEditorModal({
                 onChange={(e) =>
                   handleSubjectChange(e.target.value as SubjectId)
                 }
-                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -245,7 +245,7 @@ export function LectureEditorModal({
               <select
                 value={moduleId}
                 onChange={(e) => setModuleId(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
               >
                 <option value="module-103">Module 103</option>
                 <option value="module-102">Module 102</option>
@@ -263,7 +263,7 @@ export function LectureEditorModal({
                   value={lectureCode}
                   onChange={(e) => setLectureCode(e.target.value)}
                   placeholder="L03"
-                  className="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
               <div>
@@ -281,7 +281,7 @@ export function LectureEditorModal({
                       setLectureCode(`L${String(n).padStart(2, "0")}`);
                     }
                   }}
-                  className="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
             </div>
@@ -297,7 +297,7 @@ export function LectureEditorModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Resting Membrane Potential & Action Potential"
-              className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3.5 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+              className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3.5 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
             />
           </div>
 
@@ -310,7 +310,7 @@ export function LectureEditorModal({
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="Concise high-yield summary of what this lecture covers..."
-              className="w-full rounded-xl border border-slate-900/12 bg-white/85 px-3.5 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+              className="w-full rounded-xl border border-slate-900/12 bg-white/85 px-3.5 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
             />
           </div>
 
@@ -324,7 +324,7 @@ export function LectureEditorModal({
                 value={durationLabel}
                 onChange={(e) => setDurationLabel(e.target.value)}
                 placeholder="42:18"
-                className="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                className="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
               />
             </div>
 
@@ -336,7 +336,7 @@ export function LectureEditorModal({
                 type="text"
                 value={instructor}
                 onChange={(e) => setInstructor(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
               />
             </div>
 
@@ -348,7 +348,7 @@ export function LectureEditorModal({
                 type="number"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(Number(e.target.value) || 1)}
-                className="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                className="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
               />
             </div>
           </div>
@@ -363,7 +363,7 @@ export function LectureEditorModal({
                 value={videoUrl}
                 onChange={(e) => setVideoUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=..."
-                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
               />
             </div>
 
@@ -376,7 +376,7 @@ export function LectureEditorModal({
                 value={thumbnailUrl}
                 onChange={(e) => setThumbnailUrl(e.target.value)}
                 placeholder="/images/lectures/physiology-l01.jpg"
-                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
               />
             </div>
           </div>
@@ -394,7 +394,7 @@ export function LectureEditorModal({
                   type="text"
                   value={notesLightUrl}
                   onChange={(e) => setNotesLightUrl(e.target.value)}
-                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
               <div>
@@ -405,7 +405,7 @@ export function LectureEditorModal({
                   type="text"
                   value={notesDarkUrl}
                   onChange={(e) => setNotesDarkUrl(e.target.value)}
-                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
               <div>
@@ -416,7 +416,7 @@ export function LectureEditorModal({
                   type="text"
                   value={mcqLightUrl}
                   onChange={(e) => setMcqLightUrl(e.target.value)}
-                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
               <div>
@@ -427,7 +427,7 @@ export function LectureEditorModal({
                   type="text"
                   value={mcqDarkUrl}
                   onChange={(e) => setMcqDarkUrl(e.target.value)}
-                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
               <div>
@@ -439,7 +439,7 @@ export function LectureEditorModal({
                   value={notesPageCount}
                   onChange={(e) => setNotesPageCount(e.target.value)}
                   placeholder="14 pages"
-                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
               <div>
@@ -451,7 +451,7 @@ export function LectureEditorModal({
                   value={mcqCountLabel}
                   onChange={(e) => setMcqCountLabel(e.target.value)}
                   placeholder="48 Verified MCQs"
-                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#3B82F6] focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#A78BFA]/22"
+                  className="min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/90 px-3 py-1.5 text-xs text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
                 />
               </div>
             </div>

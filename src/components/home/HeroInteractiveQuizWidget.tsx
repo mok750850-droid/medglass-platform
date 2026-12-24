@@ -79,18 +79,18 @@ export function HeroInteractiveQuizWidget() {
       {/* Top-Right Floating Mini-Badge (clean inline row on mobile, floating corner on sm+) */}
       <div className="mb-2.5 flex justify-end sm:mb-0">
         <div className="liquid-pill pointer-events-auto inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 sm:absolute sm:top-0 sm:right-0 sm:z-20">
-          <FileText className="h-3.5 w-3.5 text-sky-500" />
+          <FileText className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
           <span className="text-[11px] font-semibold tracking-tight text-slate-800 dark:text-slate-100">
             Light &amp; Dark PDFs Included
           </span>
         </div>
       </div>
 
-      {/* Main Playable Liquid Glass Preview Widget (comfortable mobile padding & >=44px options) */}
+      {/* Main Playable Liquid Glass Preview Widget (richer Sapphire-tinted frosted glass for hierarchy) */}
       <LiquidCard
-        accentRgb="167, 139, 250"
+        accentRgb="59, 130, 246"
         accentRim
-        className="overflow-hidden rounded-[26px] p-4 sm:rounded-[28px] sm:p-6"
+        className="liquid-glass-featured overflow-hidden rounded-[26px] p-4 sm:rounded-[28px] sm:p-6"
       >
         {/* Widget Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-900/8 pb-3.5 dark:border-white/10">
@@ -135,8 +135,8 @@ export function HeroInteractiveQuizWidget() {
             title="Reveal clinical explanation"
             className={`flex h-6.5 w-6.5 items-center justify-center rounded-full border text-[11.5px] font-bold transition-colors ${
               showExplanation
-                ? "border-sky-500/40 bg-sky-500/18 text-sky-700 dark:text-sky-300"
-                : "border-slate-900/12 bg-white/80 text-slate-600 hover:text-slate-950 dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:text-white"
+                ? "border-[#2563EB]/45 bg-[#2563EB]/16 text-[#1D4ED8] dark:border-[#60A5FA]/45 dark:bg-[#3B82F6]/22 dark:text-[#93C5FD]"
+                : "border-[#2563EB]/18 bg-white/80 text-slate-600 hover:text-slate-950 dark:border-[#60A5FA]/20 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             ?
@@ -242,7 +242,7 @@ export function HeroInteractiveQuizWidget() {
             )}
             <Link
               href={mcq.lectureHref}
-              className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-sky-700 hover:underline dark:text-sky-300"
+              className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#1D4ED8] hover:underline dark:text-[#60A5FA]"
             >
               <span>Open Lecture</span>
               <ArrowUpRight className="h-3 w-3" />
@@ -260,8 +260,8 @@ export function HeroInteractiveQuizWidget() {
               transition={{ duration: 0.2 }}
               className="overflow-hidden"
             >
-              <div className="mt-3 rounded-xl border border-sky-500/22 bg-sky-500/[0.08] p-3 text-[12px] leading-relaxed text-slate-700 dark:border-sky-400/20 dark:bg-sky-500/[0.09] dark:text-slate-200">
-                <p className="text-[10.5px] font-bold tracking-wider text-sky-700 uppercase dark:text-sky-300">
+              <div className="mt-3 rounded-xl border border-[#2563EB]/24 bg-[#2563EB]/[0.08] p-3 text-[12px] leading-relaxed text-slate-700 dark:border-[#60A5FA]/26 dark:bg-[#3B82F6]/[0.12] dark:text-slate-200">
+                <p className="text-[10.5px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:text-[#93C5FD]">
                   Clinical Rationale · Key{" "}
                   {String.fromCharCode(65 + mcq.correctIndex)}
                 </p>
@@ -275,7 +275,7 @@ export function HeroInteractiveQuizWidget() {
       {/* Bottom-Left Floating Mini-Badge (clean inline row on mobile, floating corner on sm+) */}
       <div className="mt-2.5 flex justify-start sm:mt-0">
         <div className="liquid-pill pointer-events-auto inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 sm:absolute sm:bottom-0 sm:left-0 sm:z-20">
-          <PenTool className="h-3.5 w-3.5 text-violet-500 dark:text-violet-400" />
+          <PenTool className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
           <span className="text-[11px] font-semibold tracking-tight text-slate-800 dark:text-slate-100">
             Written-Final Lock-In
           </span>

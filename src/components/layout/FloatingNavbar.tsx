@@ -28,7 +28,7 @@ import {
   SUBJECTS,
 } from "@/data/curriculum";
 import { BrandMark, SubjectIcon } from "@/components/icons/MedicalIcons";
-import { useTheme } from "@/components/providers/ThemeProvider";
+import { useTheme, type RouteTheme } from "@/components/providers/ThemeProvider";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useProgress } from "@/components/providers/ProgressProvider";
 
@@ -47,27 +47,23 @@ const NAV_LIGHT_STYLES: Record<
 > = {
   home: {
     activeText: "text-[#1D4ED8] dark:text-white",
-    pillTint: "liquid-pill-home-active",
+    pillTint: "ring-1 ring-[#2563EB]/32 dark:ring-[#60A5FA]/42",
   },
   physiology: {
-    activeText: "text-violet-700 dark:text-white",
-    pillTint:
-      "ring-1 ring-violet-500/28 dark:ring-violet-400/32",
+    activeText: "text-[#6D28D9] dark:text-white",
+    pillTint: "ring-1 ring-[#7C3AED]/32 dark:ring-[#A78BFA]/42",
   },
   anatomy: {
-    activeText: "text-rose-700 dark:text-white",
-    pillTint:
-      "ring-1 ring-rose-500/28 dark:ring-rose-400/32",
+    activeText: "text-[#B91C1C] dark:text-white",
+    pillTint: "ring-1 ring-[#DC2626]/32 dark:ring-[#F87171]/42",
   },
   biochemistry: {
-    activeText: "text-emerald-700 dark:text-white",
-    pillTint:
-      "ring-1 ring-emerald-500/28 dark:ring-emerald-400/32",
+    activeText: "text-[#047857] dark:text-white",
+    pillTint: "ring-1 ring-[#059669]/32 dark:ring-[#34D399]/42",
   },
   histology: {
-    activeText: "text-sky-700 dark:text-white",
-    pillTint:
-      "ring-1 ring-sky-500/28 dark:ring-sky-400/32",
+    activeText: "text-[#0369A1] dark:text-white",
+    pillTint: "ring-1 ring-[#0284C7]/32 dark:ring-[#38BDF8]/42",
   },
 };
 
@@ -94,7 +90,7 @@ const NAV_ITEMS: NavItem[] = [
 export function FloatingNavbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { theme, mounted, toggleTheme } = useTheme();
+  const { theme, mounted, toggleTheme, setRouteThemeOverride } = useTheme();
   const { user, fullName, email, initials, isAdmin, loading: authLoading, signOut } =
     useAuth();
   const { watchedTotal, answeredMcqTotal, syncStatus } = useProgress();
@@ -186,6 +182,18 @@ export function FloatingNavbar() {
     router.refresh();
   };
 
+  const handleOptimisticNav = (itemId: string) => {
+    setOptimisticId(itemId);
+    const nextTheme: RouteTheme =
+      itemId === "physiology" ||
+      itemId === "anatomy" ||
+      itemId === "biochemistry" ||
+      itemId === "histology"
+        ? itemId
+        : "sapphire";
+    setRouteThemeOverride(nextTheme);
+  };
+
   return (
     <>
       <header className="fixed top-3 right-0 left-0 z-40 px-3 sm:top-4 sm:px-6">
@@ -199,8 +207,8 @@ export function FloatingNavbar() {
             <Link
               href="/"
               prefetch={true}
-              onPointerDown={() => setOptimisticId("home")}
-              onClick={() => setOptimisticId("home")}
+              onPointerDown={() => handleOptimisticNav("home")}
+              onClick={() => handleOptimisticNav("home")}
               className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-full py-1 pr-2.5 pl-1.5 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-3"
             >
               <span className="brand-mark-badge flex h-8 w-8 items-center justify-center rounded-full">
@@ -220,8 +228,8 @@ export function FloatingNavbar() {
                     key={item.id}
                     href={item.href}
                     prefetch={true}
-                    onPointerDown={() => setOptimisticId(item.id)}
-                    onClick={() => setOptimisticId(item.id)}
+                    onPointerDown={() => handleOptimisticNav(item.id)}
+                    onClick={() => handleOptimisticNav(item.id)}
                     className={`relative rounded-full px-3.5 py-1.5 text-[13.5px] font-semibold transition-colors ${
                       isActive
                         ? item.lightActiveClass
@@ -246,13 +254,13 @@ export function FloatingNavbar() {
                           className="h-1.5 w-1.5 rounded-full transition-transform duration-150"
                           style={{
                             backgroundColor: item.accentHex,
-                            opacity: isActive ? 1 : 0.7,
+                            opacity: isActive ? 1 : 0.75,
                             transform: isActive ? "scale(1.2)" : "scale(1)",
                           }}
                         />
                       ) : (
                         isActive && (
-                          <span className="brain-dot h-1.5 w-1.5 rounded-full" />
+                          <span className="theme-dot h-1.5 w-1.5 rounded-full" />
                         )
                       )}
                       {item.label}
@@ -328,7 +336,10 @@ export function FloatingNavbar() {
                       aria-label="Open account menu"
                       className="liquid-chip inline-flex h-9 items-center gap-2 rounded-full pr-3 pl-1 text-xs font-semibold text-slate-800 hover:text-slate-950 dark:text-slate-100 dark:hover:text-white"
                     >
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-sky-600 text-[11px] font-bold text-white shadow-xs">
+                      <span
+                        className="flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white shadow-xs"
+                        style={{ backgroundColor: "var(--theme-accent)" }}
+                      >
                         {initials}
                       </span>
                       <span className="max-w-[92px] truncate">{firstName}</span>
@@ -344,7 +355,10 @@ export function FloatingNavbar() {
                           className="liquid-glass-strong absolute right-0 mt-2.5 w-72 overflow-hidden rounded-[24px] p-3"
                         >
                           <div className="flex items-center gap-3 border-b border-slate-900/8 px-2 pb-3 dark:border-white/10">
-                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-sky-600 text-xs font-bold text-white">
+                            <span
+                              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                              style={{ backgroundColor: "var(--theme-accent)" }}
+                            >
                               {initials}
                             </span>
                             <div className="min-w-0">
@@ -358,7 +372,7 @@ export function FloatingNavbar() {
                           </div>
 
                           {/* Synced Progress Mini-Summary */}
-                          <div className="mt-2.5 rounded-2xl border border-slate-900/8 bg-white/60 p-3 dark:border-white/10 dark:bg-white/[0.04]">
+                          <div className="theme-panel mt-2.5 rounded-2xl border p-3">
                             <div className="flex items-center justify-between text-[11px] font-semibold">
                               <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
                                 <Cloud className="h-3.5 w-3.5" />
@@ -461,13 +475,11 @@ export function FloatingNavbar() {
                         key={item.id}
                         href={item.href}
                         prefetch={true}
-                        onPointerDown={() => setOptimisticId(item.id)}
-                        onClick={() => setOptimisticId(item.id)}
+                        onPointerDown={() => handleOptimisticNav(item.id)}
+                        onClick={() => handleOptimisticNav(item.id)}
                         className={`flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                           isActive
-                            ? item.id === "home"
-                              ? "border border-[#38BDF8]/40 bg-gradient-to-r from-[#0284C7]/[0.14] via-[#3B82F6]/[0.12] to-[#8B5CF6]/[0.14] text-[#1D4ED8] dark:border-[#60A5FA]/42 dark:from-[#38BDF8]/[0.20] dark:via-[#60A5FA]/[0.18] dark:to-[#A78BFA]/[0.20] dark:text-white"
-                              : "bg-slate-900/8 text-slate-950 dark:bg-white/12 dark:text-white"
+                            ? "border border-[rgba(var(--theme-accent-rgb),0.3)] bg-[rgba(var(--theme-accent-rgb),0.12)] text-[var(--theme-ink)] dark:border-[rgba(var(--theme-bright-rgb),0.34)] dark:bg-[rgba(var(--theme-accent-rgb),0.2)] dark:text-white"
                             : "text-slate-600 hover:bg-slate-900/5 dark:text-slate-300 dark:hover:bg-white/6"
                         }`}
                       >
@@ -480,7 +492,7 @@ export function FloatingNavbar() {
                           ) : (
                             <span
                               className={`h-2 w-2 rounded-full ${
-                                isActive ? "brain-dot" : "bg-slate-400"
+                                isActive ? "theme-dot" : "bg-slate-400"
                               }`}
                             />
                           )}
@@ -498,7 +510,10 @@ export function FloatingNavbar() {
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-900/8 bg-white/60 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-sky-600 text-xs font-bold text-white">
+                          <span
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
+                            style={{ backgroundColor: "var(--theme-accent)" }}
+                          >
                             {initials}
                           </span>
                           <div className="min-w-0">
@@ -580,15 +595,15 @@ export function FloatingNavbar() {
               className="liquid-glass-strong w-full max-w-2xl overflow-hidden rounded-[28px]"
             >
               {/* Search Bar */}
-              <div className="group flex items-center gap-3 border-b border-slate-900/8 px-5 py-4 transition-colors focus-within:border-[#3B82F6]/48 dark:border-white/10 dark:focus-within:border-[#60A5FA]/50">
-                <Search className="h-4.5 w-4.5 shrink-0 text-slate-400 transition-colors group-focus-within:text-[#2563EB] dark:group-focus-within:text-[#7DD3FC]" />
+              <div className="group flex items-center gap-3 border-b border-[var(--panel-border)] px-5 py-4 transition-colors focus-within:border-[var(--theme-accent)]">
+                <Search className="h-4.5 w-4.5 shrink-0 text-slate-400 transition-colors group-focus-within:text-[var(--theme-ink)]" />
                 <input
                   ref={inputRef}
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Module 103 lectures, chapters, enzymes, fascia, cartilage..."
-                  className="w-full bg-transparent text-[15px] text-slate-900 caret-[#2563EB] placeholder:text-slate-400 focus:outline-none dark:text-white dark:caret-[#7DD3FC] dark:placeholder:text-slate-500"
+                  className="w-full bg-transparent text-[15px] text-slate-900 caret-[var(--theme-accent)] placeholder:text-slate-400 focus:outline-none dark:text-white dark:placeholder:text-slate-500"
                 />
                 {query && (
                   <button
