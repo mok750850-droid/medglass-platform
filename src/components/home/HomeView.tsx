@@ -227,13 +227,16 @@ export function HomeView({
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Spotlight Left Editorial Copy */}
             <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-600/22 bg-rose-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-rose-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-rose-300">
-                <Sparkles className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
-                Interactive Preview
+              <span className="brain-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
+                <Sparkles className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#7DD3FC]" />
+                <span className="brain-eyebrow-text">Interactive Preview</span>
               </span>
 
               <h2 className="mt-3 font-serif text-4xl leading-[1.08] tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
-                Try a Live Module 103 Question.
+                Try a Live{" "}
+                <span className="hero-accent-gradient italic">
+                  Module 103 Question.
+                </span>
               </h2>
 
               <p className="mt-3.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300/90">
@@ -297,12 +300,17 @@ export function HomeView({
         <section id="subjects-grid" className="cv-auto scroll-mt-24 py-8 sm:py-10">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="tabular-nums inline-flex items-center gap-1.5 rounded-full border border-sky-600/20 bg-sky-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-sky-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400" />
-                Module 103 Curriculum
+              <span className="brain-eyebrow tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
+                <span className="brain-dot h-1.5 w-1.5 rounded-full" />
+                <span className="brain-eyebrow-text">
+                  Module 103 Curriculum
+                </span>
               </span>
               <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
-                Four core disciplines, one glass workspace.
+                Four core disciplines,{" "}
+                <span className="hero-accent-gradient italic">
+                  one glass workspace.
+                </span>
               </h2>
             </div>
             <p className="max-w-sm text-sm text-slate-600 dark:text-slate-400">
@@ -506,12 +514,13 @@ export function HomeView({
         <section className="cv-auto mt-16 sm:mt-22">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/22 bg-emerald-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-emerald-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                Start Right Here
+              <span className="brain-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
+                <span className="brain-dot h-1.5 w-1.5 rounded-full" />
+                <span className="brain-eyebrow-text">Start Right Here</span>
               </span>
               <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
-                Latest Lectures — Module 103
+                Latest Lectures —{" "}
+                <span className="hero-accent-gradient italic">Module 103</span>
               </h2>
             </div>
             <p className="max-w-sm text-sm text-slate-600 dark:text-slate-400">

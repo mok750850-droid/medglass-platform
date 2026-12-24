@@ -134,69 +134,51 @@ body {
   outline-offset: 2px;
 }
 
-/* Existing MedGlass Brand Mark Container — Luminous Brain-Prism Specular Rim Sheen */
+/* Existing MedGlass Brand Mark Container — Sculpted Jewel Brain-Prism Emblem */
 .brand-mark-badge {
   position: relative;
-  background-color: rgba(255, 255, 255, 0.72);
-  background-image: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.12) 0%,
-    rgba(139, 92, 246, 0.1) 62%,
-    rgba(244, 114, 182, 0.08) 100%
-  );
-  color: #0f172a;
+  background-color: #2563eb;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 60%),
+    linear-gradient(135deg, #0284c7 0%, #2563eb 40%, #7c3aed 78%, #c026d3 100%);
+  color: #ffffff;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-    0 2px 10px -2px rgba(59, 130, 246, 0.16);
-}
-
-.brand-mark-badge::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.62) 0%,
-    rgba(96, 165, 250, 0.48) 38%,
-    rgba(139, 92, 246, 0.56) 76%,
-    rgba(244, 114, 182, 0.42) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.72),
+    0 4px 12px -2px rgba(37, 99, 235, 0.38),
+    0 2px 8px -2px rgba(124, 58, 237, 0.28);
 }
 
 .dark .brand-mark-badge {
-  background-color: rgba(15, 23, 42, 0.52);
-  background-image: linear-gradient(
-    135deg,
-    rgba(56, 189, 248, 0.14) 0%,
-    rgba(167, 139, 250, 0.12) 64%,
-    rgba(244, 114, 182, 0.08) 100%
-  );
-  color: #f8fafc;
+  background-color: #2563eb;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 60%),
+    linear-gradient(135deg, #0ea5e9 0%, #3b82f6 38%, #8b5cf6 76%, #db2777 100%);
+  color: #ffffff;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
-    0 3px 12px -2px rgba(96, 165, 250, 0.2);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.56),
+    0 4px 16px -2px rgba(56, 189, 248, 0.42),
+    0 2px 10px -2px rgba(167, 139, 250, 0.34);
 }
 
-.dark .brand-mark-badge::before {
-  background: linear-gradient(
-    135deg,
-    rgba(125, 211, 252, 0.58) 0%,
-    rgba(96, 165, 250, 0.46) 38%,
-    rgba(167, 139, 250, 0.56) 76%,
-    rgba(244, 114, 182, 0.4) 100%
+/* Active Home Pill — Unmistakable Brain-Prism Glass Gradient State */
+.liquid-pill-active.liquid-pill-home-active {
+  background-color: rgba(255, 255, 255, 0.74);
+  background-image: linear-gradient(
+    120deg,
+    rgba(2, 132, 199, 0.16) 0%,
+    rgba(37, 99, 235, 0.14) 38%,
+    rgba(139, 92, 246, 0.16) 76%,
+    rgba(244, 114, 182, 0.12) 100%
   );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 4px 14px -4px rgba(37, 99, 235, 0.24),
+    0 2px 8px -2px rgba(124, 58, 237, 0.18);
 }
 
-/* Active Home Pill Brain-Prism Specular Hairline */
-.liquid-pill-home-active::before {
+.liquid-pill-active.liquid-pill-home-active::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -204,10 +186,10 @@ body {
   padding: 1px;
   background: linear-gradient(
     120deg,
-    rgba(2, 132, 199, 0.46) 0%,
-    rgba(59, 130, 246, 0.36) 42%,
-    rgba(139, 92, 246, 0.46) 80%,
-    rgba(244, 114, 182, 0.32) 100%
+    rgba(2, 132, 199, 0.65) 0%,
+    rgba(37, 99, 235, 0.54) 38%,
+    rgba(139, 92, 246, 0.64) 78%,
+    rgba(244, 114, 182, 0.48) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -217,14 +199,127 @@ body {
   pointer-events: none;
 }
 
-.dark .liquid-pill-home-active::before {
+.dark .liquid-pill-active.liquid-pill-home-active {
+  background-color: rgba(15, 23, 42, 0.42);
+  background-image: linear-gradient(
+    120deg,
+    rgba(56, 189, 248, 0.24) 0%,
+    rgba(96, 165, 250, 0.22) 38%,
+    rgba(167, 139, 250, 0.25) 76%,
+    rgba(244, 114, 182, 0.18) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    0 4px 16px -3px rgba(56, 189, 248, 0.28),
+    0 2px 10px -2px rgba(139, 92, 246, 0.24);
+}
+
+.dark .liquid-pill-active.liquid-pill-home-active::before {
   background: linear-gradient(
     120deg,
-    rgba(125, 211, 252, 0.52) 0%,
-    rgba(96, 165, 250, 0.4) 42%,
-    rgba(167, 139, 250, 0.52) 80%,
+    rgba(125, 211, 252, 0.7) 0%,
+    rgba(96, 165, 250, 0.56) 38%,
+    rgba(167, 139, 250, 0.7) 78%,
+    rgba(244, 114, 182, 0.52) 100%
+  );
+}
+
+/* Unified Brain-Prism Section Eyebrow Pill (replaces mismatched gold/plain-blue pills) */
+.brain-eyebrow {
+  position: relative;
+  background-image: linear-gradient(
+    120deg,
+    rgba(2, 132, 199, 0.13) 0%,
+    rgba(37, 99, 235, 0.11) 40%,
+    rgba(139, 92, 246, 0.13) 78%,
+    rgba(244, 114, 182, 0.1) 100%
+  );
+  color: #1e40af;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.72),
+    0 4px 14px -6px rgba(59, 130, 246, 0.24);
+}
+
+.brain-eyebrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(2, 132, 199, 0.45) 0%,
+    rgba(59, 130, 246, 0.38) 40%,
+    rgba(139, 92, 246, 0.46) 78%,
     rgba(244, 114, 182, 0.34) 100%
   );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dark .brain-eyebrow {
+  background-image: linear-gradient(
+    120deg,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(96, 165, 250, 0.14) 40%,
+    rgba(167, 139, 250, 0.17) 78%,
+    rgba(244, 114, 182, 0.12) 100%
+  );
+  color: #e0f2fe;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 4px 16px -6px rgba(96, 165, 250, 0.32);
+}
+
+.dark .brain-eyebrow::before {
+  background: linear-gradient(
+    120deg,
+    rgba(125, 211, 252, 0.5) 0%,
+    rgba(96, 165, 250, 0.42) 40%,
+    rgba(167, 139, 250, 0.52) 78%,
+    rgba(244, 114, 182, 0.38) 100%
+  );
+}
+
+.brain-eyebrow-text {
+  background-image: linear-gradient(
+    118deg,
+    #0369a1 0%,
+    #1d4ed8 38%,
+    #6d28d9 78%,
+    #a21caf 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .brain-eyebrow-text {
+  background-image: linear-gradient(
+    118deg,
+    #7dd3fc 0%,
+    #93c5fd 38%,
+    #c4b5fd 78%,
+    #f9a8d4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brain-dot {
+  background-image: linear-gradient(
+    135deg,
+    #00d4ff 0%,
+    #3b82f6 42%,
+    #8b5cf6 78%,
+    #f472b6 100%
+  );
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.65);
 }
 
 .num-tabular {
@@ -365,14 +460,14 @@ body {
     0px 4px 14px rgba(0, 0, 0, 0.48);
 }
 
-/* Hero Editorial Serif Gradient Accent (Extracted Brain Prism: Cyan -> Sapphire -> Orchid -> Whisper Rose) */
+/* Hero & Editorial Serif Gradient Accent (Extracted Brain Prism: Cyan -> Sapphire -> Orchid -> Prism Rose) */
 .hero-accent-gradient {
   background-image: linear-gradient(
     118deg,
     #0284c7 0%,
-    #2563eb 36%,
-    #8b5cf6 76%,
-    #d95fa8 100%
+    #2563eb 34%,
+    #7c3aed 72%,
+    #db2777 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -382,9 +477,9 @@ body {
 .dark .hero-accent-gradient {
   background-image: linear-gradient(
     118deg,
-    #7dd3fc 0%,
-    #60a5fa 34%,
-    #a78bfa 74%,
+    #38bdf8 0%,
+    #60a5fa 32%,
+    #a78bfa 70%,
     #f472b6 100%
   );
   -webkit-background-clip: text;
@@ -392,153 +487,113 @@ body {
   color: transparent;
 }
 
-/* Soft Hero-Only Brain-Prism Aurora (Pure CSS Radial Mesh — Zero Blur Filter, 60fps Mobile)
-   Light Mode: Slightly richer airy pastel prism behind Hero glass
-   Dark Mode: Whisper-subtle deep neural aura (zero neon disco) */
+/* Rich Hero-Only Brain-Prism Aurora (Pure CSS Radial Mesh — Zero Blur Filter, 60fps Mobile) */
 .hero-aurora-light {
   background-image:
-    radial-gradient(48% 44% at 18% 18%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0.045) 46%, transparent 74%),
-    radial-gradient(50% 46% at 80% 26%, rgba(167, 139, 250, 0.135) 0%, rgba(167, 139, 250, 0.042) 46%, transparent 74%),
-    radial-gradient(44% 40% at 64% 70%, rgba(96, 165, 250, 0.10) 0%, rgba(96, 165, 250, 0.03) 45%, transparent 72%),
-    radial-gradient(38% 34% at 32% 72%, rgba(244, 114, 182, 0.07) 0%, rgba(244, 114, 182, 0.02) 44%, transparent 72%);
+    radial-gradient(50% 46% at 16% 18%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.08) 44%, transparent 74%),
+    radial-gradient(52% 48% at 80% 24%, rgba(139, 92, 246, 0.22) 0%, rgba(139, 92, 246, 0.08) 44%, transparent 74%),
+    radial-gradient(46% 42% at 62% 70%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.05) 44%, transparent 72%),
+    radial-gradient(40% 36% at 32% 72%, rgba(244, 114, 182, 0.15) 0%, rgba(244, 114, 182, 0.045) 44%, transparent 72%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.9) 58%,
+    rgba(0, 0, 0, 0.9) 62%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.9) 58%,
+    rgba(0, 0, 0, 0.9) 62%,
     rgba(0, 0, 0, 0) 100%
   );
 }
 
 .hero-aurora-dark {
   background-image:
-    radial-gradient(46% 42% at 20% 20%, rgba(96, 165, 250, 0.055) 0%, rgba(96, 165, 250, 0.018) 46%, transparent 74%),
-    radial-gradient(50% 44% at 78% 28%, rgba(167, 139, 250, 0.055) 0%, rgba(167, 139, 250, 0.018) 46%, transparent 74%),
-    radial-gradient(42% 38% at 64% 70%, rgba(56, 189, 248, 0.04) 0%, rgba(56, 189, 248, 0.012) 45%, transparent 72%),
-    radial-gradient(36% 32% at 32% 72%, rgba(244, 114, 182, 0.028) 0%, transparent 70%);
+    radial-gradient(50% 46% at 16% 18%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0.075) 44%, transparent 74%),
+    radial-gradient(52% 48% at 80% 24%, rgba(167, 139, 250, 0.22) 0%, rgba(167, 139, 250, 0.075) 44%, transparent 74%),
+    radial-gradient(46% 42% at 62% 70%, rgba(96, 165, 250, 0.16) 0%, rgba(96, 165, 250, 0.05) 44%, transparent 72%),
+    radial-gradient(40% 36% at 32% 72%, rgba(244, 114, 182, 0.14) 0%, rgba(244, 114, 182, 0.04) 44%, transparent 72%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.88) 58%,
+    rgba(0, 0, 0, 0.9) 62%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.88) 58%,
+    rgba(0, 0, 0, 0.9) 62%,
     rgba(0, 0, 0, 0) 100%
   );
 }
 
 /* Primary Crystal Liquid Glass CTA Button
-   Light Mode: Sleek Charcoal-Obsidian Pill + Crisp White Text + Luminous Brain-Gradient Rim Sheen
-   Dark Mode: Crisp Luminous White Pill + Obsidian Text + Luminous Brain-Gradient Rim Sheen */
+   Deep Jewel-Toned Brain-Prism Gradient Fill (Cyan -> Sapphire -> Orchid -> Rose)
+   Calibrated for high-contrast crisp white text + glass top specular sheen + smooth hover lift */
 .crystal-cta {
   position: relative;
-  background-color: #0f172a;
-  background-image: linear-gradient(180deg, #182236 0%, #0f172a 100%);
+  background-color: #2563eb;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 44%, transparent 56%),
+    linear-gradient(118deg, #0369a1 0%, #1d4ed8 38%, #6d28d9 78%, #a21caf 100%);
   color: #ffffff;
+  text-shadow: 0 1px 1.5px rgba(15, 23, 42, 0.28);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.44),
-    inset -2px -2px 0px -2px rgba(167, 139, 250, 0.24),
-    inset -1.5px 2.5px 0px -2px rgba(0, 0, 0, 0.32),
-    inset 0px 3px 4px -2px rgba(0, 0, 0, 0.28),
-    0 14px 28px -8px rgba(15, 23, 42, 0.38),
-    0 4px 14px -2px rgba(59, 130, 246, 0.18);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.62),
+    inset 1.8px 3px 0px -2px rgba(125, 211, 252, 0.65),
+    inset -2px -2px 0px -2px rgba(244, 114, 182, 0.36),
+    0 14px 30px -8px rgba(37, 99, 235, 0.44),
+    0 6px 18px -4px rgba(124, 58, 237, 0.3);
   transition:
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms ease,
-    background-color 200ms ease;
-}
-
-.crystal-cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    122deg,
-    rgba(56, 189, 248, 0.62) 0%,
-    rgba(96, 165, 250, 0.48) 38%,
-    rgba(167, 139, 250, 0.58) 76%,
-    rgba(244, 114, 182, 0.42) 100%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0.78;
-  transition: opacity 200ms ease;
+    filter 200ms ease;
 }
 
 .crystal-cta:hover {
-  transform: translateY(-1.5px);
-  background-color: #111827;
-  background-image: linear-gradient(180deg, #1f293d 0%, #111827 100%);
+  transform: translateY(-2px);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.06) 46%, transparent 58%),
+    linear-gradient(118deg, #0284c7 0%, #2563eb 38%, #7c3aed 78%, #c026d3 100%);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.56),
-    inset -2px -2px 0px -2px rgba(167, 139, 250, 0.34),
-    inset -1.5px 2.5px 0px -2px rgba(0, 0, 0, 0.32),
-    inset 0px 3px 4px -2px rgba(0, 0, 0, 0.28),
-    0 18px 34px -8px rgba(15, 23, 42, 0.44),
-    0 6px 18px -2px rgba(96, 165, 250, 0.24);
-}
-
-.crystal-cta:hover::before {
-  opacity: 1;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.74),
+    inset 1.8px 3px 0px -2px rgba(125, 211, 252, 0.8),
+    inset -2px -2px 0px -2px rgba(244, 114, 182, 0.48),
+    0 18px 36px -8px rgba(37, 99, 235, 0.52),
+    0 8px 22px -4px rgba(124, 58, 237, 0.38);
 }
 
 .dark .crystal-cta {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 246, 252, 0.94) 100%);
-  background-color: rgba(244, 248, 255, 0.95);
-  color: #050914;
+  background-color: #2563eb;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.04) 44%, transparent 58%),
+    linear-gradient(118deg, #0284c7 0%, #2563eb 36%, #7c3aed 76%, #be185d 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(5, 9, 20, 0.36);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.92),
-    inset -2px -2px 0px -2px rgba(167, 139, 250, 0.32),
-    inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) 14%, transparent),
-    inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) 18%, transparent),
-    0 16px 36px -8px rgba(0, 0, 0, 0.65),
-    0 4px 16px -2px rgba(96, 165, 250, 0.22);
-}
-
-.dark .crystal-cta::before {
-  background: linear-gradient(
-    122deg,
-    rgba(56, 189, 248, 0.72) 0%,
-    rgba(96, 165, 250, 0.56) 38%,
-    rgba(167, 139, 250, 0.68) 76%,
-    rgba(244, 114, 182, 0.46) 100%
-  );
-  opacity: 0.74;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.56),
+    inset 1.8px 3px 0px -2px rgba(125, 211, 252, 0.72),
+    inset -2px -2px 0px -2px rgba(244, 114, 182, 0.42),
+    0 16px 34px -8px rgba(37, 99, 235, 0.5),
+    0 6px 20px -4px rgba(139, 92, 246, 0.38);
 }
 
 .dark .crystal-cta:hover {
-  filter: none;
-  background-image: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 255, 0.98) 100%);
-  background-color: rgba(252, 253, 255, 0.99);
+  transform: translateY(-2px);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.06) 46%, transparent 58%),
+    linear-gradient(118deg, #0ea5e9 0%, #3b82f6 36%, #8b5cf6 76%, #db2777 100%);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 1),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.96),
-    inset -2px -2px 0px -2px rgba(167, 139, 250, 0.44),
-    inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) 14%, transparent),
-    inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) 18%, transparent),
-    0 20px 40px -8px rgba(0, 0, 0, 0.72),
-    0 6px 20px -2px rgba(139, 92, 246, 0.28);
-}
-
-.dark .crystal-cta:hover::before {
-  opacity: 1;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.38),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.72),
+    inset 1.8px 3px 0px -2px rgba(125, 211, 252, 0.85),
+    inset -2px -2px 0px -2px rgba(244, 114, 182, 0.54),
+    0 20px 42px -8px rgba(56, 189, 248, 0.52),
+    0 8px 24px -4px rgba(167, 139, 250, 0.44);
 }
 
 /* =====================================================================

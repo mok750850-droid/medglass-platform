@@ -8,8 +8,7 @@ interface IconProps {
 
 export function BrandMark({ className = "h-6 w-6" }: IconProps) {
   const uid = useId().replace(/:/g, "");
-  const strokeGradId = `medglass-brain-stroke-${uid}`;
-  const fillGradId = `medglass-brain-fill-${uid}`;
+  const nodeGradId = `medglass-brain-node-${uid}`;
 
   return (
     <svg
@@ -21,29 +20,16 @@ export function BrandMark({ className = "h-6 w-6" }: IconProps) {
     >
       <defs>
         <linearGradient
-          id={strokeGradId}
-          x1="3"
-          y1="3"
-          x2="29"
-          y2="29"
+          id={nodeGradId}
+          x1="12"
+          y1="12"
+          x2="20"
+          y2="20"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="var(--brain-cyan, #0284c7)" />
-          <stop offset="48%" stopColor="var(--brain-sapphire, #2563eb)" />
-          <stop offset="84%" stopColor="var(--brain-violet, #8b5cf6)" />
-          <stop offset="100%" stopColor="var(--brain-rose, #f472b6)" />
-        </linearGradient>
-        <linearGradient
-          id={fillGradId}
-          x1="3"
-          y1="3"
-          x2="29"
-          y2="29"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.14" />
-          <stop offset="56%" stopColor="#8B5CF6" stopOpacity="0.13" />
-          <stop offset="100%" stopColor="#F472B6" stopOpacity="0.09" />
+          <stop offset="0%" stopColor="#7DD3FC" />
+          <stop offset="52%" stopColor="#C4B5FD" />
+          <stop offset="100%" stopColor="#F9A8D4" />
         </linearGradient>
       </defs>
       <rect
@@ -52,23 +38,23 @@ export function BrandMark({ className = "h-6 w-6" }: IconProps) {
         width="27"
         height="27"
         rx="9"
-        fill={`url(#${fillGradId})`}
-        stroke={`url(#${strokeGradId})`}
-        strokeWidth="1.5"
+        fill="rgba(255,255,255,0.12)"
+        stroke="rgba(255,255,255,0.48)"
+        strokeWidth="1.45"
       />
       <path
         d="M16 8.5V23.5M8.5 16H23.5"
         stroke="currentColor"
-        strokeWidth="2.1"
+        strokeWidth="2.2"
         strokeLinecap="round"
       />
       <circle
         cx="16"
         cy="16"
         r="3.25"
-        className="fill-white dark:fill-[#090D18]"
-        stroke={`url(#${strokeGradId})`}
-        strokeWidth="1.65"
+        fill={`url(#${nodeGradId})`}
+        stroke="currentColor"
+        strokeWidth="1.5"
       />
     </svg>
   );

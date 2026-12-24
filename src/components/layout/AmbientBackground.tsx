@@ -7,8 +7,9 @@ import { getLectureById, isValidSubjectId, SUBJECTS } from "@/data/curriculum";
 /**
  * Zero-lag pure CSS multi-stop radial-gradient ambient canvas + organic 540px
  * Poisson-scattered medical line-art SVG tile (.medical-doodle-pattern in globals.css).
- * Light Mode: Clean Pearl canvas (#F4F8FF) with ultra-soft airy Brain-Prism pastel washes (~6-9%).
- * Dark Mode: Calm Obsidian canvas (#090D18) with whisper-subtle Brain-Prism tints (~3-4.5% max, zero disco).
+ * Light Mode & Dark Mode: Clearly visible 25%-opacity Brain-Prism aurora orbs
+ * (Cyan #38BDF8, Sapphire #60A5FA, Orchid Violet #8B5CF6/#A78BFA, Prism Rose #F472B6)
+ * distributed smoothly across the page behind the translucent glass cards.
  * Subject & Watch routes retain their own distinct subject-tinted wash.
  */
 export function AmbientBackground() {
@@ -37,43 +38,48 @@ export function AmbientBackground() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{ contain: "strict" }}
     >
-      {/* Light Mode: Clean Pearl Canvas + Ultra-Soft Airy Brain-Prism Pastel Washes (~6-9% opacity) */}
+      {/* Light Mode: Clean Pearl Canvas (#F4F8FF) + Rich 25%-Opacity Brain-Prism Aurora Orbs */}
       <div
         className="absolute inset-0 dark:hidden"
         style={{
           backgroundColor: "#F4F8FF",
           backgroundImage: activeLightRgb
             ? [
-                `radial-gradient(62% 54% at 14% 8%, rgba(${activeLightRgb}, 0.22) 0%, rgba(${activeLightRgb}, 0.08) 42%, transparent 74%)`,
-                `radial-gradient(52% 46% at 88% 18%, rgba(${activeLightRgb}, 0.10) 0%, transparent 72%)`,
-                `radial-gradient(72% 40% at 50% 0%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.18) 54%, transparent 100%)`,
+                `radial-gradient(62% 54% at 14% 8%, rgba(${activeLightRgb}, 0.25) 0%, rgba(${activeLightRgb}, 0.10) 42%, transparent 74%)`,
+                `radial-gradient(52% 46% at 88% 18%, rgba(${activeLightRgb}, 0.14) 0%, transparent 72%)`,
+                `radial-gradient(56% 48% at 50% 94%, rgba(${activeLightRgb}, 0.12) 0%, transparent 74%)`,
+                `radial-gradient(72% 40% at 50% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.14) 54%, transparent 100%)`,
               ].join(", ")
             : [
-                `radial-gradient(60% 50% at 14% 12%, rgba(56, 189, 248, 0.085) 0%, rgba(56, 189, 248, 0.028) 44%, transparent 74%)`,
-                `radial-gradient(56% 48% at 88% 18%, rgba(167, 139, 250, 0.08) 0%, rgba(167, 139, 250, 0.026) 44%, transparent 74%)`,
-                `radial-gradient(58% 48% at 24% 86%, rgba(96, 165, 250, 0.068) 0%, rgba(96, 165, 250, 0.02) 45%, transparent 76%)`,
-                `radial-gradient(50% 44% at 84% 82%, rgba(244, 114, 182, 0.055) 0%, rgba(167, 139, 250, 0.022) 46%, transparent 76%)`,
-                `radial-gradient(74% 38% at 50% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.2) 52%, transparent 100%)`,
+                `radial-gradient(58% 48% at 14% 8%, rgba(56, 189, 248, 0.25) 0%, rgba(56, 189, 248, 0.11) 38%, transparent 70%)`,
+                `radial-gradient(56% 48% at 86% 14%, rgba(139, 92, 246, 0.25) 0%, rgba(139, 92, 246, 0.10) 38%, transparent 72%)`,
+                `radial-gradient(54% 46% at 16% 54%, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0.085) 40%, transparent 72%)`,
+                `radial-gradient(50% 44% at 84% 58%, rgba(244, 114, 182, 0.22) 0%, rgba(167, 139, 250, 0.085) 40%, transparent 72%)`,
+                `radial-gradient(60% 48% at 48% 94%, rgba(56, 189, 248, 0.24) 0%, rgba(167, 139, 250, 0.11) 42%, transparent 76%)`,
+                `radial-gradient(72% 36% at 50% 0%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.12) 52%, transparent 100%)`,
               ].join(", "),
         }}
       />
 
-      {/* Dark Mode: Deep Calm Midnight Obsidian (#090D18) + Whisper-Subtle Brain-Prism Tint (<=4.5% max) */}
+      {/* Dark Mode: Deep Obsidian Canvas (#090D18) + Clearly Visible 25%-Opacity Brain-Prism Aurora Orbs */}
       <div
         className="absolute inset-0 hidden dark:block"
         style={{
           backgroundColor: "#090D18",
           backgroundImage: activeRgb
             ? [
-                `radial-gradient(56% 46% at 18% 6%, rgba(${activeRgb}, 0.16) 0%, rgba(${activeRgb}, 0.06) 40%, transparent 72%)`,
-                `radial-gradient(48% 42% at 86% 24%, rgba(${activeRgb}, 0.075) 0%, transparent 72%)`,
+                `radial-gradient(56% 46% at 18% 6%, rgba(${activeRgb}, 0.24) 0%, rgba(${activeRgb}, 0.09) 40%, transparent 72%)`,
+                `radial-gradient(48% 42% at 86% 24%, rgba(${activeRgb}, 0.13) 0%, transparent 72%)`,
+                `radial-gradient(52% 44% at 48% 94%, rgba(${activeRgb}, 0.11) 0%, transparent 74%)`,
                 `radial-gradient(72% 44% at 50% 0%, rgba(148, 163, 184, 0.045) 0%, transparent 65%)`,
               ].join(", ")
             : [
-                `radial-gradient(56% 46% at 16% 10%, rgba(96, 165, 250, 0.044) 0%, rgba(96, 165, 250, 0.014) 44%, transparent 74%)`,
-                `radial-gradient(52% 44% at 86% 22%, rgba(167, 139, 250, 0.042) 0%, rgba(167, 139, 250, 0.014) 44%, transparent 74%)`,
-                `radial-gradient(54% 44% at 50% 94%, rgba(56, 189, 248, 0.032) 0%, rgba(167, 139, 250, 0.012) 44%, transparent 76%)`,
-                `radial-gradient(70% 40% at 50% 0%, rgba(148, 163, 184, 0.038) 0%, transparent 65%)`,
+                `radial-gradient(56% 46% at 14% 8%, rgba(56, 189, 248, 0.25) 0%, rgba(56, 189, 248, 0.10) 38%, transparent 70%)`,
+                `radial-gradient(54% 46% at 86% 16%, rgba(167, 139, 250, 0.25) 0%, rgba(167, 139, 250, 0.10) 38%, transparent 72%)`,
+                `radial-gradient(52% 44% at 16% 56%, rgba(96, 165, 250, 0.22) 0%, rgba(96, 165, 250, 0.08) 40%, transparent 72%)`,
+                `radial-gradient(48% 42% at 84% 60%, rgba(244, 114, 182, 0.20) 0%, rgba(167, 139, 250, 0.075) 40%, transparent 72%)`,
+                `radial-gradient(58% 46% at 48% 94%, rgba(56, 189, 248, 0.24) 0%, rgba(139, 92, 246, 0.10) 42%, transparent 76%)`,
+                `radial-gradient(70% 40% at 50% 0%, rgba(148, 163, 184, 0.04) 0%, transparent 65%)`,
               ].join(", "),
         }}
       />

@@ -46,7 +46,7 @@ const NAV_LIGHT_STYLES: Record<
   { activeText: string; pillTint: string }
 > = {
   home: {
-    activeText: "text-[#1D4ED8] dark:text-[#E0F2FE]",
+    activeText: "text-[#1D4ED8] dark:text-white",
     pillTint: "liquid-pill-home-active",
   },
   physiology: {
@@ -241,7 +241,7 @@ export function FloatingNavbar() {
                       />
                     )}
                     <span className="relative z-10 flex items-center gap-1.5">
-                      {item.accentHex && (
+                      {item.accentHex ? (
                         <span
                           className="h-1.5 w-1.5 rounded-full transition-transform duration-150"
                           style={{
@@ -250,6 +250,10 @@ export function FloatingNavbar() {
                             transform: isActive ? "scale(1.2)" : "scale(1)",
                           }}
                         />
+                      ) : (
+                        isActive && (
+                          <span className="brain-dot h-1.5 w-1.5 rounded-full" />
+                        )
                       )}
                       {item.label}
                     </span>
@@ -462,7 +466,7 @@ export function FloatingNavbar() {
                         className={`flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                           isActive
                             ? item.id === "home"
-                              ? "border border-[#38BDF8]/30 bg-gradient-to-r from-[#38BDF8]/[0.10] to-[#A78BFA]/[0.10] text-[#1D4ED8] dark:border-[#60A5FA]/32 dark:from-[#38BDF8]/[0.12] dark:to-[#A78BFA]/[0.12] dark:text-[#E0F2FE]"
+                              ? "border border-[#38BDF8]/40 bg-gradient-to-r from-[#0284C7]/[0.14] via-[#3B82F6]/[0.12] to-[#8B5CF6]/[0.14] text-[#1D4ED8] dark:border-[#60A5FA]/42 dark:from-[#38BDF8]/[0.20] dark:via-[#60A5FA]/[0.18] dark:to-[#A78BFA]/[0.20] dark:text-white"
                               : "bg-slate-900/8 text-slate-950 dark:bg-white/12 dark:text-white"
                             : "text-slate-600 hover:bg-slate-900/5 dark:text-slate-300 dark:hover:bg-white/6"
                         }`}
@@ -476,9 +480,7 @@ export function FloatingNavbar() {
                           ) : (
                             <span
                               className={`h-2 w-2 rounded-full ${
-                                isActive
-                                  ? "bg-gradient-to-br from-[#0284C7] via-[#3B82F6] to-[#8B5CF6] dark:from-[#7DD3FC] dark:via-[#60A5FA] dark:to-[#A78BFA]"
-                                  : "bg-slate-400"
+                                isActive ? "brain-dot" : "bg-slate-400"
                               }`}
                             />
                           )}

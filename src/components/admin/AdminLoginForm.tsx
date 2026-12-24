@@ -124,9 +124,9 @@ export function AdminLoginForm() {
               <BrandMark className="h-6 w-6" />
             </span>
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white/75 px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider text-slate-600 uppercase dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-300">
-                <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-                Protected Studio
+              <span className="brain-eyebrow inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider uppercase">
+                <ShieldCheck className="h-3 w-3 text-[#2563EB] dark:text-[#7DD3FC]" />
+                <span className="brain-eyebrow-text">Protected Studio</span>
               </span>
               <h1 className="mt-1 font-serif text-3xl leading-none tracking-tight text-slate-950 dark:text-white">
                 Admin Sign In
