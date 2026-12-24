@@ -23,8 +23,9 @@
 
   /* Glassier, more translucent reading fill so sunlit pastel mesh & blue medical doodles frost softly underneath */
   --card-surface: color-mix(in srgb, #bbbbbc 12%, rgba(255, 255, 255, 0.48));
-  --card-surface-strong: color-mix(in srgb, #bbbbbc 14%, rgba(255, 255, 255, 0.74));
+  --card-surface-strong: rgba(255, 255, 255, 0.84);
   --pill-surface: color-mix(in srgb, #bbbbbc 14%, rgba(255, 255, 255, 0.38));
+  --nav-surface: rgba(255, 255, 255, 0.72);
   --card-sheen-core: rgba(255, 255, 255, 0.56);
   --card-rim-core: rgba(255, 255, 255, 0.98);
   --glass-card-border-width: 1.5px;
@@ -37,25 +38,26 @@
 }
 
 .dark {
-  --bg-canvas: #03060e;
+  --bg-canvas: #0e1424;
   --text-primary: #f3f6fc;
-  --text-secondary: #9aa9c1;
-  --text-muted: #6d7d96;
+  --text-secondary: #a2b2ca;
+  --text-muted: #7688a3;
 
-  /* Authentic Apple Liquid Glass Material Tokens (Dark Mode - Deep Obsidian) */
+  /* Authentic Apple Liquid Glass Material Tokens (Dark Mode - Deep Slate-Obsidian) */
   --c-glass: #bbbbbc;
   --c-light: #ffffff;
   --c-dark: #000000;
-  --glass-reflex-light: 0.5;
-  --glass-reflex-dark: 2.1;
+  --glass-reflex-light: 0.54;
+  --glass-reflex-dark: 2.0;
 
-  /* Glassier obsidian translucent fill so fine medical doodles softly frost through */
-  --card-surface: color-mix(in srgb, #bbbbbc 8%, rgba(12, 18, 32, 0.46));
-  --card-surface-strong: color-mix(in srgb, #bbbbbc 10%, rgba(12, 18, 32, 0.74));
-  --pill-surface: color-mix(in srgb, #bbbbbc 10%, rgba(10, 16, 30, 0.46));
+  /* Glassier slate-obsidian translucent fill so fine medical doodles softly frost through */
+  --card-surface: color-mix(in srgb, #bbbbbc 8%, rgba(20, 28, 48, 0.5));
+  --card-surface-strong: rgba(18, 23, 38, 0.86);
+  --pill-surface: color-mix(in srgb, #bbbbbc 10%, rgba(18, 25, 42, 0.5));
+  --nav-surface: rgba(18, 23, 38, 0.72);
   --card-sheen-core: rgba(255, 255, 255, 0.16);
   --card-rim-core: rgba(255, 255, 255, 0.78);
-  --glass-card-border: rgba(226, 232, 240, 0.145);
+  --glass-card-border: rgba(226, 232, 240, 0.155);
 
   /* Rich deep floating 3D shadows */
   --float-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.68), 0 4px 14px rgba(0, 0, 0, 0.45);
@@ -98,11 +100,10 @@ body {
 
 /* =====================================================================
    1A. STRONG CRYSTAL LIQUID GLASS (.liquid-pill & .liquid-nav-shell)
-   Higher 3D elevation + crisp negative-spread bevels + blur(12px) saturate(165%)
+   Higher 3D elevation + crisp negative-spread bevels + true frosted blur
    (Zero heavy SVG filters, zero nested backdrop-filter)
    ===================================================================== */
-.liquid-pill,
-.liquid-nav-shell {
+.liquid-pill {
   position: relative;
   background-color: var(--pill-surface);
   backdrop-filter: blur(12px) saturate(165%);
@@ -121,6 +122,30 @@ body {
     background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Floating Top Navbar: True strong frosted glass diffusion on desktop + mobile Chrome/Safari */
+.liquid-nav-shell {
+  position: relative;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  background-color: var(--nav-surface);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 18%), transparent),
+    inset 2px 3.2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 95%), transparent),
+    inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 82%), transparent),
+    inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 58%), transparent),
+    inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 14%), transparent),
+    inset -1.6px 2.8px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 24%), transparent),
+    inset 0px 3.2px 4.5px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 22%), transparent),
+    inset 2px -6.5px 1px -4px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 12%), transparent),
+    var(--float-shadow-nav);
+  transition:
+    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Nested-safe Crystal Liquid Chip (NO nested backdrop-filter — zero GPU double-pass!) */
@@ -287,9 +312,12 @@ body {
 
 .liquid-glass-strong {
   position: relative;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
   background-color: var(--card-surface-strong);
-  backdrop-filter: blur(14px) saturate(170%);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
   box-shadow:
     inset 0 0 0 var(--glass-card-border-width) var(--glass-card-border),
     inset 2px 3.2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 86%), transparent),
@@ -399,7 +427,7 @@ body {
 }
 
 .dark .medical-doodle-pattern {
-  opacity: 0.07;
+  opacity: 0.14;
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'540'%20height%3D'540'%20viewBox%3D'0%200%20540%20540'%20fill%3D'none'%20stroke%3D'%23E2E8F0'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cg%20transform%3D'translate(484%20410)%20rotate(-44)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(494%2044)%20rotate(-44)%20scale(1.06)'%20stroke-width%3D'1.13'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%2045)%20rotate(31)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(405%20463)%20rotate(-11)%20scale(0.96)'%20stroke-width%3D'1.25'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(402%20263)%20rotate(-3)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(180%20489)%20rotate(1)%20scale(0.94)'%20stroke-width%3D'1.28'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(165%20105)%20rotate(10)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(138%20263)%20rotate(0)%20scale(1.08)'%20stroke-width%3D'1.11'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(62%20201)%20rotate(-9)%20scale(1.04)'%20stroke-width%3D'1.15'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(287%20456)%20rotate(-16)%20scale(1.03)'%20stroke-width%3D'1.17'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(77%20510)%20rotate(-29)%20scale(1.02)'%20stroke-width%3D'1.18'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(309%20218)%20rotate(-42)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%20360)%20rotate(-6)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-4%20-13.5%20V-6.2%20C-4%20-3.8%20-7.2%20-3.4%20-7.2%20-1.2%20C-7.2%200.8%20-4.4%201.6%20-1.8%200.4%20C0.4%20-0.6%202.2%201.2%204.6%200.6%20C6.8%200%207.4%20-2.2%205.4%20-3.8%20C4.2%20-4.8%204%20-5.4%204%20-6.8%20V-13.5'%2F%3E%3Cpath%20d%3D'M-4%2013.5%20V7.2%20C-4%205.2%20-6.8%204.4%20-6.2%202.6%20C-5.4%200.8%20-2.6%202.6%200%202.6%20C2.6%202.6%205.4%200.8%206.2%202.6%20C6.8%204.4%204%205.2%204%207.2%20V13.5'%2F%3E%3Cpath%20d%3D'M-9.5%20-2.6%20C-11.2%200%20-11.2%202.6%20-9.5%205.2%20M9.5%20-2.6%20C11.2%200%2011.2%202.6%209.5%205.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(482%20154)%20rotate(32)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(85%20343)%20rotate(41)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(181%20341)%20rotate(-16)%20scale(0.95)'%20stroke-width%3D'1.26'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(499%20310)%20rotate(33)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(241%2035)%20rotate(-15)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(285%20336)%20rotate(-27)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(374%20138)%20rotate(-4)%20scale(1.1)'%20stroke-width%3D'1.09'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(67%2064)%20rotate(26)%20scale(1.11)'%20stroke-width%3D'1.08'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(283%20130)%20rotate(39)%20scale(1.07)'%20stroke-width%3D'1.12'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(220%20203)%20rotate(-25)%20scale(1.01)'%20stroke-width%3D'1.19'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(510%20498)%20rotate(18)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(48%20423)%20rotate(-3)%20scale(0.98)'%20stroke-width%3D'1.22'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 
