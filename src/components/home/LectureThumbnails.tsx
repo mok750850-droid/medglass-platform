@@ -85,6 +85,8 @@ export function LectureCoverThumbnail({
         <img
           src={resolvedSrc}
           alt={theme.imageAlt}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.045] dark:brightness-[0.84] dark:contrast-[1.06] dark:saturate-[1.08]"
         />
       ) : (
@@ -92,6 +94,9 @@ export function LectureCoverThumbnail({
           src={resolvedSrc}
           alt={theme.imageAlt}
           fill
+          loading="lazy"
+          decoding="async"
+          quality={80}
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.045] dark:brightness-[0.84] dark:contrast-[1.06] dark:saturate-[1.08]"
         />

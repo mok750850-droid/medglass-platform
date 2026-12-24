@@ -9,7 +9,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 px-4 pb-10 sm:px-6">
+    <footer className="cv-auto mt-24 px-4 pb-10 sm:px-6">
       {/* Outer footer owns the backdrop-filter; inner channel pills use zero-blur .liquid-chip */}
       <div className="liquid-glass mx-auto max-w-6xl rounded-[30px] px-6 py-9 sm:px-9">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">

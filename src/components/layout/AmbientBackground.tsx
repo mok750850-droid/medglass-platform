@@ -36,6 +36,7 @@ export function AmbientBackground() {
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      style={{ contain: "strict" }}
     >
       {/* Light Mode: Luminous Sunlit Pastel Mesh Wash over #F4F8FF */}
       <div

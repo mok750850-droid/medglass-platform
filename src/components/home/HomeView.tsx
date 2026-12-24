@@ -284,7 +284,7 @@ export function HomeView({
         </section>
 
         {/* ==================== 3. 4-SUBJECT BENTO GRID ==================== */}
-        <section id="subjects-grid" className="scroll-mt-24 py-8 sm:py-10">
+        <section id="subjects-grid" className="cv-auto scroll-mt-24 py-8 sm:py-10">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="tabular-nums inline-flex items-center gap-1.5 rounded-full border border-sky-600/20 bg-sky-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-sky-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
@@ -493,7 +493,7 @@ export function HomeView({
         </section>
 
         {/* ==================== 4. LATEST LECTURES — MODULE 103 ==================== */}
-        <section className="mt-16 sm:mt-22">
+        <section className="cv-auto mt-16 sm:mt-22">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/22 bg-emerald-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-emerald-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">

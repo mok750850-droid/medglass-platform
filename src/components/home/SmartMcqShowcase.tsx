@@ -164,7 +164,7 @@ export function SmartMcqShowcase() {
   const isRevealed = Boolean(revealed[current.tier]) || hasAnswered;
 
   return (
-    <section className="mt-20 sm:mt-24">
+    <section className="cv-auto mt-20 sm:mt-24">
       <div className="mb-7 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span className="tabular-nums inline-flex items-center gap-1.5 rounded-full border border-amber-600/22 bg-amber-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-amber-800 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">

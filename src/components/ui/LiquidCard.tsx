@@ -35,6 +35,10 @@ export function LiquidCard({
 
   const handlePointerMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
+      if (event.pointerType !== "mouse") {
+        onPointerMove?.(event);
+        return;
+      }
       const target = event.currentTarget;
       const clientX = event.clientX;
       const clientY = event.clientY;
