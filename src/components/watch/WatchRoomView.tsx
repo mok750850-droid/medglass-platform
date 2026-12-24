@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -15,7 +15,6 @@ import { getLecturesBySubject } from "@/data/curriculum";
 import type { Lecture, SubjectMeta } from "@/types/curriculum";
 import { SubjectIcon } from "@/components/icons/MedicalIcons";
 import { useProgress } from "@/components/providers/ProgressProvider";
-import { useTheme } from "@/components/providers/ThemeProvider";
 import { LiquidCard } from "@/components/ui/LiquidCard";
 import {
   YouTubePlayer,
@@ -46,13 +45,6 @@ export function WatchRoomView({
     hydrated,
   } = useProgress();
 
-  const { setRouteThemeOverride } = useTheme();
-
-  useEffect(() => {
-    setRouteThemeOverride(subject.id);
-    return () => setRouteThemeOverride(null);
-  }, [subject.id, setRouteThemeOverride]);
-
   const progress = hydrated ? getLectureProgress(lecture.id) : undefined;
   const isWatched = Boolean(progress?.watched);
 
@@ -78,10 +70,7 @@ export function WatchRoomView({
   };
 
   return (
-    <div
-      data-route-theme={subject.id}
-      className="mx-auto max-w-7xl px-4 sm:px-6"
-    >
+    <div className="mx-auto max-w-7xl px-4 sm:px-6">
       {/* Top Breadcrumb Bar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 sm:mb-5">
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -131,16 +120,22 @@ export function WatchRoomView({
           {/* Lecture Header Glass Card */}
           <LiquidCard
             accentRgb={subject.accentRgb}
-            className="liquid-glass-featured rounded-[26px] p-5 sm:p-6"
+            className="rounded-[26px] p-5 sm:p-6"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="theme-eyebrow tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase">
+              <span
+                className="tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase"
+                style={{
+                  backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                  color: subject.accentHex,
+                }}
+              >
                 <SubjectIcon iconKey={subject.iconKey} className="h-3.5 w-3.5" />
                 {subject.name} · L{String(lecture.lectureNumber).padStart(2, "0")}
               </span>
 
-              <span className="theme-panel tabular-nums inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold text-slate-700 dark:text-slate-200">
-                <Clock className="theme-ink h-3 w-3" />
+              <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-slate-900/8 bg-white/75 px-2.5 py-1 text-[11.5px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                <Clock className="h-3 w-3" />
                 {lecture.durationLabel}
               </span>
 
@@ -149,10 +144,10 @@ export function WatchRoomView({
               </span>
             </div>
 
-            <h1 className="hero-accent-gradient mt-3.5 font-serif text-3xl leading-tight tracking-tight sm:text-4xl">
+            <h1 className="mt-3.5 font-serif text-3xl leading-tight tracking-tight text-slate-950 sm:text-4xl dark:text-white">
               {lecture.title}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200/90">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300/90">
               {lecture.subtitle}
             </p>
           </LiquidCard>
@@ -165,12 +160,15 @@ export function WatchRoomView({
             >
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <ListVideo className="theme-ink h-4.5 w-4.5" />
-                  <h2 className="theme-ink-strong font-serif text-2xl">
+                  <ListVideo
+                    className="h-4.5 w-4.5"
+                    style={{ color: subject.accentHex }}
+                  />
+                  <h2 className="font-serif text-2xl text-slate-950 dark:text-white">
                     Video Chapter Timestamps
                   </h2>
                 </div>
-                <span className="theme-ink text-xs font-semibold">
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Tap any timestamp to seek
                 </span>
               </div>
@@ -187,17 +185,17 @@ export function WatchRoomView({
                       }
                       className={`group flex min-h-[52px] items-start gap-3 rounded-2xl border p-3.5 text-left transition-colors ${
                         isActive
-                          ? "border-[rgba(var(--theme-accent-rgb),0.42)] bg-[rgba(var(--theme-accent-rgb),0.1)] shadow-sm dark:border-[rgba(var(--theme-bright-rgb),0.45)] dark:bg-[rgba(var(--theme-accent-rgb),0.18)]"
-                          : "theme-panel hover:border-[rgba(var(--theme-accent-rgb),0.34)]"
+                          ? "border-slate-900/18 bg-white/95 shadow-sm dark:border-white/22 dark:bg-white/[0.1]"
+                          : "border-slate-900/7 bg-white/65 hover:border-slate-900/16 hover:bg-white/90 dark:border-white/8 dark:bg-white/[0.035] dark:hover:border-white/16 dark:hover:bg-white/[0.07]"
                       }`}
                     >
                       <span
                         className="tabular-nums mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-bold"
                         style={{
                           backgroundColor: isActive
-                            ? "var(--theme-cta-start)"
-                            : "rgba(var(--theme-accent-rgb), 0.16)",
-                          color: isActive ? "#ffffff" : "var(--theme-ink-strong)",
+                            ? subject.accentHex
+                            : `rgba(${subject.accentRgb}, 0.14)`,
+                          color: isActive ? "#050914" : subject.accentHex,
                         }}
                       >
                         <Play className="h-2.5 w-2.5 fill-current" />
@@ -232,9 +230,9 @@ export function WatchRoomView({
                   href={`/watch/${prevLecture.id}`}
                   className="liquid-glass flex items-center gap-3 rounded-2xl p-4 hover:-translate-y-0.5"
                 >
-                  <ArrowLeft className="theme-ink h-4 w-4 shrink-0" />
+                  <ArrowLeft className="h-4 w-4 shrink-0 text-slate-500" />
                   <div className="min-w-0">
-                    <span className="theme-ink tabular-nums text-[11px] font-bold uppercase">
+                    <span className="tabular-nums text-[11px] font-semibold text-slate-400 uppercase">
                       Previous · L{prevLecture.lectureNumber}
                     </span>
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
@@ -252,14 +250,14 @@ export function WatchRoomView({
                   className="liquid-glass flex items-center justify-between gap-3 rounded-2xl p-4 text-right hover:-translate-y-0.5"
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="theme-ink tabular-nums text-[11px] font-bold uppercase">
+                    <span className="tabular-nums text-[11px] font-semibold text-slate-400 uppercase">
                       Up Next · L{nextLecture.lectureNumber}
                     </span>
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                       {nextLecture.title}
                     </p>
                   </div>
-                  <ArrowRight className="theme-ink h-4 w-4 shrink-0" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500" />
                 </Link>
               )}
             </div>

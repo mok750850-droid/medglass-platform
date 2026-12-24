@@ -64,17 +64,7 @@ export function HomeView({
   return (
     <>
       {/* ==================== 1. FULL-VIEWPORT (100svh) SCULPTED PEARL-GLASS 3D HERO ==================== */}
-      <section className="relative -mt-24 flex min-h-[100svh] flex-col justify-between overflow-x-clip pt-[68px] pb-3.5 sm:pt-22 sm:pb-7 lg:pt-24 lg:pb-8">
-        {/* Subtle Clinical Sapphire Hero-Only Ambient Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-          style={{ contain: "paint" }}
-        >
-          <div className="hero-aurora-light absolute inset-0 dark:hidden" />
-          <div className="hero-aurora-dark absolute inset-0 hidden dark:block" />
-        </div>
-
+      <section className="relative -mt-24 flex min-h-[100svh] flex-col justify-between pt-[68px] pb-3.5 sm:pt-22 sm:pb-7 lg:pt-24 lg:pb-8">
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-2.5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Interactive 3D Sculpted Frosted Pearl-Glass Medical Centerpiece */}
@@ -99,7 +89,7 @@ export function HomeView({
                   Module 103 · Open Study Platform
                 </span>
                 {hydrated && totalWatched > 0 && (
-                  <span className="tabular-nums rounded-full bg-[#2563EB]/16 px-2 py-0.5 text-[10.5px] font-semibold text-[#2563EB] sm:text-[11px] dark:bg-[#3B82F6]/24 dark:text-[#93C5FD]">
+                  <span className="tabular-nums rounded-full bg-sky-500/15 px-2 py-0.5 text-[10.5px] font-semibold text-sky-700 sm:text-[11px] dark:text-sky-300">
                     {totalWatched}/{totalModuleLectures} Watched
                   </span>
                 )}
@@ -132,36 +122,36 @@ export function HomeView({
                   href={firstLectureHref}
                   className="liquid-pill inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-slate-900 hover:-translate-y-0.5 sm:min-h-[48px] sm:w-auto sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-[14px] dark:text-slate-100"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/14 text-[#1D4ED8] sm:h-6 sm:w-6 dark:bg-[#3B82F6]/22 dark:text-[#60A5FA]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-sky-600 sm:h-6 sm:w-6 dark:text-sky-400">
                     <Play className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
                   </span>
                   <span>Start Watching</span>
                 </Link>
               </div>
 
-              {/* Live Stats Liquid Glass KPI Strip (richer Sapphire-tinted frosted glass for hierarchy) */}
-              <div className="liquid-glass liquid-glass-featured mt-3.5 grid grid-cols-2 overflow-hidden rounded-[20px] sm:mt-7 sm:grid-cols-4 sm:rounded-[24px]">
+              {/* Live Stats Liquid Glass Strip (2x2 mobile, 4-col desktop) */}
+              <div className="liquid-glass mt-3.5 grid grid-cols-2 overflow-hidden rounded-[20px] sm:mt-7 sm:grid-cols-4 sm:rounded-[24px]">
                 {SITE_CONFIG.heroStats.map((stat, idx) => (
                   <div
                     key={stat.label}
                     className={`flex flex-col items-start justify-center px-3 py-2.5 sm:px-4 sm:py-3.5 ${
                       idx % 2 === 1
-                        ? "border-l border-[#2563EB]/12 dark:border-[#60A5FA]/15"
+                        ? "border-l border-slate-900/7 dark:border-white/8"
                         : ""
                     } ${
                       idx >= 2
-                        ? "border-t border-[#2563EB]/12 sm:border-t-0 dark:border-[#60A5FA]/15"
+                        ? "border-t border-slate-900/7 sm:border-t-0 dark:border-white/8"
                         : ""
                     } ${
                       idx > 0
-                        ? "sm:border-l sm:border-[#2563EB]/12 sm:dark:border-[#60A5FA]/15"
+                        ? "sm:border-l sm:border-slate-900/7 sm:dark:border-white/8"
                         : ""
                     }`}
                   >
-                    <span className="tabular-nums text-[12px] font-semibold tracking-tight text-slate-950 sm:text-[13.5px] dark:text-white">
+                    <span className="tabular-nums text-[12px] font-semibold tracking-tight text-slate-900 sm:text-[13.5px] dark:text-white">
                       {stat.label}
                     </span>
-                    <span className="mt-0.5 text-[10px] text-slate-600 sm:text-[11.5px] dark:text-slate-300/80">
+                    <span className="mt-0.5 text-[10px] text-slate-500 sm:text-[11.5px] dark:text-slate-400">
                       {stat.sublabel}
                     </span>
                   </div>
@@ -187,7 +177,7 @@ export function HomeView({
               }}
               className="inline-flex"
             >
-              <ArrowDown className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+              <ArrowDown className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
             </motion.span>
           </a>
         </div>
@@ -227,16 +217,13 @@ export function HomeView({
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Spotlight Left Editorial Copy */}
             <div className="lg:col-span-5">
-              <span className="theme-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-                <Sparkles className="theme-ink h-3.5 w-3.5" />
-                <span>Interactive Preview</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-600/22 bg-rose-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-rose-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-rose-300">
+                <Sparkles className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
+                Interactive Preview
               </span>
 
               <h2 className="mt-3 font-serif text-4xl leading-[1.08] tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
-                Try a Live{" "}
-                <span className="hero-accent-gradient italic">
-                  Module 103 Question.
-                </span>
+                Try a Live Module 103 Question.
               </h2>
 
               <p className="mt-3.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300/90">
@@ -300,15 +287,12 @@ export function HomeView({
         <section id="subjects-grid" className="cv-auto scroll-mt-24 py-8 sm:py-10">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="theme-eyebrow tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-                <span className="theme-dot h-1.5 w-1.5 rounded-full" />
-                <span>Module 103 Curriculum</span>
+              <span className="tabular-nums inline-flex items-center gap-1.5 rounded-full border border-sky-600/20 bg-sky-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-sky-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400" />
+                Module 103 Curriculum
               </span>
               <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
-                Four core disciplines,{" "}
-                <span className="hero-accent-gradient italic">
-                  one glass workspace.
-                </span>
+                Four core disciplines, one glass workspace.
               </h2>
             </div>
             <p className="max-w-sm text-sm text-slate-600 dark:text-slate-400">
@@ -335,11 +319,27 @@ export function HomeView({
               return (
                 <LiquidCard
                   key={subject.id}
-                  data-card-tint={subject.id}
                   accentRgb={subject.accentRgb}
                   accentRim
                   className="group flex h-full flex-col justify-between overflow-hidden rounded-[30px] p-6 hover:-translate-y-1 sm:p-7"
                 >
+                  {/* Light Mode: Rich signature subject wash behind the glass */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
+                    style={{
+                      background: `radial-gradient(70% 62% at 96% 4%, rgba(${subject.lightAccentRgb}, 0.22) 0%, rgba(${subject.lightAccentRgb}, 0.08) 46%, transparent 78%), radial-gradient(52% 48% at 6% 96%, rgba(${subject.lightAccentRgb}, 0.12) 0%, transparent 72%)`,
+                    }}
+                  />
+                  {/* Dark Mode: Restrained corner tint */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 hidden opacity-65 transition-opacity duration-300 group-hover:opacity-100 dark:block"
+                    style={{
+                      background: `radial-gradient(56% 48% at 96% 4%, rgba(${subject.accentRgb}, 0.16) 0%, rgba(${subject.accentRgb}, 0.04) 48%, transparent 78%)`,
+                    }}
+                  />
+
                   <div>
                     {/* Card Top Row */}
                     <div className="flex items-start justify-between gap-4">
@@ -347,8 +347,8 @@ export function HomeView({
                       <div
                         className="flex h-13 w-13 items-center justify-center rounded-2xl border shadow-xs transition-transform duration-200 group-hover:scale-105 dark:hidden"
                         style={{
-                          backgroundColor: `rgba(${subject.lightAccentRgb}, 0.18)`,
-                          borderColor: `rgba(${subject.lightAccentRgb}, 0.38)`,
+                          backgroundColor: `rgba(${subject.lightAccentRgb}, 0.15)`,
+                          borderColor: `rgba(${subject.lightAccentRgb}, 0.34)`,
                           color: subject.lightAccentHex,
                         }}
                       >
@@ -361,8 +361,8 @@ export function HomeView({
                       <div
                         className="hidden h-13 w-13 items-center justify-center rounded-2xl border transition-transform duration-200 group-hover:scale-105 dark:flex"
                         style={{
-                          backgroundColor: `rgba(${subject.accentRgb}, 0.20)`,
-                          borderColor: `rgba(${subject.accentRgb}, 0.42)`,
+                          backgroundColor: `rgba(${subject.accentRgb}, 0.13)`,
+                          borderColor: `rgba(${subject.accentRgb}, 0.28)`,
                           color: subject.accentHex,
                         }}
                       >
@@ -373,24 +373,23 @@ export function HomeView({
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="theme-panel tabular-nums rounded-full border px-3 py-1 text-[11.5px] font-semibold text-slate-800 dark:text-slate-200">
+                        <span className="tabular-nums rounded-full border border-slate-900/10 bg-white/82 px-3 py-1 text-[11.5px] font-semibold text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
                           {subjectLectures.length} Lectures
                         </span>
                         <span
                           className="tabular-nums rounded-full border px-3 py-1 text-[11.5px] font-bold dark:hidden"
                           style={{
-                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.16)`,
-                            borderColor: `rgba(${subject.lightAccentRgb}, 0.34)`,
+                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.13)`,
+                            borderColor: `rgba(${subject.lightAccentRgb}, 0.26)`,
                             color: subject.lightAccentHex,
                           }}
                         >
                           {subject.mcqPoolCount} MCQs
                         </span>
                         <span
-                          className="tabular-nums hidden rounded-full border px-3 py-1 text-[11.5px] font-semibold dark:inline-flex"
+                          className="tabular-nums hidden rounded-full px-3 py-1 text-[11.5px] font-semibold dark:inline-flex"
                           style={{
-                            backgroundColor: `rgba(${subject.accentRgb}, 0.18)`,
-                            borderColor: `rgba(${subject.accentRgb}, 0.38)`,
+                            backgroundColor: `rgba(${subject.accentRgb}, 0.12)`,
                             color: subject.accentHex,
                           }}
                         >
@@ -405,7 +404,7 @@ export function HomeView({
                         <h3 className="font-serif text-3xl tracking-tight text-slate-950 sm:text-[34px] dark:text-white">
                           {subject.name}
                         </h3>
-                        <span className="text-[11.5px] font-semibold text-slate-600 dark:text-slate-300/80">
+                        <span className="text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
                           {subject.examWeight}
                         </span>
                       </div>
@@ -416,34 +415,34 @@ export function HomeView({
                         {subject.subtitle}
                       </p>
                       <p
-                        className="mt-1 hidden text-sm font-semibold dark:block"
+                        className="mt-1 hidden text-sm font-medium dark:block"
                         style={{ color: subject.accentHex }}
                       >
                         {subject.subtitle}
                       </p>
-                      <p className="mt-2.5 text-[14px] leading-relaxed text-slate-800 dark:text-slate-200/90">
+                      <p className="mt-2.5 text-[14px] leading-relaxed text-slate-800 dark:text-slate-300/85">
                         {subject.description}
                       </p>
                     </div>
 
-                    {/* Featured Lecture 1 Quick Pill (translucent subject-tinted panel) */}
+                    {/* Featured Lecture 1 Quick Pill */}
                     {lectureOne && (
                       <Link
                         href={`/watch/${lectureOne.id}`}
-                        className="theme-panel mt-5 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 transition-all hover:brightness-105"
+                        className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-white/74 px-4 py-3 transition-colors hover:border-slate-900/18 hover:bg-white/95 dark:border-white/8 dark:bg-white/[0.045] dark:hover:border-white/16 dark:hover:bg-white/[0.08]"
                       >
                         <div className="min-w-0">
-                          <span className="tabular-nums text-[11px] font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-300">
+                          <span className="tabular-nums text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                             Lecture 01 · {lectureOne.durationLabel}
                           </span>
-                          <p className="truncate text-[13.5px] font-semibold text-slate-950 dark:text-white">
+                          <p className="truncate text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
                             {lectureOne.title}
                           </p>
                         </div>
                         <span
                           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full dark:hidden"
                           style={{
-                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.18)`,
+                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.16)`,
                             color: subject.lightAccentHex,
                           }}
                         >
@@ -452,7 +451,7 @@ export function HomeView({
                         <span
                           className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full dark:flex"
                           style={{
-                            backgroundColor: `rgba(${subject.accentRgb}, 0.22)`,
+                            backgroundColor: `rgba(${subject.accentRgb}, 0.15)`,
                             color: subject.accentHex,
                           }}
                         >
@@ -463,26 +462,18 @@ export function HomeView({
                   </div>
 
                   {/* Card Footer: Progress & Open Hub CTA */}
-                  <div
-                    className="mt-6 flex items-center justify-between gap-4 border-t pt-4"
-                    style={{ borderColor: "rgba(var(--card-tint-rgb), 0.24)" }}
-                  >
+                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-900/8 pt-4 dark:border-white/8">
                     <div className="flex flex-1 items-center gap-3">
-                      <div
-                        className="h-2 flex-1 overflow-hidden rounded-full"
-                        style={{
-                          backgroundColor: "rgba(var(--card-tint-rgb), 0.18)",
-                        }}
-                      >
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
                         <div
                           className="h-full rounded-full transition-all duration-300"
                           style={{
                             width: `${progressPct}%`,
-                            backgroundColor: "rgb(var(--card-tint-rgb))",
+                            backgroundColor: subject.lightAccentHex,
                           }}
                         />
                       </div>
-                      <span className="tabular-nums shrink-0 text-[11.5px] font-semibold text-slate-700 dark:text-slate-300">
+                      <span className="tabular-nums shrink-0 text-[11.5px] font-semibold text-slate-600 dark:text-slate-400">
                         {watchedCount}/{subjectLectures.length} done
                       </span>
                     </div>
@@ -505,13 +496,12 @@ export function HomeView({
         <section className="cv-auto mt-16 sm:mt-22">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="theme-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-                <span className="theme-dot h-1.5 w-1.5 rounded-full" />
-                <span>Start Right Here</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/22 bg-emerald-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-emerald-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                Start Right Here
               </span>
               <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
-                Latest Lectures —{" "}
-                <span className="hero-accent-gradient italic">Module 103</span>
+                Latest Lectures — Module 103
               </h2>
             </div>
             <p className="max-w-sm text-sm text-slate-600 dark:text-slate-400">
@@ -564,7 +554,7 @@ export function HomeView({
                     </div>
 
                     {/* Quick Action Links */}
-                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--panel-border)] pt-4">
+                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-900/7 pt-4 dark:border-white/8">
                       <Link
                         href={`/watch/${lecture.id}`}
                         className="crystal-cta inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold sm:min-h-0 sm:flex-none sm:py-2"
@@ -579,7 +569,7 @@ export function HomeView({
                         rel="noopener noreferrer"
                         className="liquid-chip inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-semibold text-slate-800 hover:-translate-y-0.5 sm:min-h-0 sm:py-2 dark:text-slate-100"
                       >
-                        <FileText className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+                        <FileText className="h-3.5 w-3.5 text-sky-500" />
                         <span>Notes PDF</span>
                       </a>
 
@@ -589,7 +579,7 @@ export function HomeView({
                         rel="noopener noreferrer"
                         className="liquid-chip inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-semibold text-slate-800 hover:-translate-y-0.5 sm:min-h-0 sm:py-2 dark:text-slate-100"
                       >
-                        <Target className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-[#60A5FA]" />
+                        <Target className="h-3.5 w-3.5 text-emerald-500" />
                         <span>MCQ Bank</span>
                       </a>
                     </div>

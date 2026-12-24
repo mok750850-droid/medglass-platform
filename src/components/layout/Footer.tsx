@@ -16,7 +16,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-3 lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="brand-mark-badge flex h-8 w-8 items-center justify-center rounded-full">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 dark:bg-white/10 dark:text-white">
                 <BrandMark className="h-5 w-5" />
               </span>
               <span className="font-serif text-2xl text-slate-950 dark:text-white">
@@ -48,7 +48,7 @@ export function Footer() {
                   >
                     <span>{mod.label}</span>
                     {mod.status === "active" ? (
-                      <span className="theme-eyebrow rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wide">
+                      <span className="rounded-full bg-sky-500/14 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 dark:text-sky-300">
                         LIVE
                       </span>
                     ) : (

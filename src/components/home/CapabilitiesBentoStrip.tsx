@@ -9,15 +9,12 @@ export function CapabilitiesBentoStrip() {
     <section className="cv-auto mt-20 sm:mt-24">
       <div className="mb-7 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <span className="theme-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-            <span className="theme-dot h-1.5 w-1.5 rounded-full" />
-            <span>Platform Capabilities</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-600/22 bg-violet-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-violet-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-violet-600 dark:bg-violet-400" />
+            Platform Capabilities
           </span>
           <h2 className="mt-2.5 font-serif text-3xl tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-            Engineered around how medical students{" "}
-            <span className="hero-accent-gradient italic">
-              actually revise.
-            </span>
+            Engineered around how medical students actually revise.
           </h2>
         </div>
         <span className="text-xs font-semibold text-slate-600 dark:text-slate-400">
@@ -28,7 +25,7 @@ export function CapabilitiesBentoStrip() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Card A: Verbatim Department Book Notes */}
         <LiquidCard
-          accentRgb="59, 130, 246"
+          accentRgb="56, 189, 248"
           accentRim
           className="group flex flex-col justify-between overflow-hidden rounded-[26px] p-5 hover:-translate-y-1"
         >
@@ -37,27 +34,27 @@ export function CapabilitiesBentoStrip() {
             className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
             style={{
               background:
-                "radial-gradient(72% 62% at 96% 4%, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0.04) 48%, transparent 78%)",
+                "radial-gradient(72% 62% at 96% 4%, rgba(2, 132, 199, 0.16) 0%, rgba(2, 132, 199, 0.05) 48%, transparent 78%)",
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden opacity-65 transition-opacity duration-300 group-hover:opacity-100 dark:block"
+            className="pointer-events-none absolute inset-0 hidden opacity-60 transition-opacity duration-300 group-hover:opacity-100 dark:block"
             style={{
               background:
-                "radial-gradient(60% 52% at 96% 4%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.04) 48%, transparent 78%)",
+                "radial-gradient(60% 52% at 96% 4%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0.03) 48%, transparent 78%)",
             }}
           />
-          <div className="theme-panel rounded-2xl border p-3">
+          <div className="rounded-2xl border border-slate-900/8 bg-white/80 p-3 dark:border-white/10 dark:bg-white/[0.045]">
             <div className="flex items-center justify-between">
-              <span className="tabular-nums text-[10px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:text-[#60A5FA]">
+              <span className="tabular-nums text-[10px] font-bold tracking-wider text-sky-700 uppercase dark:text-sky-300">
                 DEPT BOOK · P.14
               </span>
-              <BookOpen className="h-3 w-3 text-[#2563EB] dark:text-[#60A5FA]" />
+              <BookOpen className="h-3 w-3 text-sky-500" />
             </div>
             <div className="mt-2 space-y-1.5">
               <div className="h-1.5 w-4/5 rounded-full bg-slate-900/15 dark:bg-white/20" />
-              <div className="tabular-nums rounded-md bg-[#2563EB]/14 px-2 py-1 text-[10px] font-semibold text-[#1E3A8A] dark:bg-[#3B82F6]/22 dark:text-[#BFDBFE]">
+              <div className="tabular-nums rounded-md bg-sky-500/15 px-2 py-1 text-[10px] font-semibold text-sky-900 dark:text-sky-200">
                 5% Dextrose → Hypotonic
               </div>
               <div className="h-1.5 w-3/5 rounded-full bg-slate-900/10 dark:bg-white/12" />
@@ -77,7 +74,7 @@ export function CapabilitiesBentoStrip() {
 
         {/* Card B: 5-Pattern Written Final Lock-In */}
         <LiquidCard
-          accentRgb="59, 130, 246"
+          accentRgb="167, 139, 250"
           accentRim
           className="group flex flex-col justify-between overflow-hidden rounded-[26px] p-5 hover:-translate-y-1"
         >
@@ -86,30 +83,30 @@ export function CapabilitiesBentoStrip() {
             className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
             style={{
               background:
-                "radial-gradient(72% 62% at 96% 4%, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0.04) 48%, transparent 78%)",
+                "radial-gradient(72% 62% at 96% 4%, rgba(124, 58, 237, 0.16) 0%, rgba(124, 58, 237, 0.05) 48%, transparent 78%)",
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden opacity-65 transition-opacity duration-300 group-hover:opacity-100 dark:block"
+            className="pointer-events-none absolute inset-0 hidden opacity-60 transition-opacity duration-300 group-hover:opacity-100 dark:block"
             style={{
               background:
-                "radial-gradient(60% 52% at 96% 4%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.04) 48%, transparent 78%)",
+                "radial-gradient(60% 52% at 96% 4%, rgba(167, 139, 250, 0.14) 0%, rgba(167, 139, 250, 0.03) 48%, transparent 78%)",
             }}
           />
-          <div className="theme-panel rounded-2xl border p-3">
+          <div className="rounded-2xl border border-slate-900/8 bg-white/80 p-3 dark:border-white/10 dark:bg-white/[0.045]">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:text-[#60A5FA]">
+              <span className="text-[10px] font-bold tracking-wider text-violet-700 uppercase dark:text-violet-300">
                 WRITTEN PATTERNS
               </span>
-              <PenTool className="h-3 w-3 text-[#2563EB] dark:text-[#60A5FA]" />
+              <PenTool className="h-3 w-3 text-violet-500" />
             </div>
             <div className="mt-2 flex flex-wrap gap-1">
               {["Enumerate", "Compare", "Give Reason", "Define", "Draw"].map(
                 (pat) => (
                   <span
                     key={pat}
-                    className="rounded-md border border-[#2563EB]/24 bg-[#2563EB]/10 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#1E40AF] dark:border-[#60A5FA]/28 dark:bg-[#3B82F6]/16 dark:text-[#BFDBFE]"
+                    className="rounded-md border border-violet-500/25 bg-violet-500/10 px-1.5 py-0.5 text-[9.5px] font-semibold text-violet-800 dark:text-violet-200"
                   >
                     {pat}
                   </span>
@@ -131,7 +128,7 @@ export function CapabilitiesBentoStrip() {
 
         {/* Card C: High-Res Reference Diagrams */}
         <LiquidCard
-          accentRgb="59, 130, 246"
+          accentRgb="255, 77, 109"
           accentRim
           className="group flex flex-col justify-between overflow-hidden rounded-[26px] p-5 hover:-translate-y-1"
         >
@@ -140,28 +137,28 @@ export function CapabilitiesBentoStrip() {
             className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
             style={{
               background:
-                "radial-gradient(72% 62% at 96% 4%, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0.04) 48%, transparent 78%)",
+                "radial-gradient(72% 62% at 96% 4%, rgba(225, 29, 72, 0.15) 0%, rgba(225, 29, 72, 0.05) 48%, transparent 78%)",
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden opacity-65 transition-opacity duration-300 group-hover:opacity-100 dark:block"
+            className="pointer-events-none absolute inset-0 hidden opacity-60 transition-opacity duration-300 group-hover:opacity-100 dark:block"
             style={{
               background:
-                "radial-gradient(60% 52% at 96% 4%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.04) 48%, transparent 78%)",
+                "radial-gradient(60% 52% at 96% 4%, rgba(255, 77, 109, 0.14) 0%, rgba(255, 77, 109, 0.03) 48%, transparent 78%)",
             }}
           />
-          <div className="theme-panel rounded-2xl border p-3">
+          <div className="rounded-2xl border border-slate-900/8 bg-white/80 p-3 dark:border-white/10 dark:bg-white/[0.045]">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold tracking-wider text-[#1D4ED8] uppercase dark:text-[#60A5FA]">
+              <span className="text-[10px] font-bold tracking-wider text-rose-700 uppercase dark:text-rose-300">
                 VECTOR ATLAS
               </span>
-              <Layers className="h-3 w-3 text-[#2563EB] dark:text-[#60A5FA]" />
+              <Layers className="h-3 w-3 text-rose-500" />
             </div>
             <svg
               viewBox="0 0 140 44"
               fill="none"
-              className="mt-1.5 h-11 w-full text-[#2563EB] dark:text-[#60A5FA]"
+              className="mt-1.5 h-11 w-full text-rose-500"
               aria-hidden="true"
             >
               <ellipse
@@ -201,7 +198,7 @@ export function CapabilitiesBentoStrip() {
 
         {/* Card D: Light & Dark Study PDFs */}
         <LiquidCard
-          accentRgb="59, 130, 246"
+          accentRgb="16, 185, 129"
           accentRim
           className="group flex flex-col justify-between overflow-hidden rounded-[26px] p-5 hover:-translate-y-1"
         >
@@ -210,38 +207,38 @@ export function CapabilitiesBentoStrip() {
             className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
             style={{
               background:
-                "radial-gradient(72% 62% at 96% 4%, rgba(37, 99, 235, 0.14) 0%, rgba(37, 99, 235, 0.04) 48%, transparent 78%)",
+                "radial-gradient(72% 62% at 96% 4%, rgba(5, 150, 105, 0.15) 0%, rgba(245, 158, 11, 0.06) 48%, transparent 78%)",
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden opacity-65 transition-opacity duration-300 group-hover:opacity-100 dark:block"
+            className="pointer-events-none absolute inset-0 hidden opacity-60 transition-opacity duration-300 group-hover:opacity-100 dark:block"
             style={{
               background:
-                "radial-gradient(60% 52% at 96% 4%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0.04) 48%, transparent 78%)",
+                "radial-gradient(60% 52% at 96% 4%, rgba(16, 185, 129, 0.14) 0%, rgba(245, 158, 11, 0.04) 48%, transparent 78%)",
             }}
           />
           <div className="grid grid-cols-2 gap-1.5">
-            <div className="rounded-xl border border-[#2563EB]/22 bg-white p-2.5 shadow-xs">
-              <div className="flex items-center gap-1 text-[#2563EB]">
+            <div className="rounded-xl border border-amber-500/25 bg-white p-2.5 shadow-xs">
+              <div className="flex items-center gap-1 text-amber-600">
                 <Sun className="h-3 w-3" />
                 <span className="text-[9px] font-bold tracking-wider">LIGHT</span>
               </div>
               <div className="mt-2 space-y-1">
                 <div className="h-1 w-full rounded-full bg-slate-900/18" />
                 <div className="h-1 w-3/4 rounded-full bg-slate-900/12" />
-                <div className="h-1 w-4/5 rounded-full bg-[#2563EB]/45" />
+                <div className="h-1 w-4/5 rounded-full bg-emerald-500/40" />
               </div>
             </div>
-            <div className="rounded-xl border border-[#60A5FA]/22 bg-[#071128] p-2.5">
-              <div className="flex items-center gap-1 text-[#60A5FA]">
+            <div className="rounded-xl border border-white/15 bg-[#080E1B] p-2.5">
+              <div className="flex items-center gap-1 text-emerald-400">
                 <Moon className="h-3 w-3" />
                 <span className="text-[9px] font-bold tracking-wider">DARK</span>
               </div>
               <div className="mt-2 space-y-1">
                 <div className="h-1 w-full rounded-full bg-white/25" />
                 <div className="h-1 w-3/4 rounded-full bg-white/15" />
-                <div className="h-1 w-4/5 rounded-full bg-[#60A5FA]/55" />
+                <div className="h-1 w-4/5 rounded-full bg-emerald-400/50" />
               </div>
             </div>
           </div>

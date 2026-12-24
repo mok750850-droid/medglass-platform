@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import type { SubjectMeta } from "@/types/curriculum";
-import { useTheme, type RouteTheme } from "@/components/providers/ThemeProvider";
 
 interface Module103ShellProps {
   subjects: SubjectMeta[];
@@ -18,20 +17,20 @@ const SUBJECT_ACTIVE_TINTS: Record<
   { text: string; pillTint: string }
 > = {
   physiology: {
-    text: "text-[#7C3AED] dark:text-[#DDD6FE]",
-    pillTint: "ring-1 ring-[#7C3AED]/40 dark:ring-[#A78BFA]/50",
+    text: "text-violet-700 dark:text-white",
+    pillTint: "ring-1 ring-violet-500/30 dark:ring-violet-400/35",
   },
   anatomy: {
-    text: "text-[#DC2626] dark:text-[#FECACA]",
-    pillTint: "ring-1 ring-[#DC2626]/40 dark:ring-[#EF4444]/50",
+    text: "text-rose-700 dark:text-white",
+    pillTint: "ring-1 ring-rose-500/30 dark:ring-rose-400/35",
   },
   biochemistry: {
-    text: "text-[#059669] dark:text-[#A7F3D0]",
-    pillTint: "ring-1 ring-[#059669]/40 dark:ring-[#34D399]/50",
+    text: "text-emerald-700 dark:text-white",
+    pillTint: "ring-1 ring-emerald-500/30 dark:ring-emerald-400/35",
   },
   histology: {
-    text: "text-[#0284C7] dark:text-[#BAE6FD]",
-    pillTint: "ring-1 ring-[#0284C7]/40 dark:ring-[#38BDF8]/50",
+    text: "text-sky-700 dark:text-white",
+    pillTint: "ring-1 ring-sky-500/30 dark:ring-sky-400/35",
   },
 };
 
@@ -42,7 +41,6 @@ const SUBJECT_ACTIVE_TINTS: Record<
  */
 export function Module103Shell({ subjects, children }: Module103ShellProps) {
   const pathname = usePathname();
-  const { setRouteThemeOverride } = useTheme();
   const routeSubject = pathname?.startsWith("/module-103/")
     ? pathname.split("/")[2] || "physiology"
     : "physiology";
@@ -57,23 +55,13 @@ export function Module103Shell({ subjects, children }: Module103ShellProps) {
 
   const activeSubject = optimisticSubject ?? routeSubject;
 
-  const handleSelectSubject = (subjectId: string) => {
-    setOptimisticSubject(subjectId);
-    setRouteThemeOverride(subjectId as RouteTheme);
-  };
-
   return (
-    <div
-      data-route-theme={activeSubject}
-      className="mx-auto max-w-6xl px-4 sm:px-6"
-    >
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
       {/* Persistent Top Breadcrumb + 60fps Liquid Glass Subject Switcher Bar */}
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Link
           href="/"
           prefetch={true}
-          onPointerDown={() => setRouteThemeOverride("sapphire")}
-          onClick={() => setRouteThemeOverride("sapphire")}
           className="liquid-pill inline-flex min-h-[42px] w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
@@ -97,8 +85,8 @@ export function Module103Shell({ subjects, children }: Module103ShellProps) {
                 key={item.id}
                 href={`/module-103/${item.id}`}
                 prefetch={true}
-                onPointerDown={() => handleSelectSubject(item.id)}
-                onClick={() => handleSelectSubject(item.id)}
+                onPointerDown={() => setOptimisticSubject(item.id)}
+                onClick={() => setOptimisticSubject(item.id)}
                 className={`relative inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors sm:min-h-[34px] sm:px-3.5 ${
                   isActive
                     ? styleMeta.text

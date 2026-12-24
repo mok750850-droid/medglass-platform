@@ -21,23 +21,22 @@ export function BrandMark({ className = "h-6 w-6" }: IconProps) {
         width="27"
         height="27"
         rx="9"
-        fill="rgba(255,255,255,0.14)"
-        stroke="rgba(255,255,255,0.52)"
-        strokeWidth="1.45"
+        className="fill-sky-500/15 stroke-current"
+        strokeWidth="1.5"
       />
       <path
         d="M16 8.5V23.5M8.5 16H23.5"
         stroke="currentColor"
-        strokeWidth="2.2"
+        strokeWidth="2.1"
         strokeLinecap="round"
       />
       <circle
         cx="16"
         cy="16"
         r="3.25"
-        fill="rgba(255,255,255,0.28)"
+        className="fill-white dark:fill-[#03060E]"
         stroke="currentColor"
-        strokeWidth="1.55"
+        strokeWidth="1.6"
       />
     </svg>
   );

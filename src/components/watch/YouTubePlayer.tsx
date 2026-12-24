@@ -54,16 +54,13 @@ export const YouTubePlayer = React.forwardRef<
   }`;
 
   return (
-    <div
-      className="relative overflow-hidden rounded-[26px] border bg-[#060A14] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]"
-      style={{ borderColor: "rgba(var(--theme-accent-rgb), 0.38)" }}
-    >
+    <div className="relative overflow-hidden rounded-[26px] border border-slate-900/12 bg-[#060A14] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)] dark:border-white/12">
       {/* Subtle top glass specular hairline */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px"
         style={{
-          background: `linear-gradient(90deg, transparent, ${accentHex}99, transparent)`,
+          background: `linear-gradient(90deg, transparent, ${accentHex}75, transparent)`,
         }}
       />
 

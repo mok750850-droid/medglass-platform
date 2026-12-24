@@ -167,13 +167,12 @@ export function SmartMcqShowcase() {
     <section className="cv-auto mt-20 sm:mt-24">
       <div className="mb-7 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span className="theme-eyebrow tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-            <Sparkles className="theme-ink h-3.5 w-3.5" />
+          <span className="tabular-nums inline-flex items-center gap-1.5 rounded-full border border-amber-600/22 bg-amber-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-amber-800 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
+            <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
             <span>5-Tier Smart MCQ Architecture</span>
           </span>
           <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
-            Every question tagged by{" "}
-            <span className="hero-accent-gradient italic">exam intent.</span>
+            Every question tagged by exam intent.
           </h2>
         </div>
         <p className="max-w-md text-sm text-slate-500 dark:text-slate-400">
@@ -224,11 +223,11 @@ export function SmartMcqShowcase() {
         </div>
       </div>
 
-      {/* Showcase Card (richer Sapphire-tinted frosted glass for visual hierarchy) */}
+      {/* Showcase Card (inner elements use zero nested backdrop-filter) */}
       <LiquidCard
-        accentRgb="59, 130, 246"
+        accentRgb={current.accentRgb}
         accentRim
-        className="liquid-glass-featured overflow-hidden rounded-[30px] p-6 sm:p-8"
+        className="overflow-hidden rounded-[30px] p-6 sm:p-8"
       >
         <AnimatePresence mode="wait">
           <motion.div
@@ -295,8 +294,8 @@ export function SmartMcqShowcase() {
               </div>
             </div>
 
-            {/* Right Interactive Example Question Panel (7 cols, Sapphire-tinted frosted panel) */}
-            <div className="theme-panel rounded-2xl border p-5 lg:col-span-7">
+            {/* Right Interactive Example Question Panel (7 cols, zero nested blur) */}
+            <div className="rounded-2xl border border-slate-900/8 bg-white/68 p-5 lg:col-span-7 dark:border-white/10 dark:bg-white/[0.04]">
               <p className="tabular-nums text-[14.5px] leading-relaxed font-semibold text-slate-900 dark:text-white">
                 {current.stem}
               </p>
@@ -308,18 +307,18 @@ export function SmartMcqShowcase() {
                   const isThisCorrect = idx === current.correctIndex;
 
                   let optClass =
-                    "border-[rgba(var(--theme-accent-rgb),0.24)] bg-[rgba(var(--theme-accent-rgb),0.08)] text-slate-800 hover:border-[rgba(var(--theme-accent-rgb),0.45)] hover:bg-[rgba(var(--theme-accent-rgb),0.15)] dark:border-[rgba(var(--theme-accent-rgb),0.28)] dark:bg-[rgba(8,12,24,0.44)] dark:text-slate-100 dark:hover:border-[rgba(var(--theme-accent-rgb),0.50)] dark:hover:bg-[rgba(var(--theme-accent-rgb),0.18)]";
+                    "border-slate-900/8 bg-white/80 text-slate-700 hover:border-slate-900/20 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-white/22 dark:hover:bg-white/[0.09]";
 
                   if (isRevealed) {
                     if (isThisCorrect) {
                       optClass =
-                        "border-emerald-500/50 bg-emerald-500/18 text-emerald-950 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-100";
+                        "border-emerald-500/45 bg-emerald-500/14 text-emerald-950 dark:border-emerald-400/45 dark:bg-emerald-500/16 dark:text-emerald-100";
                     } else if (isThisSelected && !isThisCorrect) {
                       optClass =
-                        "border-rose-500/50 bg-rose-500/18 text-rose-950 dark:border-rose-400/50 dark:bg-rose-500/20 dark:text-rose-100";
+                        "border-rose-500/45 bg-rose-500/14 text-rose-950 dark:border-rose-400/45 dark:bg-rose-500/16 dark:text-rose-100";
                     } else {
                       optClass =
-                        "border-[rgba(var(--theme-accent-rgb),0.14)] bg-[rgba(var(--theme-accent-rgb),0.04)] text-slate-500 opacity-65 dark:border-[rgba(var(--theme-accent-rgb),0.14)] dark:bg-[rgba(8,12,24,0.28)] dark:text-slate-400";
+                        "border-slate-900/6 bg-white/40 text-slate-500 opacity-65 dark:border-white/6 dark:bg-white/[0.025] dark:text-slate-400";
                     }
                   }
 
@@ -341,7 +340,7 @@ export function SmartMcqShowcase() {
                             ? "bg-emerald-500 text-white"
                             : isRevealed && isThisSelected && !isThisCorrect
                               ? "bg-rose-500 text-white"
-                              : "bg-[rgba(var(--theme-accent-rgb),0.16)] text-[var(--theme-ink-strong)]"
+                              : "bg-slate-900/7 text-slate-600 dark:bg-white/10 dark:text-slate-300"
                         }`}
                       >
                         {letter}
@@ -359,8 +358,8 @@ export function SmartMcqShowcase() {
               </div>
 
               {isRevealed && (
-                <div className="theme-panel mt-3.5 rounded-xl border p-3.5 text-[12.5px] leading-relaxed text-slate-700 dark:text-slate-200">
-                  <span className="theme-ink-strong text-[11px] font-bold tracking-wider uppercase">
+                <div className="mt-3.5 rounded-xl border border-slate-900/8 bg-white/80 p-3.5 text-[12.5px] leading-relaxed text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200">
+                  <span className="text-[11px] font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-300">
                     Answer {String.fromCharCode(65 + current.correctIndex)} ·
                     Exam Explanation
                   </span>

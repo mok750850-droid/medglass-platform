@@ -56,30 +56,28 @@ export function SubjectHubView({
   const activeModuleMeta = MODULES.find((m) => m.id === activeModule);
 
   return (
-    <div data-route-theme={subject.id}>
+    <div>
       {/* ==================== SUBJECT-THEMED HEADER BANNER ==================== */}
       <section>
         <LiquidCard
           accentRgb={subject.accentRgb}
           accentRim
-          className="liquid-glass-featured relative overflow-hidden rounded-[32px] p-6 sm:p-9"
+          className="relative overflow-hidden rounded-[32px] p-6 sm:p-9"
         >
-          {/* Light Mode: Rich signature subject wash behind tinted glass */}
+          {/* Light Mode: Rich signature subject wash behind glass */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 dark:hidden"
             style={{
-              background:
-                "radial-gradient(64% 68% at 95% 8%, rgba(var(--theme-accent-rgb), 0.2) 0%, rgba(var(--theme-accent-rgb), 0.06) 46%, transparent 78%)",
+              background: `radial-gradient(64% 68% at 95% 8%, rgba(${subject.lightAccentRgb}, 0.22) 0%, rgba(${subject.lightAccentRgb}, 0.08) 46%, transparent 78%), radial-gradient(48% 52% at 6% 94%, rgba(${subject.lightAccentRgb}, 0.11) 0%, transparent 72%)`,
             }}
           />
-          {/* Dark Mode: Restrained subject-tinted corner wash */}
+          {/* Dark Mode: Restrained corner wash (untouched) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 hidden dark:block"
             style={{
-              background:
-                "radial-gradient(56% 62% at 95% 8%, rgba(var(--theme-bright-rgb), 0.2) 0%, rgba(var(--theme-accent-rgb), 0.05) 50%, transparent 78%)",
+              background: `radial-gradient(50% 60% at 95% 8%, rgba(${subject.accentRgb}, 0.18) 0%, rgba(${subject.accentRgb}, 0.04) 50%, transparent 78%)`,
             }}
           />
 
@@ -89,51 +87,58 @@ export function SubjectHubView({
                 <span
                   className="flex h-13 w-13 items-center justify-center rounded-2xl border"
                   style={{
-                    backgroundColor: "rgba(var(--theme-accent-rgb), 0.14)",
-                    borderColor: "rgba(var(--theme-accent-rgb), 0.34)",
-                    color: "var(--theme-ink)",
+                    backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                    borderColor: `rgba(${subject.accentRgb}, 0.32)`,
+                    color: subject.accentHex,
                   }}
                 >
                   <SubjectIcon iconKey={subject.iconKey} className="h-7 w-7" />
                 </span>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="theme-eyebrow tabular-nums rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase">
+                  <span
+                    className="tabular-nums rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase"
+                    style={{
+                      backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                      color: subject.accentHex,
+                    }}
+                  >
                     Module 103
                   </span>
-                  <span className="theme-panel rounded-full border px-3 py-1 text-[11.5px] font-medium text-slate-700 dark:text-slate-200">
+                  <span className="rounded-full border border-slate-900/10 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
                     {subject.examWeight}
                   </span>
                 </div>
               </div>
 
-              <h1 className="hero-accent-gradient mt-5 font-serif text-4xl tracking-tight sm:text-5xl md:text-[56px]">
+              <h1 className="mt-5 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl md:text-[56px] dark:text-white">
                 {subject.name}
               </h1>
-              <p className="theme-ink mt-1.5 text-base font-semibold">
+              <p
+                className="mt-1.5 text-base font-medium"
+                style={{ color: subject.accentHex }}
+              >
                 {subject.subtitle}
               </p>
-              <p className="mt-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300/90">
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300/90">
                 {subject.description}
               </p>
             </div>
 
-            {/* Progress Summary Pill Card (subject-tinted frosted panel) */}
-            <div className="theme-panel w-full shrink-0 rounded-2xl border p-4 lg:w-72">
+            {/* Progress Summary Pill Card (zero nested backdrop-filter) */}
+            <div className="w-full shrink-0 rounded-2xl border border-slate-900/8 bg-white/75 p-4 lg:w-72 dark:border-white/10 dark:bg-white/[0.05]">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-300">
+                <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                   Local Study Progress
                 </span>
-                <span className="theme-ink tabular-nums text-xs font-bold">
+                <span
+                  className="tabular-nums text-xs font-bold"
+                  style={{ color: subject.accentHex }}
+                >
                   {watchedCount}/{module103Lectures.length} Watched
                 </span>
               </div>
-              <div
-                className="mt-3 h-2 w-full overflow-hidden rounded-full"
-                style={{
-                  backgroundColor: "rgba(var(--theme-accent-rgb), 0.18)",
-                }}
-              >
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-900/8 dark:bg-white/10">
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
@@ -144,11 +149,11 @@ export function SubjectHubView({
                           )
                         : 0
                     }%`,
-                    backgroundColor: "var(--theme-accent)",
+                    backgroundColor: subject.accentHex,
                   }}
                 />
               </div>
-              <div className="tabular-nums mt-3 flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300/85">
+              <div className="tabular-nums mt-3 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
                 <span>{subject.mcqPoolCount} Verified MCQs</span>
                 <span>Light &amp; Dark PDFs</span>
               </div>
@@ -175,8 +180,8 @@ export function SubjectHubView({
                 onClick={() => setActiveModule(mod.id)}
                 className={`tabular-nums relative min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:min-h-0 sm:text-[13px] ${
                   isSelected
-                    ? "theme-ink dark:text-white"
-                    : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                    ? "text-slate-950 dark:text-white"
+                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                 }`}
               >
                 {isSelected && (
@@ -189,7 +194,10 @@ export function SubjectHubView({
                 <span className="flex items-center gap-1.5">
                   {mod.label}
                   {mod.status === "active" && (
-                    <span className="theme-dot h-1.5 w-1.5 rounded-full" />
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: subject.accentHex }}
+                    />
                   )}
                 </span>
               </button>
@@ -197,10 +205,10 @@ export function SubjectHubView({
           })}
         </div>
 
-        <p className="tabular-nums text-xs font-medium text-slate-600 dark:text-slate-300">
+        <p className="tabular-nums text-xs font-medium text-slate-500 dark:text-slate-400">
           Showing {lectures.length}{" "}
           {lectures.length === 1 ? "lecture" : "lectures"} in{" "}
-          <span className="theme-ink-strong font-bold">
+          <span className="font-semibold text-slate-800 dark:text-slate-200">
             {activeModuleMeta?.label}
           </span>
         </p>
@@ -221,8 +229,8 @@ export function SubjectHubView({
               <div
                 className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl"
                 style={{
-                  backgroundColor: "rgba(var(--theme-accent-rgb), 0.14)",
-                  color: "var(--theme-ink)",
+                  backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                  color: subject.accentHex,
                 }}
               >
                 <Sparkles className="h-5 w-5" />
@@ -277,18 +285,24 @@ export function SubjectHubView({
                         <div className="min-w-0 flex-1">
                           {/* Meta Row */}
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="theme-eyebrow tabular-nums rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase">
+                            <span
+                              className="tabular-nums rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase"
+                              style={{
+                                backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                                color: subject.accentHex,
+                              }}
+                            >
                               Lecture{" "}
                               {String(lecture.lectureNumber).padStart(2, "0")}
                             </span>
 
-                            <span className="theme-panel tabular-nums inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-medium text-slate-700 dark:text-slate-200">
-                              <Clock className="theme-ink h-3 w-3" />
+                            <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-slate-900/8 bg-white/75 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                              <Clock className="h-3 w-3" />
                               {lecture.durationLabel}
                             </span>
 
-                            <span className="theme-panel tabular-nums inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11.5px] font-medium text-slate-700 dark:text-slate-200">
-                              <HelpCircle className="theme-ink h-3 w-3" />
+                            <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-slate-900/8 bg-white/75 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                              <HelpCircle className="h-3 w-3" />
                               {answeredCount > 0
                                 ? `Quiz: ${correctCount}/${lecture.quickQuiz.length} Correct`
                                 : `${lecture.quickQuiz.length} Quick MCQs`}
@@ -299,14 +313,14 @@ export function SubjectHubView({
                               onClick={() => toggleWatched(lecture.id)}
                               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
                                 isWatched
-                                  ? "border-emerald-500/40 bg-emerald-500/16 text-emerald-700 dark:text-emerald-300"
-                                  : "liquid-chip border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white"
+                                  ? "border-emerald-500/30 bg-emerald-500/14 text-emerald-700 dark:text-emerald-300"
+                                  : "border-slate-900/8 bg-white/70 text-slate-500 hover:border-slate-900/18 hover:text-slate-800 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-400 dark:hover:text-white"
                               }`}
                             >
                               {isWatched ? (
                                 <CheckCircle2 className="h-3.5 w-3.5" />
                               ) : (
-                                <Circle className="theme-ink h-3.5 w-3.5" />
+                                <Circle className="h-3.5 w-3.5" />
                               )}
                               <span>
                                 {isWatched ? "Watched" : "Mark Watched"}
@@ -318,7 +332,7 @@ export function SubjectHubView({
                           <h2 className="mt-3.5 font-serif text-2xl leading-tight tracking-tight text-slate-950 sm:text-[30px] dark:text-white">
                             <Link
                               href={`/watch/${lecture.id}`}
-                              className="transition-colors hover:text-[var(--theme-ink)]"
+                              className="transition-colors hover:opacity-80"
                             >
                               {lecture.title}
                             </Link>
@@ -327,15 +341,15 @@ export function SubjectHubView({
                             {lecture.subtitle}
                           </p>
 
-                          {/* Direct Light/Dark Notes PDF & MCQ PDF Badges (Subject-Tinted Liquid Glass Chips) */}
+                          {/* Direct Light/Dark Notes PDF & MCQ PDF Badges */}
                           <div className="mt-4 flex flex-wrap items-center gap-2">
                             <a
                               href={lecture.notesPdf.lightUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="liquid-chip inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11.5px] font-semibold text-slate-800 hover:-translate-y-0.5 dark:text-slate-100"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.09] px-3 py-1.5 text-[11.5px] font-semibold text-amber-800 transition-colors hover:bg-amber-500/[0.16] dark:text-amber-200"
                             >
-                              <Sun className="theme-ink h-3.5 w-3.5" />
+                              <Sun className="h-3.5 w-3.5" />
                               <span>Notes PDF · Light</span>
                             </a>
 
@@ -343,21 +357,21 @@ export function SubjectHubView({
                               href={lecture.notesPdf.darkUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="liquid-chip inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11.5px] font-semibold text-slate-800 hover:-translate-y-0.5 dark:text-slate-100"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/12 bg-slate-900/[0.06] px-3 py-1.5 text-[11.5px] font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.12] dark:border-white/14 dark:bg-white/[0.07] dark:text-slate-200 dark:hover:bg-white/[0.13]"
                             >
-                              <Moon className="theme-ink h-3.5 w-3.5" />
+                              <Moon className="h-3.5 w-3.5" />
                               <span>Notes PDF · Dark</span>
                             </a>
 
-                            <span className="hidden h-4 w-px bg-[var(--panel-border)] sm:inline-block" />
+                            <span className="hidden h-4 w-px bg-slate-900/10 sm:inline-block dark:bg-white/12" />
 
                             <a
                               href={lecture.mcqPdf.lightUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="liquid-chip inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11.5px] font-semibold text-slate-800 hover:-translate-y-0.5 dark:text-slate-100"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-500/25 bg-sky-500/[0.09] px-3 py-1.5 text-[11.5px] font-semibold text-sky-800 transition-colors hover:bg-sky-500/[0.16] dark:text-sky-200"
                             >
-                              <FileText className="theme-ink h-3.5 w-3.5" />
+                              <FileText className="h-3.5 w-3.5" />
                               <span>MCQ PDF · Light</span>
                             </a>
 
@@ -365,17 +379,17 @@ export function SubjectHubView({
                               href={lecture.mcqPdf.darkUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="liquid-chip inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11.5px] font-semibold text-slate-800 hover:-translate-y-0.5 dark:text-slate-100"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/25 bg-violet-500/[0.09] px-3 py-1.5 text-[11.5px] font-semibold text-violet-800 transition-colors hover:bg-violet-500/[0.16] dark:text-violet-200"
                             >
-                              <FileText className="theme-ink h-3.5 w-3.5" />
+                              <FileText className="h-3.5 w-3.5" />
                               <span>MCQ PDF · Dark</span>
                             </a>
                           </div>
                         </div>
 
                         {/* Right Primary Action */}
-                        <div className="flex shrink-0 flex-col items-stretch justify-between gap-3 border-t border-[var(--panel-border)] pt-4 sm:flex-row sm:items-center lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
-                          <span className="theme-ink-strong tabular-nums text-[11.5px] font-semibold">
+                        <div className="flex shrink-0 flex-col items-stretch justify-between gap-3 border-t border-slate-900/8 pt-4 sm:flex-row sm:items-center lg:flex-col lg:items-end lg:border-t-0 lg:pt-0 dark:border-white/8">
+                          <span className="tabular-nums text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
                             {lecture.chapters.length} Chapters Indexed
                           </span>
                           <Link

@@ -514,7 +514,7 @@ export function AdminDashboard({
             onClick={() => setActiveTab("lectures")}
             className={`min-h-[42px] flex-1 rounded-full px-5 py-2 text-xs font-semibold transition-colors sm:min-h-0 sm:flex-none ${
               activeTab === "lectures"
-                ? "crystal-cta"
+                ? "liquid-pill-active bg-slate-950 text-white dark:bg-white/15 dark:text-white"
                 : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
             }`}
           >
@@ -527,7 +527,7 @@ export function AdminDashboard({
             onClick={() => setActiveTab("mcqs")}
             className={`min-h-[42px] flex-1 rounded-full px-5 py-2 text-xs font-semibold transition-colors sm:min-h-0 sm:flex-none ${
               activeTab === "mcqs"
-                ? "crystal-cta"
+                ? "liquid-pill-active bg-slate-950 text-white dark:bg-white/15 dark:text-white"
                 : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
             }`}
           >
@@ -585,8 +585,8 @@ export function AdminDashboard({
                 onClick={() => setSubjectFilter("all")}
                 className={`min-h-[40px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   subjectFilter === "all"
-                    ? "crystal-cta border-transparent"
-                    : "liquid-chip border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-200"
+                    ? "border-slate-900 bg-slate-900 text-white dark:border-white/25 dark:bg-white/15 dark:text-white"
+                    : "border-slate-900/10 bg-white/70 text-slate-600 hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
                 }`}
               >
                 All ({lectures.length})
@@ -603,8 +603,8 @@ export function AdminDashboard({
                     onClick={() => setSubjectFilter(subj.id)}
                     className={`min-h-[40px] shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       isSelected
-                        ? "liquid-pill-active border-transparent text-[var(--theme-ink-strong)] dark:text-white"
-                        : "liquid-chip border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-200"
+                        ? "border-slate-900/20 bg-white text-slate-950 shadow-xs dark:border-white/25 dark:bg-white/15 dark:text-white"
+                        : "border-slate-900/10 bg-white/65 text-slate-600 hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
                     }`}
                   >
                     <span
@@ -626,7 +626,7 @@ export function AdminDashboard({
                 value={lectureSearch}
                 onChange={(e) => setLectureSearch(e.target.value)}
                 placeholder="Search lectures..."
-                className="min-h-[42px] w-full rounded-full border border-slate-900/12 bg-white/75 py-2 pr-4 pl-10 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/12 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
+                className="min-h-[42px] w-full rounded-full border border-slate-900/12 bg-white/75 py-2 pr-4 pl-10 text-xs text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none dark:border-white/12 dark:bg-white/[0.06] dark:text-white"
               />
             </div>
           </div>
@@ -800,7 +800,7 @@ export function AdminDashboard({
                 <select
                   value={selectedLectureId}
                   onChange={(e) => setSelectedLectureId(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
+                  className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-emerald-500 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white"
                 >
                   <option value="">All Lectures ({mcqs.length} MCQs)</option>
                   {lectures.map((lec) => (
@@ -823,7 +823,7 @@ export function AdminDashboard({
                     value={mcqSearch}
                     onChange={(e) => setMcqSearch(e.target.value)}
                     placeholder="Filter by stem or explanation..."
-                    className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 py-2 pr-4 pl-10 text-sm text-slate-950 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#60A5FA] dark:focus:ring-[#60A5FA]/24"
+                    className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 py-2 pr-4 pl-10 text-sm text-slate-950 focus:border-emerald-500 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white"
                   />
                 </div>
               </div>
