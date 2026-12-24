@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { fetchPublicCurriculum } from "@/lib/curriculum-data";
 import { WatchRoomView } from "@/components/watch/WatchRoomView";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 interface WatchPageProps {
   params: Promise<{ lectureId: string }>;

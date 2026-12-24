@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import {
   LECTURES as STATIC_LECTURES,
   SUBJECT_LIST as STATIC_SUBJECT_LIST,
@@ -158,6 +159,82 @@ function mapLectureRow(
   };
 }
 
+const loadCachedPublicCurriculum = unstable_cache(
+  async (): Promise<{
+    subjects: SubjectMeta[];
+    subjectMap: Record<SubjectId, SubjectMeta>;
+    lectures: Lecture[];
+    source: "supabase" | "fallback";
+  }> => {
+    try {
+      const supabase = createSupabasePublicClient();
+      const [subjectsRes, lecturesRes, mcqsRes] = await Promise.all([
+        supabase
+          .from("subjects")
+          .select("*")
+          .order("sort_order", { ascending: true }),
+        supabase
+          .from("lectures")
+          .select("*")
+          .eq("published", true)
+          .order("sort_order", { ascending: true })
+          .order("lecture_number", { ascending: true }),
+        supabase
+          .from("mcqs")
+          .select("*")
+          .order("sort_order", { ascending: true }),
+      ]);
+
+      if (
+        subjectsRes.error ||
+        lecturesRes.error ||
+        mcqsRes.error ||
+        !subjectsRes.data?.length
+      ) {
+        return {
+          subjects: STATIC_SUBJECT_LIST,
+          subjectMap: STATIC_SUBJECTS,
+          lectures: STATIC_LECTURES,
+          source: "fallback",
+        };
+      }
+
+      const subjects = (subjectsRes.data as DbSubjectRow[]).map(mapSubjectRow);
+      const subjectMap = { ...STATIC_SUBJECTS };
+      subjects.forEach((s) => {
+        subjectMap[s.id] = s;
+      });
+
+      const mcqsByLecture = new Map<string, DbMcqRow[]>();
+      for (const row of (mcqsRes.data ?? []) as DbMcqRow[]) {
+        const list = mcqsByLecture.get(row.lecture_id) ?? [];
+        list.push(row);
+        mcqsByLecture.set(row.lecture_id, list);
+      }
+
+      const lectures = ((lecturesRes.data ?? []) as DbLectureRow[]).map((row) =>
+        mapLectureRow(row, mcqsByLecture.get(row.id) ?? [])
+      );
+
+      return {
+        subjects,
+        subjectMap,
+        lectures,
+        source: "supabase",
+      };
+    } catch {
+      return {
+        subjects: STATIC_SUBJECT_LIST,
+        subjectMap: STATIC_SUBJECTS,
+        lectures: STATIC_LECTURES,
+        source: "fallback",
+      };
+    }
+  },
+  ["medglass-public-curriculum-v1"],
+  { revalidate: 300, tags: ["curriculum"] }
+);
+
 export async function fetchPublicCurriculum(): Promise<{
   subjects: SubjectMeta[];
   subjectMap: Record<SubjectId, SubjectMeta>;
@@ -172,71 +249,7 @@ export async function fetchPublicCurriculum(): Promise<{
       source: "fallback",
     };
   }
-
-  try {
-    const supabase = createSupabasePublicClient();
-    const [subjectsRes, lecturesRes, mcqsRes] = await Promise.all([
-      supabase
-        .from("subjects")
-        .select("*")
-        .order("sort_order", { ascending: true }),
-      supabase
-        .from("lectures")
-        .select("*")
-        .eq("published", true)
-        .order("sort_order", { ascending: true })
-        .order("lecture_number", { ascending: true }),
-      supabase
-        .from("mcqs")
-        .select("*")
-        .order("sort_order", { ascending: true }),
-    ]);
-
-    if (
-      subjectsRes.error ||
-      lecturesRes.error ||
-      mcqsRes.error ||
-      !subjectsRes.data?.length
-    ) {
-      return {
-        subjects: STATIC_SUBJECT_LIST,
-        subjectMap: STATIC_SUBJECTS,
-        lectures: STATIC_LECTURES,
-        source: "fallback",
-      };
-    }
-
-    const subjects = (subjectsRes.data as DbSubjectRow[]).map(mapSubjectRow);
-    const subjectMap = { ...STATIC_SUBJECTS };
-    subjects.forEach((s) => {
-      subjectMap[s.id] = s;
-    });
-
-    const mcqsByLecture = new Map<string, DbMcqRow[]>();
-    for (const row of (mcqsRes.data ?? []) as DbMcqRow[]) {
-      const list = mcqsByLecture.get(row.lecture_id) ?? [];
-      list.push(row);
-      mcqsByLecture.set(row.lecture_id, list);
-    }
-
-    const lectures = ((lecturesRes.data ?? []) as DbLectureRow[]).map((row) =>
-      mapLectureRow(row, mcqsByLecture.get(row.id) ?? [])
-    );
-
-    return {
-      subjects,
-      subjectMap,
-      lectures,
-      source: "supabase",
-    };
-  } catch {
-    return {
-      subjects: STATIC_SUBJECT_LIST,
-      subjectMap: STATIC_SUBJECTS,
-      lectures: STATIC_LECTURES,
-      source: "fallback",
-    };
-  }
+  return loadCachedPublicCurriculum();
 }
 
 export async function fetchAdminDashboardData(): Promise<{

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { BRAND_NAME, SITE_CONFIG } from "@/config/site";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { AuthProvider } from "@/components/providers/AuthProvider";
 import { ProgressProvider } from "@/components/providers/ProgressProvider";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { FloatingNavbar } from "@/components/layout/FloatingNavbar";
@@ -60,14 +61,16 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen antialiased selection:bg-sky-500/25 selection:text-slate-950 dark:selection:text-white">
         <ThemeProvider>
-          <ProgressProvider>
-            <AmbientBackground />
-            <FloatingNavbar />
-            <main className="relative min-h-[calc(100vh-140px)] pt-24">
-              {children}
-            </main>
-            <Footer />
-          </ProgressProvider>
+          <AuthProvider>
+            <ProgressProvider>
+              <AmbientBackground />
+              <FloatingNavbar />
+              <main className="relative min-h-[calc(100vh-140px)] pt-24">
+                {children}
+              </main>
+              <Footer />
+            </ProgressProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

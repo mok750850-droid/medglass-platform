@@ -6,12 +6,18 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  CheckCircle2,
   Clock,
+  Cloud,
+  LogIn,
+  LogOut,
   Menu,
   Moon,
   Play,
   Search,
+  ShieldCheck,
   Sun,
+  UserPlus,
   X,
 } from "lucide-react";
 import { BRAND_NAME } from "@/config/site";
@@ -23,6 +29,8 @@ import {
 } from "@/data/curriculum";
 import { BrandMark, SubjectIcon } from "@/components/icons/MedicalIcons";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { useAuth } from "@/components/providers/AuthProvider";
+import { useProgress } from "@/components/providers/ProgressProvider";
 
 interface NavItem {
   id: string;
@@ -39,23 +47,28 @@ const NAV_LIGHT_STYLES: Record<
 > = {
   home: {
     activeText: "text-blue-700 dark:text-white",
-    pillTint: "bg-blue-500/[0.13] ring-1 ring-blue-500/22 dark:bg-white/15 dark:ring-0",
+    pillTint:
+      "ring-1 ring-blue-500/24 dark:ring-white/22",
   },
   physiology: {
     activeText: "text-violet-700 dark:text-white",
-    pillTint: "bg-violet-500/[0.13] ring-1 ring-violet-600/24 dark:bg-white/15 dark:ring-0",
+    pillTint:
+      "ring-1 ring-violet-500/28 dark:ring-violet-400/32",
   },
   anatomy: {
     activeText: "text-rose-700 dark:text-white",
-    pillTint: "bg-rose-500/[0.13] ring-1 ring-rose-600/24 dark:bg-white/15 dark:ring-0",
+    pillTint:
+      "ring-1 ring-rose-500/28 dark:ring-rose-400/32",
   },
   biochemistry: {
     activeText: "text-emerald-700 dark:text-white",
-    pillTint: "bg-emerald-500/[0.13] ring-1 ring-emerald-600/24 dark:bg-white/15 dark:ring-0",
+    pillTint:
+      "ring-1 ring-emerald-500/28 dark:ring-emerald-400/32",
   },
   histology: {
     activeText: "text-sky-700 dark:text-white",
-    pillTint: "bg-sky-500/[0.14] ring-1 ring-sky-600/24 dark:bg-white/15 dark:ring-0",
+    pillTint:
+      "ring-1 ring-sky-500/28 dark:ring-sky-400/32",
   },
 };
 
@@ -75,8 +88,7 @@ const NAV_ITEMS: NavItem[] = [
     lightActiveClass:
       NAV_LIGHT_STYLES[subject.id]?.activeText ??
       "text-slate-950 dark:text-white",
-    lightPillTintClass:
-      NAV_LIGHT_STYLES[subject.id]?.pillTint ?? "",
+    lightPillTintClass: NAV_LIGHT_STYLES[subject.id]?.pillTint ?? "",
   })),
 ];
 
@@ -84,12 +96,19 @@ export function FloatingNavbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { theme, mounted, toggleTheme } = useTheme();
+  const { user, fullName, email, initials, isAdmin, loading: authLoading, signOut } =
+    useAuth();
+  const { watchedTotal, answeredMcqTotal, syncStatus } = useProgress();
+
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [optimisticId, setOptimisticId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const accountMenuRef = useRef<HTMLDivElement>(null);
 
-  const activeId = useMemo(() => {
+  const routeActiveId = useMemo(() => {
     if (!pathname || pathname === "/") return "home";
     if (pathname.startsWith("/module-103/")) {
       const slug = pathname.split("/")[2];
@@ -100,10 +119,27 @@ export function FloatingNavbar() {
       const lecture = lectureId ? getLectureById(lectureId) : undefined;
       return lecture?.subjectId ?? "home";
     }
+    if (
+      pathname.startsWith("/login") ||
+      pathname.startsWith("/signup") ||
+      pathname.startsWith("/admin")
+    ) {
+      return "";
+    }
     return "home";
   }, [pathname]);
 
+  // Immediate first-frame active pill feedback before route swap completes
+  const activeId = optimisticId ?? routeActiveId;
+
   const searchResults = useMemo(() => searchCurriculum(query), [query]);
+
+  useEffect(() => {
+    setOptimisticId(null);
+    setMobileMenuOpen(false);
+    setSearchOpen(false);
+    setAccountMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -113,11 +149,26 @@ export function FloatingNavbar() {
       } else if (event.key === "Escape") {
         setSearchOpen(false);
         setMobileMenuOpen(false);
+        setAccountMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!accountMenuOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(event.target as Node)
+      ) {
+        setAccountMenuOpen(false);
+      }
+    };
+    window.addEventListener("mousedown", onPointerDown);
+    return () => window.removeEventListener("mousedown", onPointerDown);
+  }, [accountMenuOpen]);
 
   useEffect(() => {
     if (searchOpen) {
@@ -127,10 +178,14 @@ export function FloatingNavbar() {
     setQuery("");
   }, [searchOpen]);
 
-  useEffect(() => {
+  const firstName = fullName.split(/\s+/)[0] || "Account";
+
+  const handleSignOut = async () => {
+    setAccountMenuOpen(false);
     setMobileMenuOpen(false);
-    setSearchOpen(false);
-  }, [pathname]);
+    await signOut();
+    router.refresh();
+  };
 
   return (
     <>
@@ -144,6 +199,9 @@ export function FloatingNavbar() {
             {/* Brand */}
             <Link
               href="/"
+              prefetch={true}
+              onPointerDown={() => setOptimisticId("home")}
+              onClick={() => setOptimisticId("home")}
               className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-full py-1 pr-2.5 pl-1.5 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-3"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 dark:bg-white/10 dark:text-white">
@@ -154,7 +212,7 @@ export function FloatingNavbar() {
               </span>
             </Link>
 
-            {/* Desktop Nav Pills with Spring Sliding Active Indicator */}
+            {/* Desktop Nav Pills with 60fps Optimistic Spring-Sliding Liquid Glass Indicator */}
             <div className="hidden items-center gap-1 lg:flex">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
@@ -162,6 +220,9 @@ export function FloatingNavbar() {
                   <Link
                     key={item.id}
                     href={item.href}
+                    prefetch={true}
+                    onPointerDown={() => setOptimisticId(item.id)}
+                    onClick={() => setOptimisticId(item.id)}
                     className={`relative rounded-full px-3.5 py-1.5 text-[13.5px] font-semibold transition-colors ${
                       isActive
                         ? item.lightActiveClass
@@ -173,8 +234,9 @@ export function FloatingNavbar() {
                         layoutId="navbar-active-pill"
                         transition={{
                           type: "spring",
-                          stiffness: 440,
-                          damping: 35,
+                          stiffness: 520,
+                          damping: 36,
+                          mass: 0.7,
                         }}
                         className={`liquid-pill-active absolute inset-0 z-0 rounded-full ${item.lightPillTintClass}`}
                       />
@@ -182,10 +244,11 @@ export function FloatingNavbar() {
                     <span className="relative z-10 flex items-center gap-1.5">
                       {item.accentHex && (
                         <span
-                          className="h-1.5 w-1.5 rounded-full"
+                          className="h-1.5 w-1.5 rounded-full transition-transform duration-150"
                           style={{
                             backgroundColor: item.accentHex,
-                            opacity: isActive ? 1 : 0.65,
+                            opacity: isActive ? 1 : 0.7,
+                            transform: isActive ? "scale(1.2)" : "scale(1)",
                           }}
                         />
                       )}
@@ -196,7 +259,7 @@ export function FloatingNavbar() {
               })}
             </div>
 
-            {/* Right Utility Controls (44px touch targets on mobile, nested-safe .liquid-chip) */}
+            {/* Right Utility Controls */}
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -205,8 +268,8 @@ export function FloatingNavbar() {
                 aria-label="Search lectures, chapters, and subjects"
               >
                 <Search className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-                <span className="hidden sm:inline">Search lectures...</span>
-                <kbd className="tabular-nums hidden rounded-md border border-slate-900/10 bg-white/70 px-1.5 py-0.5 text-[10.5px] font-semibold tracking-tight text-slate-500 sm:inline dark:border-white/12 dark:bg-white/10 dark:text-slate-300">
+                <span className="hidden md:inline">Search...</span>
+                <kbd className="tabular-nums hidden rounded-md border border-slate-900/10 bg-white/70 px-1.5 py-0.5 text-[10.5px] font-semibold tracking-tight text-slate-500 xl:inline dark:border-white/12 dark:bg-white/10 dark:text-slate-300">
                   Ctrl K
                 </kbd>
               </button>
@@ -251,6 +314,117 @@ export function FloatingNavbar() {
                 </AnimatePresence>
               </button>
 
+              {/* Desktop Sign In / Account Avatar Pill */}
+              <div ref={accountMenuRef} className="relative hidden lg:block">
+                {!authLoading && user ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setAccountMenuOpen((prev) => !prev)}
+                      aria-expanded={accountMenuOpen}
+                      aria-label="Open account menu"
+                      className="liquid-chip inline-flex h-9 items-center gap-2 rounded-full pr-3 pl-1 text-xs font-semibold text-slate-800 hover:text-slate-950 dark:text-slate-100 dark:hover:text-white"
+                    >
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-sky-600 text-[11px] font-bold text-white shadow-xs">
+                        {initials}
+                      </span>
+                      <span className="max-w-[92px] truncate">{firstName}</span>
+                    </button>
+
+                    <AnimatePresence>
+                      {accountMenuOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                          transition={{ duration: 0.15 }}
+                          className="liquid-glass-strong absolute right-0 mt-2.5 w-72 overflow-hidden rounded-[24px] p-3"
+                        >
+                          <div className="flex items-center gap-3 border-b border-slate-900/8 px-2 pb-3 dark:border-white/10">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-sky-600 text-xs font-bold text-white">
+                              {initials}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-semibold text-slate-950 dark:text-white">
+                                {fullName || "MedGlass Student"}
+                              </p>
+                              <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                                {email}
+                              </p>
+                            </div>
+                          </div>
+
+                          {/* Synced Progress Mini-Summary */}
+                          <div className="mt-2.5 rounded-2xl border border-slate-900/8 bg-white/60 p-3 dark:border-white/10 dark:bg-white/[0.04]">
+                            <div className="flex items-center justify-between text-[11px] font-semibold">
+                              <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
+                                <Cloud className="h-3.5 w-3.5" />
+                                {syncStatus === "syncing"
+                                  ? "Syncing Progress..."
+                                  : "Progress Synced"}
+                              </span>
+                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                            </div>
+                            <div className="tabular-nums mt-2 grid grid-cols-2 gap-2 text-xs">
+                              <div className="rounded-xl bg-slate-900/[0.04] px-2.5 py-1.5 dark:bg-white/[0.05]">
+                                <span className="block font-bold text-slate-900 dark:text-white">
+                                  {watchedTotal}
+                                </span>
+                                <span className="text-[10.5px] text-slate-500 dark:text-slate-400">
+                                  Watched
+                                </span>
+                              </div>
+                              <div className="rounded-xl bg-slate-900/[0.04] px-2.5 py-1.5 dark:bg-white/[0.05]">
+                                <span className="block font-bold text-slate-900 dark:text-white">
+                                  {answeredMcqTotal}
+                                </span>
+                                <span className="text-[10.5px] text-slate-500 dark:text-slate-400">
+                                  MCQs Done
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mt-2.5 space-y-1">
+                            {isAdmin && (
+                              <Link
+                                href="/admin"
+                                onClick={() => setAccountMenuOpen(false)}
+                                className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-500/10 dark:text-violet-300 dark:hover:bg-violet-500/15"
+                              >
+                                <span className="inline-flex items-center gap-2">
+                                  <ShieldCheck className="h-4 w-4" />
+                                  Admin Dashboard
+                                </span>
+                                <ArrowRight className="h-3.5 w-3.5 opacity-60" />
+                              </Link>
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={handleSignOut}
+                              className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/15"
+                            >
+                              <LogOut className="h-4 w-4" />
+                              <span>Sign Out</span>
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </>
+                ) : (
+                  <Link
+                    href="/login"
+                    prefetch={true}
+                    className="crystal-cta inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold"
+                  >
+                    <LogIn className="h-3.5 w-3.5" />
+                    <span>Sign In</span>
+                  </Link>
+                )}
+              </div>
+
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -266,7 +440,7 @@ export function FloatingNavbar() {
             </div>
           </nav>
 
-          {/* Mobile Glass Dropdown */}
+          {/* Mobile Frosted Glass Dropdown Menu */}
           <AnimatePresence>
             {mobileMenuOpen && (
               <motion.div
@@ -274,7 +448,7 @@ export function FloatingNavbar() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -6, scale: 0.98 }}
                 transition={{ duration: 0.16 }}
-                className="liquid-glass-strong mt-2 rounded-3xl p-2.5 lg:hidden"
+                className="liquid-glass-strong mt-2 rounded-3xl p-3 lg:hidden"
               >
                 <div className="grid grid-cols-1 gap-1">
                   {NAV_ITEMS.map((item) => {
@@ -283,6 +457,9 @@ export function FloatingNavbar() {
                       <Link
                         key={item.id}
                         href={item.href}
+                        prefetch={true}
+                        onPointerDown={() => setOptimisticId(item.id)}
+                        onClick={() => setOptimisticId(item.id)}
                         className={`flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                           isActive
                             ? "bg-slate-900/8 text-slate-950 dark:bg-white/12 dark:text-white"
@@ -305,13 +482,76 @@ export function FloatingNavbar() {
                     );
                   })}
                 </div>
+
+                {/* Mobile Account / Sign In Section */}
+                <div className="mt-3 border-t border-slate-900/10 pt-3 dark:border-white/10">
+                  {!authLoading && user ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-900/8 bg-white/60 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-sky-600 text-xs font-bold text-white">
+                            {initials}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold text-slate-950 dark:text-white">
+                              {fullName || "MedGlass Student"}
+                            </p>
+                            <p className="tabular-nums truncate text-[11px] text-emerald-700 dark:text-emerald-300">
+                              {watchedTotal} watched · {answeredMcqTotal} MCQs
+                              synced
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                        {isAdmin && (
+                          <Link
+                            href="/admin"
+                            className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-violet-500/25 bg-violet-500/12 px-4 py-2.5 text-xs font-semibold text-violet-700 dark:text-violet-300"
+                          >
+                            <ShieldCheck className="h-4 w-4" />
+                            <span>Admin Dashboard</span>
+                          </Link>
+                        )}
+                        <button
+                          type="button"
+                          onClick={handleSignOut}
+                          className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl border border-rose-500/25 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-700 dark:text-rose-300"
+                        >
+                          <LogOut className="h-4 w-4" />
+                          <span>Sign Out</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2">
+                      <Link
+                        href="/login"
+                        prefetch={true}
+                        className="crystal-cta flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-xs font-semibold"
+                      >
+                        <LogIn className="h-3.5 w-3.5" />
+                        <span>Sign In</span>
+                      </Link>
+                      <Link
+                        href="/signup"
+                        prefetch={true}
+                        className="liquid-chip flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl px-4 py-2.5 text-xs font-semibold text-slate-800 dark:text-white"
+                      >
+                        <UserPlus className="h-3.5 w-3.5" />
+                        <span>Create Account</span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
       </header>
 
-      {/* Instant Search Modal (single top-level modal backdrop — zero nested blur inside) */}
+      {/* Instant Search Modal */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
@@ -387,6 +627,7 @@ export function FloatingNavbar() {
                               type="button"
                               onClick={() => {
                                 setSearchOpen(false);
+                                setOptimisticId(subject.id);
                                 router.push(`/module-103/${subject.id}`);
                               }}
                               className="flex items-center gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-left transition-colors hover:border-slate-900/8 hover:bg-slate-900/[0.04] dark:hover:border-white/10 dark:hover:bg-white/[0.06]"

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getAuthenticatedAdmin } from "@/lib/supabase/server";
 
 export async function POST() {
@@ -8,6 +8,7 @@ export async function POST() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  revalidateTag("curriculum");
   revalidatePath("/", "layout");
   revalidatePath("/");
   revalidatePath("/module-103/[subject]", "page");

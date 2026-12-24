@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Circle,
@@ -16,11 +15,7 @@ import {
   Sparkles,
   Sun,
 } from "lucide-react";
-import {
-  getLecturesBySubject,
-  MODULES,
-  SUBJECT_LIST as STATIC_SUBJECT_LIST,
-} from "@/data/curriculum";
+import { getLecturesBySubject, MODULES } from "@/data/curriculum";
 import type { Lecture, ModuleId, SubjectMeta } from "@/types/curriculum";
 import { SubjectIcon } from "@/components/icons/MedicalIcons";
 import { useProgress } from "@/components/providers/ProgressProvider";
@@ -28,13 +23,11 @@ import { LiquidCard } from "@/components/ui/LiquidCard";
 
 interface SubjectHubViewProps {
   subject: SubjectMeta;
-  subjects?: SubjectMeta[];
   lectures?: Lecture[];
 }
 
 export function SubjectHubView({
   subject,
-  subjects = STATIC_SUBJECT_LIST,
   lectures: incomingLectures,
 }: SubjectHubViewProps) {
   const [activeModule, setActiveModule] = useState<ModuleId>("module-103");
@@ -63,41 +56,7 @@ export function SubjectHubView({
   const activeModuleMeta = MODULES.find((m) => m.id === activeModule);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      {/* Top Breadcrumb + Quick Subject Switcher */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/"
-          className="liquid-pill inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>All Subjects</span>
-        </Link>
-
-        <div className="no-scrollbar flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:pb-0">
-          {subjects.map((item) => {
-            const isCurrent = item.id === subject.id;
-            return (
-              <Link
-                key={item.id}
-                href={`/module-103/${item.id}`}
-                className={`inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:min-h-0 sm:px-3 sm:py-1 ${
-                  isCurrent
-                    ? "border border-slate-900/12 bg-white/90 text-slate-950 shadow-sm dark:border-white/20 dark:bg-white/12 dark:text-white"
-                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                }`}
-              >
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: item.accentHex }}
-                />
-                {item.shortName}
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
+    <div>
       {/* ==================== SUBJECT-THEMED HEADER BANNER ==================== */}
       <section>
         <LiquidCard

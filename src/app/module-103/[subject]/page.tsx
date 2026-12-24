@@ -1,11 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isValidSubjectId } from "@/data/curriculum";
+import { isValidSubjectId, SUBJECT_LIST } from "@/data/curriculum";
 import { fetchPublicCurriculum } from "@/lib/curriculum-data";
 import { SubjectHubView } from "@/components/subject/SubjectHubView";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return SUBJECT_LIST.map((subject) => ({ subject: subject.id }));
+}
 
 interface SubjectPageProps {
   params: Promise<{ subject: string }>;
@@ -32,14 +36,13 @@ export default async function SubjectHubPage({ params }: SubjectPageProps) {
     notFound();
   }
 
-  const { subjects, subjectMap, lectures } = await fetchPublicCurriculum();
+  const { subjectMap, lectures } = await fetchPublicCurriculum();
   const subjectMeta = subjectMap[subject];
   const subjectLectures = lectures.filter((l) => l.subjectId === subject);
 
   return (
     <SubjectHubView
       subject={subjectMeta}
-      subjects={subjects}
       lectures={subjectLectures}
     />
   );
