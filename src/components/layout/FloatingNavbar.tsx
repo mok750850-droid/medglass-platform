@@ -46,24 +46,24 @@ const NAV_LIGHT_STYLES: Record<
   { activeText: string; pillTint: string }
 > = {
   home: {
-    activeText: "text-[#1D4ED8] dark:text-white",
-    pillTint: "ring-1 ring-[#2563EB]/32 dark:ring-[#60A5FA]/42",
+    activeText: "text-[#2563EB] dark:text-[#93C5FD]",
+    pillTint: "ring-1 ring-[#2563EB]/40 dark:ring-[#3B82F6]/50",
   },
   physiology: {
-    activeText: "text-[#6D28D9] dark:text-white",
-    pillTint: "ring-1 ring-[#7C3AED]/32 dark:ring-[#A78BFA]/42",
+    activeText: "text-[#7C3AED] dark:text-[#DDD6FE]",
+    pillTint: "ring-1 ring-[#7C3AED]/40 dark:ring-[#A78BFA]/50",
   },
   anatomy: {
-    activeText: "text-[#B91C1C] dark:text-white",
-    pillTint: "ring-1 ring-[#DC2626]/32 dark:ring-[#F87171]/42",
+    activeText: "text-[#DC2626] dark:text-[#FECACA]",
+    pillTint: "ring-1 ring-[#DC2626]/40 dark:ring-[#EF4444]/50",
   },
   biochemistry: {
-    activeText: "text-[#047857] dark:text-white",
-    pillTint: "ring-1 ring-[#059669]/32 dark:ring-[#34D399]/42",
+    activeText: "text-[#059669] dark:text-[#A7F3D0]",
+    pillTint: "ring-1 ring-[#059669]/40 dark:ring-[#34D399]/50",
   },
   histology: {
-    activeText: "text-[#0369A1] dark:text-white",
-    pillTint: "ring-1 ring-[#0284C7]/32 dark:ring-[#38BDF8]/42",
+    activeText: "text-[#0284C7] dark:text-[#BAE6FD]",
+    pillTint: "ring-1 ring-[#0284C7]/40 dark:ring-[#38BDF8]/50",
   },
 };
 
@@ -383,19 +383,19 @@ export function FloatingNavbar() {
                               <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
                             </div>
                             <div className="tabular-nums mt-2 grid grid-cols-2 gap-2 text-xs">
-                              <div className="rounded-xl bg-slate-900/[0.04] px-2.5 py-1.5 dark:bg-white/[0.05]">
-                                <span className="block font-bold text-slate-900 dark:text-white">
+                              <div className="theme-panel rounded-xl border px-2.5 py-1.5">
+                                <span className="theme-ink-strong block font-bold">
                                   {watchedTotal}
                                 </span>
-                                <span className="text-[10.5px] text-slate-500 dark:text-slate-400">
+                                <span className="text-[10.5px] text-slate-600 dark:text-slate-300">
                                   Watched
                                 </span>
                               </div>
-                              <div className="rounded-xl bg-slate-900/[0.04] px-2.5 py-1.5 dark:bg-white/[0.05]">
-                                <span className="block font-bold text-slate-900 dark:text-white">
+                              <div className="theme-panel rounded-xl border px-2.5 py-1.5">
+                                <span className="theme-ink-strong block font-bold">
                                   {answeredMcqTotal}
                                 </span>
-                                <span className="text-[10.5px] text-slate-500 dark:text-slate-400">
+                                <span className="text-[10.5px] text-slate-600 dark:text-slate-300">
                                   MCQs Done
                                 </span>
                               </div>
@@ -505,10 +505,10 @@ export function FloatingNavbar() {
                 </div>
 
                 {/* Mobile Account / Sign In Section */}
-                <div className="mt-3 border-t border-slate-900/10 pt-3 dark:border-white/10">
+                <div className="mt-3 border-t border-[var(--panel-border)] pt-3">
                   {!authLoading && user ? (
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-900/8 bg-white/60 px-3.5 py-2.5 dark:border-white/10 dark:bg-white/[0.04]">
+                      <div className="theme-panel flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5">
                         <div className="flex min-w-0 items-center gap-2.5">
                           <span
                             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"

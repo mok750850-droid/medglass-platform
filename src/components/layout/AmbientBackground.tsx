@@ -35,7 +35,7 @@ const ROUTE_AMBIENT: Record<
     lightPrimaryRgb: "220, 38, 38",
     lightSecondaryRgb: "239, 68, 68",
     darkCanvas: "#15070B",
-    darkPrimaryRgb: "248, 113, 113",
+    darkPrimaryRgb: "239, 68, 68",
     darkSecondaryRgb: "220, 38, 38",
   },
   biochemistry: {
@@ -86,16 +86,16 @@ export function AmbientBackground() {
         }}
       />
 
-      {/* Dark Mode: Route-Themed Deep Obsidian Glow behind Smoked Tinted Glass Cards */}
+      {/* Dark Mode: Calm 18% Route-Themed Ambient Glow behind Smoked Colored Glass Cards */}
       <div
         className="absolute inset-0 hidden dark:block"
         style={{
           backgroundColor: palette.darkCanvas,
           backgroundImage: [
-            `radial-gradient(58% 48% at 14% 8%, rgba(${palette.darkPrimaryRgb}, 0.18) 0%, rgba(${palette.darkSecondaryRgb}, 0.07) 42%, transparent 72%)`,
-            `radial-gradient(52% 46% at 86% 20%, rgba(${palette.darkSecondaryRgb}, 0.16) 0%, rgba(${palette.darkPrimaryRgb}, 0.055) 42%, transparent 74%)`,
-            `radial-gradient(56% 46% at 48% 94%, rgba(${palette.darkPrimaryRgb}, 0.13) 0%, rgba(${palette.darkSecondaryRgb}, 0.04) 44%, transparent 76%)`,
-            `radial-gradient(70% 40% at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 65%)`,
+            `radial-gradient(58% 48% at 14% 8%, rgba(${palette.darkPrimaryRgb}, 0.18) 0%, rgba(${palette.darkSecondaryRgb}, 0.065) 42%, transparent 72%)`,
+            `radial-gradient(52% 46% at 86% 20%, rgba(${palette.darkPrimaryRgb}, 0.14) 0%, rgba(${palette.darkSecondaryRgb}, 0.05) 42%, transparent 74%)`,
+            `radial-gradient(56% 46% at 48% 94%, rgba(${palette.darkPrimaryRgb}, 0.11) 0%, rgba(${palette.darkSecondaryRgb}, 0.035) 44%, transparent 76%)`,
+            `radial-gradient(70% 40% at 50% 0%, rgba(255, 255, 255, 0.025) 0%, transparent 65%)`,
           ].join(", "),
         }}
       />

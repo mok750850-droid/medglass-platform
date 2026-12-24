@@ -107,7 +107,7 @@ export function SubjectHubView({
                 </div>
               </div>
 
-              <h1 className="mt-5 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl md:text-[56px] dark:text-white">
+              <h1 className="hero-accent-gradient mt-5 font-serif text-4xl tracking-tight sm:text-5xl md:text-[56px]">
                 {subject.name}
               </h1>
               <p className="theme-ink mt-1.5 text-base font-semibold">
@@ -128,7 +128,12 @@ export function SubjectHubView({
                   {watchedCount}/{module103Lectures.length} Watched
                 </span>
               </div>
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/12">
+              <div
+                className="mt-3 h-2 w-full overflow-hidden rounded-full"
+                style={{
+                  backgroundColor: "rgba(var(--theme-accent-rgb), 0.18)",
+                }}
+              >
                 <div
                   className="h-full rounded-full transition-all duration-300"
                   style={{
@@ -192,10 +197,10 @@ export function SubjectHubView({
           })}
         </div>
 
-        <p className="tabular-nums text-xs font-medium text-slate-500 dark:text-slate-400">
+        <p className="tabular-nums text-xs font-medium text-slate-600 dark:text-slate-300">
           Showing {lectures.length}{" "}
           {lectures.length === 1 ? "lecture" : "lectures"} in{" "}
-          <span className="font-semibold text-slate-800 dark:text-slate-200">
+          <span className="theme-ink-strong font-bold">
             {activeModuleMeta?.label}
           </span>
         </p>
@@ -294,14 +299,14 @@ export function SubjectHubView({
                               onClick={() => toggleWatched(lecture.id)}
                               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
                                 isWatched
-                                  ? "border-emerald-500/30 bg-emerald-500/14 text-emerald-700 dark:text-emerald-300"
-                                  : "border-slate-900/8 bg-white/70 text-slate-500 hover:border-slate-900/18 hover:text-slate-800 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-400 dark:hover:text-white"
+                                  ? "border-emerald-500/40 bg-emerald-500/16 text-emerald-700 dark:text-emerald-300"
+                                  : "liquid-chip border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white"
                               }`}
                             >
                               {isWatched ? (
                                 <CheckCircle2 className="h-3.5 w-3.5" />
                               ) : (
-                                <Circle className="h-3.5 w-3.5" />
+                                <Circle className="theme-ink h-3.5 w-3.5" />
                               )}
                               <span>
                                 {isWatched ? "Watched" : "Mark Watched"}
@@ -313,7 +318,7 @@ export function SubjectHubView({
                           <h2 className="mt-3.5 font-serif text-2xl leading-tight tracking-tight text-slate-950 sm:text-[30px] dark:text-white">
                             <Link
                               href={`/watch/${lecture.id}`}
-                              className="transition-colors hover:opacity-80"
+                              className="transition-colors hover:text-[var(--theme-ink)]"
                             >
                               {lecture.title}
                             </Link>
@@ -369,8 +374,8 @@ export function SubjectHubView({
                         </div>
 
                         {/* Right Primary Action */}
-                        <div className="flex shrink-0 flex-col items-stretch justify-between gap-3 border-t border-slate-900/8 pt-4 sm:flex-row sm:items-center lg:flex-col lg:items-end lg:border-t-0 lg:pt-0 dark:border-white/8">
-                          <span className="tabular-nums text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+                        <div className="flex shrink-0 flex-col items-stretch justify-between gap-3 border-t border-[var(--panel-border)] pt-4 sm:flex-row sm:items-center lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
+                          <span className="theme-ink-strong tabular-nums text-[11.5px] font-semibold">
                             {lecture.chapters.length} Chapters Indexed
                           </span>
                           <Link

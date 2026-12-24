@@ -52,14 +52,15 @@ function parsePagesNumber(pageCountStr: string | undefined): number {
 }
 
 function mapSubjectRow(row: DbSubjectRow): SubjectMeta {
+  const palette = STATIC_SUBJECTS[row.id];
   return {
     id: row.id,
     name: row.name,
     shortName: row.short_name,
-    accentHex: row.accent_hex,
-    accentRgb: row.accent_rgb,
-    lightAccentHex: row.light_accent_hex,
-    lightAccentRgb: row.light_accent_rgb,
+    accentHex: palette?.accentHex ?? row.accent_hex,
+    accentRgb: palette?.accentRgb ?? row.accent_rgb,
+    lightAccentHex: palette?.lightAccentHex ?? row.light_accent_hex,
+    lightAccentRgb: palette?.lightAccentRgb ?? row.light_accent_rgb,
     subtitle: row.subtitle,
     description: row.description,
     examWeight: row.exam_weight,

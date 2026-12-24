@@ -514,7 +514,7 @@ export function AdminDashboard({
             onClick={() => setActiveTab("lectures")}
             className={`min-h-[42px] flex-1 rounded-full px-5 py-2 text-xs font-semibold transition-colors sm:min-h-0 sm:flex-none ${
               activeTab === "lectures"
-                ? "liquid-pill-active bg-slate-950 text-white dark:bg-white/15 dark:text-white"
+                ? "crystal-cta"
                 : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
             }`}
           >
@@ -527,7 +527,7 @@ export function AdminDashboard({
             onClick={() => setActiveTab("mcqs")}
             className={`min-h-[42px] flex-1 rounded-full px-5 py-2 text-xs font-semibold transition-colors sm:min-h-0 sm:flex-none ${
               activeTab === "mcqs"
-                ? "liquid-pill-active bg-slate-950 text-white dark:bg-white/15 dark:text-white"
+                ? "crystal-cta"
                 : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
             }`}
           >
@@ -585,8 +585,8 @@ export function AdminDashboard({
                 onClick={() => setSubjectFilter("all")}
                 className={`min-h-[40px] shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                   subjectFilter === "all"
-                    ? "border-slate-900 bg-slate-900 text-white dark:border-white/25 dark:bg-white/15 dark:text-white"
-                    : "border-slate-900/10 bg-white/70 text-slate-600 hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                    ? "crystal-cta border-transparent"
+                    : "liquid-chip border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-200"
                 }`}
               >
                 All ({lectures.length})
@@ -603,8 +603,8 @@ export function AdminDashboard({
                     onClick={() => setSubjectFilter(subj.id)}
                     className={`min-h-[40px] shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       isSelected
-                        ? "border-slate-900/20 bg-white text-slate-950 shadow-xs dark:border-white/25 dark:bg-white/15 dark:text-white"
-                        : "border-slate-900/10 bg-white/65 text-slate-600 hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                        ? "liquid-pill-active border-transparent text-[var(--theme-ink-strong)] dark:text-white"
+                        : "liquid-chip border-transparent text-slate-700 hover:text-slate-950 dark:text-slate-200"
                     }`}
                   >
                     <span

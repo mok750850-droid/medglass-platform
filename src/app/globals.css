@@ -17,13 +17,15 @@
   /* =====================================================================
      ROUTE-AWARE TINTED LIQUID GLASS THEME TOKENS
      Default (Homepage / Neutral Routes): Clinical Sapphire Blue
-     Light: #2563EB / #1D4ED8 | Dark: #3B82F6 / #60A5FA
+     Light: #2563EB | Dark: #3B82F6
      ===================================================================== */
   --theme-accent: #2563eb;
   --theme-accent-strong: #1d4ed8;
   --theme-accent-bright: #3b82f6;
-  --theme-ink: #1d4ed8;
-  --theme-ink-strong: #1e40af;
+  --theme-cta-start: #2563eb;
+  --theme-cta-end: #1d4ed8;
+  --theme-ink: #2563eb;
+  --theme-ink-strong: #1d4ed8;
   --theme-accent-rgb: 37, 99, 235;
   --theme-bright-rgb: 59, 130, 246;
   --theme-hero-gradient: linear-gradient(118deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
@@ -35,88 +37,61 @@
   --glass-reflex-light: 1.08;
   --glass-reflex-dark: 1.15;
 
-  /* Sapphire-Tinted Frosted Glass Surfaces (Light Mode — NOT plain white!) */
-  --card-surface: transparent;
-  --card-gradient: linear-gradient(135deg, rgba(235, 243, 255, 0.78) 0%, rgba(219, 234, 254, 0.46) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(221, 236, 255, 0.86) 0%, rgba(191, 219, 254, 0.54) 100%);
-  --card-surface-strong: rgba(238, 245, 255, 0.9);
-  --card-top-specular: rgba(255, 255, 255, 0.92);
-  --panel-surface: rgba(244, 248, 255, 0.78);
-  --panel-border: rgba(37, 99, 235, 0.16);
-  --pill-surface: rgba(235, 243, 255, 0.56);
-  --chip-surface: rgba(238, 245, 255, 0.68);
-  --chip-surface-hover: rgba(224, 238, 255, 0.88);
-  --nav-surface: rgba(236, 244, 255, 0.28);
-  --nav-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(219, 234, 254, 0.08) 55%, transparent 100%);
-  --nav-rim: rgba(37, 99, 235, 0.22);
-  --nav-top-specular: rgba(255, 255, 255, 0.82);
-  --card-sheen-core: rgba(255, 255, 255, 0.58);
-  --card-rim-core: rgba(255, 255, 255, 0.98);
+  /* Specular & Elevation Tokens (Light Mode) */
+  --card-top-specular: rgba(255, 255, 255, 0.90);
+  --card-sheen-core: rgba(255, 255, 255, 0.56);
+  --card-rim-core: rgba(255, 255, 255, 0.96);
+  --panel-border: rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.30);
   --glass-card-border-width: 1.5px;
-  --glass-card-border: rgba(37, 99, 235, 0.22);
-  --glass-card-border-featured: rgba(37, 99, 235, 0.32);
 
   /* Clean floating drop shadows */
-  --float-shadow: 0 14px 36px rgba(15, 23, 42, 0.09), 0 4px 14px rgba(37, 99, 235, 0.06);
-  --float-shadow-hover: 0 20px 46px rgba(15, 23, 42, 0.13), 0 6px 18px rgba(37, 99, 235, 0.1);
-  --float-shadow-nav: 0 16px 38px -10px rgba(37, 99, 235, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --float-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), 0 4px 16px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.12);
+  --float-shadow-hover: 0 20px 46px rgba(15, 23, 42, 0.12), 0 8px 22px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.18);
+  --float-shadow-nav: 0 16px 38px -10px rgba(var(--theme-accent-rgb), 0.22), 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .dark {
   --bg-canvas: #070c1a;
   --text-primary: #f3f6fc;
-  --text-secondary: #a7b8d2;
-  --text-muted: #7b8eab;
+  --text-secondary: #b4c4dc;
+  --text-muted: #8497b5;
 
-  /* Default (Homepage / Neutral Routes): Clinical Sapphire Blue (Dark Mode) */
+  /* Default (Homepage / Neutral Routes): Clinical Sapphire Blue (Dark Mode: #3B82F6) */
   --theme-accent: #3b82f6;
   --theme-accent-strong: #2563eb;
   --theme-accent-bright: #60a5fa;
-  --theme-ink: #60a5fa;
-  --theme-ink-strong: #bfdbfe;
+  --theme-cta-start: #3b82f6;
+  --theme-cta-end: #2563eb;
+  --theme-ink: #3b82f6;
+  --theme-ink-strong: #93c5fd;
   --theme-accent-rgb: 59, 130, 246;
   --theme-bright-rgb: 96, 165, 250;
-  --theme-hero-gradient: linear-gradient(118deg, #93c5fd 0%, #60a5fa 50%, #3b82f6 100%);
+  --theme-hero-gradient: linear-gradient(118deg, #93c5fd 0%, #60a5fa 48%, #3b82f6 100%);
 
-  /* Authentic Apple Liquid Glass Material Tokens (Dark Mode - Smoked Sapphire Obsidian) */
+  /* Authentic Apple Liquid Glass Material Tokens (Dark Mode - Smoked Tinted Glass) */
   --c-glass: #bbbbbc;
   --c-light: #ffffff;
   --c-dark: #000000;
   --glass-reflex-light: 0.52;
   --glass-reflex-dark: 2.05;
 
-  /* Deep Smoked Sapphire-Obsidian Tinted Glass Cards (Dark Mode) */
-  --card-surface: transparent;
-  --card-gradient: linear-gradient(135deg, rgba(9, 20, 48, 0.62) 0%, rgba(7, 15, 38, 0.46) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(14, 30, 68, 0.74) 0%, rgba(9, 20, 48, 0.56) 100%);
-  --card-surface-strong: rgba(9, 20, 48, 0.88);
-  --card-top-specular: rgba(147, 197, 253, 0.28);
-  --panel-surface: rgba(14, 30, 68, 0.48);
-  --panel-border: rgba(96, 165, 250, 0.2);
-  --pill-surface: rgba(11, 24, 56, 0.48);
-  --chip-surface: rgba(18, 36, 78, 0.44);
-  --chip-surface-hover: rgba(26, 48, 98, 0.62);
-  --nav-surface: rgba(10, 22, 52, 0.28);
-  --nav-sheen: linear-gradient(180deg, rgba(147, 197, 253, 0.12) 0%, rgba(59, 130, 246, 0.03) 55%, transparent 100%);
-  --nav-rim: rgba(96, 165, 250, 0.24);
-  --nav-top-specular: rgba(147, 197, 253, 0.34);
-  --card-sheen-core: rgba(147, 197, 253, 0.18);
-  --card-rim-core: rgba(191, 219, 254, 0.82);
-  --glass-card-border: rgba(96, 165, 250, 0.24);
-  --glass-card-border-featured: rgba(96, 165, 250, 0.36);
+  --card-top-specular: rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.58);
+  --card-sheen-core: rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.22);
+  --card-rim-core: rgba(255, 255, 255, 0.86);
+  --panel-border: rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.34);
 
   /* Clean deeper floating elevation shadows for smoked Dark Mode cards */
-  --float-shadow: 0 18px 44px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(37, 99, 235, 0.12);
-  --float-shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.74), 0 8px 22px rgba(59, 130, 246, 0.18);
-  --float-shadow-nav: 0 22px 48px -10px rgba(0, 0, 0, 0.74), 0 6px 18px rgba(37, 99, 235, 0.14);
+  --float-shadow: 0 18px 44px rgba(0, 0, 0, 0.62), 0 4px 18px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.16);
+  --float-shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.74), 0 8px 24px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.24);
+  --float-shadow-nav: 0 22px 48px -10px rgba(0, 0, 0, 0.74), 0 6px 20px rgba(var(--theme-accent-rgb), 0.20);
 }
 
 /* =====================================================================
    SUBJECT-SPECIFIC TINTED LIQUID GLASS ROUTE THEMES (LIGHT & DARK)
    1. Physiology:   Purple / Violet (#7C3AED Light / #A78BFA Dark)
-   2. Anatomy:      Red / Crimson   (#DC2626 Light / #F87171 Dark)
-   3. Biochemistry: Emerald / Green (#059669 Light / #34D399 Dark)
-   4. Histology:    Ice Sky / Cyan  (#0284C7 Light / #38BDF8 Dark)
+   2. Anatomy:      Crimson Red     (#DC2626 Light / #EF4444 Dark)
+   3. Biochemistry: Emerald Green   (#059669 Light / #34D399 Dark)
+   4. Histology:    Sky / Cyan Blue (#0284C7 Light / #38BDF8 Dark)
    ===================================================================== */
 
 /* ---------- PHYSIOLOGY (PURPLE / VIOLET) ---------- */
@@ -125,87 +100,43 @@
   --theme-accent: #7c3aed;
   --theme-accent-strong: #6d28d9;
   --theme-accent-bright: #8b5cf6;
-  --theme-ink: #6d28d9;
+  --theme-cta-start: #7c3aed;
+  --theme-cta-end: #6d28d9;
+  --theme-ink: #7c3aed;
   --theme-ink-strong: #5b21b6;
   --theme-accent-rgb: 124, 58, 237;
   --theme-bright-rgb: 139, 92, 246;
-  --theme-hero-gradient: linear-gradient(118deg, #6d28d9 0%, #7c3aed 55%, #9333ea 100%);
-  --card-gradient: linear-gradient(135deg, rgba(246, 240, 255, 0.78) 0%, rgba(237, 233, 254, 0.46) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(237, 233, 254, 0.86) 0%, rgba(221, 214, 254, 0.54) 100%);
-  --card-surface-strong: rgba(247, 242, 255, 0.92);
-  --panel-surface: rgba(248, 244, 255, 0.8);
-  --panel-border: rgba(124, 58, 237, 0.18);
-  --pill-surface: rgba(245, 239, 255, 0.58);
-  --chip-surface: rgba(245, 240, 255, 0.72);
-  --chip-surface-hover: rgba(237, 233, 254, 0.9);
-  --nav-surface: rgba(246, 240, 255, 0.28);
-  --nav-rim: rgba(124, 58, 237, 0.24);
-  --glass-card-border: rgba(124, 58, 237, 0.24);
-  --glass-card-border-featured: rgba(124, 58, 237, 0.36);
-  --float-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(124, 58, 237, 0.08);
-  --float-shadow-hover: 0 20px 46px rgba(15, 23, 42, 0.12), 0 6px 18px rgba(124, 58, 237, 0.12);
-  --float-shadow-nav: 0 16px 38px -10px rgba(124, 58, 237, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --theme-hero-gradient: linear-gradient(118deg, #6d28d9 0%, #7c3aed 52%, #9333ea 100%);
 }
 
 .dark[data-route-theme="physiology"],
 .dark [data-route-theme="physiology"] {
   --bg-canvas: #0b0719;
-  --theme-accent: #8b5cf6;
+  --theme-accent: #a78bfa;
   --theme-accent-strong: #7c3aed;
-  --theme-accent-bright: #a78bfa;
+  --theme-accent-bright: #c4b5fd;
+  --theme-cta-start: #8b5cf6;
+  --theme-cta-end: #6d28d9;
   --theme-ink: #a78bfa;
   --theme-ink-strong: #ddd6fe;
-  --theme-accent-rgb: 139, 92, 246;
-  --theme-bright-rgb: 167, 139, 250;
-  --theme-hero-gradient: linear-gradient(118deg, #ddd6fe 0%, #a78bfa 52%, #8b5cf6 100%);
-  --card-gradient: linear-gradient(135deg, rgba(26, 14, 54, 0.64) 0%, rgba(18, 10, 40, 0.48) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(36, 19, 72, 0.76) 0%, rgba(24, 13, 50, 0.58) 100%);
-  --card-surface-strong: rgba(22, 12, 46, 0.9);
-  --card-top-specular: rgba(196, 181, 253, 0.28);
-  --panel-surface: rgba(36, 19, 72, 0.48);
-  --panel-border: rgba(167, 139, 250, 0.22);
-  --pill-surface: rgba(28, 15, 58, 0.5);
-  --chip-surface: rgba(38, 22, 76, 0.46);
-  --chip-surface-hover: rgba(52, 30, 98, 0.64);
-  --nav-surface: rgba(24, 13, 50, 0.28);
-  --nav-sheen: linear-gradient(180deg, rgba(196, 181, 253, 0.12) 0%, rgba(139, 92, 246, 0.03) 55%, transparent 100%);
-  --nav-rim: rgba(167, 139, 250, 0.26);
-  --nav-top-specular: rgba(221, 214, 254, 0.34);
-  --card-sheen-core: rgba(196, 181, 253, 0.18);
-  --card-rim-core: rgba(221, 214, 254, 0.84);
-  --glass-card-border: rgba(167, 139, 250, 0.26);
-  --glass-card-border-featured: rgba(167, 139, 250, 0.38);
-  --float-shadow: 0 18px 44px rgba(0, 0, 0, 0.64), 0 4px 16px rgba(124, 58, 237, 0.14);
-  --float-shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.76), 0 8px 22px rgba(139, 92, 246, 0.2);
-  --float-shadow-nav: 0 22px 48px -10px rgba(0, 0, 0, 0.74), 0 6px 18px rgba(124, 58, 237, 0.16);
+  --theme-accent-rgb: 167, 139, 250;
+  --theme-bright-rgb: 196, 181, 253;
+  --theme-hero-gradient: linear-gradient(118deg, #ede9fe 0%, #c4b5fd 46%, #a78bfa 100%);
 }
 
-/* ---------- ANATOMY (RED / CRIMSON) ---------- */
+/* ---------- ANATOMY (CRIMSON RED) ---------- */
 [data-route-theme="anatomy"] {
   --bg-canvas: #fff5f5;
   --theme-accent: #dc2626;
   --theme-accent-strong: #b91c1c;
   --theme-accent-bright: #ef4444;
-  --theme-ink: #b91c1c;
+  --theme-cta-start: #dc2626;
+  --theme-cta-end: #b91c1c;
+  --theme-ink: #dc2626;
   --theme-ink-strong: #991b1b;
   --theme-accent-rgb: 220, 38, 38;
   --theme-bright-rgb: 239, 68, 68;
-  --theme-hero-gradient: linear-gradient(118deg, #b91c1c 0%, #dc2626 55%, #ef4444 100%);
-  --card-gradient: linear-gradient(135deg, rgba(255, 241, 242, 0.78) 0%, rgba(254, 226, 226, 0.46) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(254, 226, 226, 0.86) 0%, rgba(254, 202, 202, 0.52) 100%);
-  --card-surface-strong: rgba(255, 243, 243, 0.92);
-  --panel-surface: rgba(255, 246, 246, 0.8);
-  --panel-border: rgba(220, 38, 38, 0.18);
-  --pill-surface: rgba(255, 241, 242, 0.58);
-  --chip-surface: rgba(255, 242, 242, 0.72);
-  --chip-surface-hover: rgba(254, 226, 226, 0.9);
-  --nav-surface: rgba(255, 241, 242, 0.28);
-  --nav-rim: rgba(220, 38, 38, 0.24);
-  --glass-card-border: rgba(220, 38, 38, 0.24);
-  --glass-card-border-featured: rgba(220, 38, 38, 0.36);
-  --float-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(220, 38, 38, 0.08);
-  --float-shadow-hover: 0 20px 46px rgba(15, 23, 42, 0.12), 0 6px 18px rgba(220, 38, 38, 0.12);
-  --float-shadow-nav: 0 16px 38px -10px rgba(220, 38, 38, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --theme-hero-gradient: linear-gradient(118deg, #b91c1c 0%, #dc2626 52%, #ef4444 100%);
 }
 
 .dark[data-route-theme="anatomy"],
@@ -214,154 +145,84 @@
   --theme-accent: #ef4444;
   --theme-accent-strong: #dc2626;
   --theme-accent-bright: #f87171;
-  --theme-ink: #f87171;
+  --theme-cta-start: #ef4444;
+  --theme-cta-end: #dc2626;
+  --theme-ink: #ef4444;
   --theme-ink-strong: #fecaca;
   --theme-accent-rgb: 239, 68, 68;
   --theme-bright-rgb: 248, 113, 113;
-  --theme-hero-gradient: linear-gradient(118deg, #fecaca 0%, #f87171 52%, #ef4444 100%);
-  --card-gradient: linear-gradient(135deg, rgba(48, 12, 18, 0.64) 0%, rgba(34, 9, 14, 0.48) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(64, 16, 24, 0.76) 0%, rgba(44, 11, 17, 0.58) 100%);
-  --card-surface-strong: rgba(42, 10, 16, 0.9);
-  --card-top-specular: rgba(254, 202, 202, 0.26);
-  --panel-surface: rgba(62, 16, 24, 0.48);
-  --panel-border: rgba(248, 113, 113, 0.22);
-  --pill-surface: rgba(52, 13, 20, 0.5);
-  --chip-surface: rgba(68, 18, 26, 0.46);
-  --chip-surface-hover: rgba(88, 24, 34, 0.64);
-  --nav-surface: rgba(44, 11, 17, 0.28);
-  --nav-sheen: linear-gradient(180deg, rgba(254, 202, 202, 0.12) 0%, rgba(239, 68, 68, 0.03) 55%, transparent 100%);
-  --nav-rim: rgba(248, 113, 113, 0.26);
-  --nav-top-specular: rgba(254, 202, 202, 0.32);
-  --card-sheen-core: rgba(254, 202, 202, 0.16);
-  --card-rim-core: rgba(254, 202, 202, 0.82);
-  --glass-card-border: rgba(248, 113, 113, 0.26);
-  --glass-card-border-featured: rgba(248, 113, 113, 0.38);
-  --float-shadow: 0 18px 44px rgba(0, 0, 0, 0.64), 0 4px 16px rgba(220, 38, 38, 0.14);
-  --float-shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.76), 0 8px 22px rgba(239, 68, 68, 0.2);
-  --float-shadow-nav: 0 22px 48px -10px rgba(0, 0, 0, 0.74), 0 6px 18px rgba(220, 38, 38, 0.16);
+  --theme-hero-gradient: linear-gradient(118deg, #fecaca 0%, #f87171 46%, #ef4444 100%);
 }
 
-/* ---------- BIOCHEMISTRY (EMERALD / GREEN) ---------- */
+/* ---------- BIOCHEMISTRY (EMERALD GREEN) ---------- */
 [data-route-theme="biochemistry"] {
   --bg-canvas: #f2fdf8;
   --theme-accent: #059669;
   --theme-accent-strong: #047857;
   --theme-accent-bright: #10b981;
-  --theme-ink: #047857;
+  --theme-cta-start: #059669;
+  --theme-cta-end: #047857;
+  --theme-ink: #059669;
   --theme-ink-strong: #065f46;
   --theme-accent-rgb: 5, 150, 105;
   --theme-bright-rgb: 16, 185, 129;
-  --theme-hero-gradient: linear-gradient(118deg, #047857 0%, #059669 55%, #10b981 100%);
-  --card-gradient: linear-gradient(135deg, rgba(236, 253, 245, 0.78) 0%, rgba(209, 250, 229, 0.46) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(209, 250, 229, 0.86) 0%, rgba(167, 243, 208, 0.5) 100%);
-  --card-surface-strong: rgba(238, 253, 246, 0.92);
-  --panel-surface: rgba(242, 253, 248, 0.8);
-  --panel-border: rgba(5, 150, 105, 0.18);
-  --pill-surface: rgba(236, 253, 245, 0.58);
-  --chip-surface: rgba(236, 253, 245, 0.72);
-  --chip-surface-hover: rgba(209, 250, 229, 0.9);
-  --nav-surface: rgba(236, 253, 245, 0.28);
-  --nav-rim: rgba(5, 150, 105, 0.24);
-  --glass-card-border: rgba(5, 150, 105, 0.24);
-  --glass-card-border-featured: rgba(5, 150, 105, 0.36);
-  --float-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(5, 150, 105, 0.08);
-  --float-shadow-hover: 0 20px 46px rgba(15, 23, 42, 0.12), 0 6px 18px rgba(5, 150, 105, 0.12);
-  --float-shadow-nav: 0 16px 38px -10px rgba(5, 150, 105, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --theme-hero-gradient: linear-gradient(118deg, #047857 0%, #059669 52%, #10b981 100%);
 }
 
 .dark[data-route-theme="biochemistry"],
 .dark [data-route-theme="biochemistry"] {
   --bg-canvas: #051310;
-  --theme-accent: #10b981;
+  --theme-accent: #34d399;
   --theme-accent-strong: #059669;
-  --theme-accent-bright: #34d399;
+  --theme-accent-bright: #6ee7b7;
+  --theme-cta-start: #10b981;
+  --theme-cta-end: #047857;
   --theme-ink: #34d399;
   --theme-ink-strong: #a7f3d0;
-  --theme-accent-rgb: 16, 185, 129;
-  --theme-bright-rgb: 52, 211, 153;
-  --theme-hero-gradient: linear-gradient(118deg, #a7f3d0 0%, #34d399 52%, #10b981 100%);
-  --card-gradient: linear-gradient(135deg, rgba(8, 36, 29, 0.64) 0%, rgba(6, 26, 21, 0.48) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(11, 48, 39, 0.76) 0%, rgba(8, 34, 28, 0.58) 100%);
-  --card-surface-strong: rgba(7, 30, 25, 0.9);
-  --card-top-specular: rgba(167, 243, 208, 0.26);
-  --panel-surface: rgba(11, 46, 38, 0.48);
-  --panel-border: rgba(52, 211, 153, 0.22);
-  --pill-surface: rgba(9, 38, 31, 0.5);
-  --chip-surface: rgba(13, 50, 41, 0.46);
-  --chip-surface-hover: rgba(18, 66, 54, 0.64);
-  --nav-surface: rgba(8, 32, 26, 0.28);
-  --nav-sheen: linear-gradient(180deg, rgba(167, 243, 208, 0.12) 0%, rgba(16, 185, 129, 0.03) 55%, transparent 100%);
-  --nav-rim: rgba(52, 211, 153, 0.26);
-  --nav-top-specular: rgba(167, 243, 208, 0.32);
-  --card-sheen-core: rgba(167, 243, 208, 0.16);
-  --card-rim-core: rgba(167, 243, 208, 0.82);
-  --glass-card-border: rgba(52, 211, 153, 0.26);
-  --glass-card-border-featured: rgba(52, 211, 153, 0.38);
-  --float-shadow: 0 18px 44px rgba(0, 0, 0, 0.64), 0 4px 16px rgba(5, 150, 105, 0.14);
-  --float-shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.76), 0 8px 22px rgba(16, 185, 129, 0.2);
-  --float-shadow-nav: 0 22px 48px -10px rgba(0, 0, 0, 0.74), 0 6px 18px rgba(5, 150, 105, 0.16);
+  --theme-accent-rgb: 52, 211, 153;
+  --theme-bright-rgb: 110, 231, 183;
+  --theme-hero-gradient: linear-gradient(118deg, #d1fae5 0%, #6ee7b7 46%, #34d399 100%);
 }
 
-/* ---------- HISTOLOGY (ICE SKY / CYAN BLUE — DISTINCT FROM HOMEPAGE SAPPHIRE) ---------- */
+/* ---------- HISTOLOGY (SKY / CYAN BLUE — DISTINCT FROM HOMEPAGE SAPPHIRE) ---------- */
 [data-route-theme="histology"] {
   --bg-canvas: #f0faff;
   --theme-accent: #0284c7;
   --theme-accent-strong: #0369a1;
   --theme-accent-bright: #0ea5e9;
-  --theme-ink: #0369a1;
+  --theme-cta-start: #0284c7;
+  --theme-cta-end: #0369a1;
+  --theme-ink: #0284c7;
   --theme-ink-strong: #075985;
   --theme-accent-rgb: 2, 132, 199;
   --theme-bright-rgb: 14, 165, 233;
   --theme-hero-gradient: linear-gradient(118deg, #0369a1 0%, #0284c7 52%, #06b6d4 100%);
-  --card-gradient: linear-gradient(135deg, rgba(232, 249, 255, 0.8) 0%, rgba(207, 242, 254, 0.48) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(214, 244, 255, 0.88) 0%, rgba(186, 230, 253, 0.54) 100%);
-  --card-surface-strong: rgba(234, 250, 255, 0.92);
-  --panel-surface: rgba(238, 251, 255, 0.82);
-  --panel-border: rgba(2, 132, 199, 0.18);
-  --pill-surface: rgba(232, 249, 255, 0.6);
-  --chip-surface: rgba(232, 249, 255, 0.74);
-  --chip-surface-hover: rgba(207, 242, 254, 0.9);
-  --nav-surface: rgba(232, 249, 255, 0.28);
-  --nav-rim: rgba(2, 132, 199, 0.25);
-  --glass-card-border: rgba(2, 132, 199, 0.25);
-  --glass-card-border-featured: rgba(2, 132, 199, 0.38);
-  --float-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(2, 132, 199, 0.09);
-  --float-shadow-hover: 0 20px 46px rgba(15, 23, 42, 0.12), 0 6px 18px rgba(2, 132, 199, 0.13);
-  --float-shadow-nav: 0 16px 38px -10px rgba(2, 132, 199, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .dark[data-route-theme="histology"],
 .dark [data-route-theme="histology"] {
   --bg-canvas: #04111c;
-  --theme-accent: #0ea5e9;
+  --theme-accent: #38bdf8;
   --theme-accent-strong: #0284c7;
-  --theme-accent-bright: #38bdf8;
+  --theme-accent-bright: #7dd3fc;
+  --theme-cta-start: #0ea5e9;
+  --theme-cta-end: #0369a1;
   --theme-ink: #38bdf8;
   --theme-ink-strong: #bae6fd;
-  --theme-accent-rgb: 14, 165, 233;
-  --theme-bright-rgb: 56, 189, 248;
-  --theme-hero-gradient: linear-gradient(118deg, #bae6fd 0%, #38bdf8 52%, #06b6d4 100%);
-  --card-gradient: linear-gradient(135deg, rgba(7, 32, 50, 0.64) 0%, rgba(5, 23, 38, 0.48) 100%);
-  --card-gradient-featured: linear-gradient(135deg, rgba(10, 44, 68, 0.76) 0%, rgba(7, 32, 50, 0.58) 100%);
-  --card-surface-strong: rgba(6, 28, 44, 0.9);
-  --card-top-specular: rgba(186, 230, 253, 0.28);
-  --panel-surface: rgba(10, 42, 64, 0.5);
-  --panel-border: rgba(56, 189, 248, 0.24);
-  --pill-surface: rgba(8, 34, 54, 0.5);
-  --chip-surface: rgba(12, 46, 70, 0.48);
-  --chip-surface-hover: rgba(16, 60, 90, 0.66);
-  --nav-surface: rgba(7, 29, 46, 0.28);
-  --nav-sheen: linear-gradient(180deg, rgba(186, 230, 253, 0.13) 0%, rgba(56, 189, 248, 0.03) 55%, transparent 100%);
-  --nav-rim: rgba(56, 189, 248, 0.28);
-  --nav-top-specular: rgba(186, 230, 253, 0.34);
-  --card-sheen-core: rgba(186, 230, 253, 0.18);
-  --card-rim-core: rgba(186, 230, 253, 0.84);
-  --glass-card-border: rgba(56, 189, 248, 0.28);
-  --glass-card-border-featured: rgba(56, 189, 248, 0.4);
-  --float-shadow: 0 18px 44px rgba(0, 0, 0, 0.64), 0 4px 16px rgba(2, 132, 199, 0.15);
-  --float-shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.76), 0 8px 22px rgba(56, 189, 248, 0.22);
-  --float-shadow-nav: 0 22px 48px -10px rgba(0, 0, 0, 0.74), 0 6px 18px rgba(2, 132, 199, 0.18);
+  --theme-accent-rgb: 56, 189, 248;
+  --theme-bright-rgb: 125, 211, 252;
+  --theme-hero-gradient: linear-gradient(118deg, #e0f2fe 0%, #7dd3fc 46%, #38bdf8 100%);
 }
+
+/* ---------- PER-CARD SUBJECT STAINED GLASS TINT (USED ON HOMEPAGE SUBJECT HUB CARDS) ---------- */
+[data-card-tint="physiology"] { --card-tint-rgb: 124, 58, 237; }
+.dark [data-card-tint="physiology"] { --card-tint-rgb: 167, 139, 250; }
+[data-card-tint="anatomy"] { --card-tint-rgb: 220, 38, 38; }
+.dark [data-card-tint="anatomy"] { --card-tint-rgb: 239, 68, 68; }
+[data-card-tint="biochemistry"] { --card-tint-rgb: 5, 150, 105; }
+.dark [data-card-tint="biochemistry"] { --card-tint-rgb: 52, 211, 153; }
+[data-card-tint="histology"] { --card-tint-rgb: 2, 132, 199; }
+.dark [data-card-tint="histology"] { --card-tint-rgb: 56, 189, 248; }
 
 html {
   scroll-behavior: smooth;
@@ -385,80 +246,105 @@ body {
 
 /* Route-aware text selection & accessible focus ring */
 ::selection {
-  background-color: rgba(var(--theme-accent-rgb), 0.2);
+  background-color: rgba(var(--theme-accent-rgb), 0.22);
   color: #0f172a;
 }
 
 .dark ::selection {
-  background-color: rgba(var(--theme-bright-rgb), 0.3);
+  background-color: rgba(var(--theme-accent-rgb), 0.34);
   color: #ffffff;
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid rgba(var(--theme-bright-rgb), 0.78);
+  outline: 2px solid rgba(var(--theme-accent-rgb), 0.82);
   outline-offset: 2px;
 }
 
 /* Route-Aware MedGlass Logo Emblem Badge (Sapphire on Home, Subject Color on Subject/Watch) */
 .brand-mark-badge {
   position: relative;
-  background-color: var(--theme-accent);
+  background-color: var(--theme-cta-start);
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 48%, transparent 60%),
-    linear-gradient(135deg, var(--theme-accent-bright) 0%, var(--theme-accent) 52%, var(--theme-accent-strong) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.05) 48%, transparent 60%),
+    linear-gradient(135deg, var(--theme-accent-bright) 0%, var(--theme-cta-start) 52%, var(--theme-cta-end) 100%);
   color: #ffffff;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
-    0 4px 12px -2px rgba(var(--theme-accent-rgb), 0.4);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.36),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.72),
+    0 4px 14px -2px rgba(var(--theme-accent-rgb), 0.45);
   transition: background-color 220ms ease, box-shadow 220ms ease;
 }
 
 /* Route-Aware Section Eyebrow Pill (Clinical Sapphire on Home, Subject Color on Subject/Watch) */
 .theme-eyebrow {
   position: relative;
-  border: 1px solid rgba(var(--theme-accent-rgb), 0.28);
-  background-color: rgba(var(--theme-accent-rgb), 0.11);
+  border: 1px solid rgba(var(--theme-accent-rgb), 0.38);
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--theme-accent-rgb), 0.20) 0%,
+    rgba(var(--theme-accent-rgb), 0.10) 100%
+  );
   color: var(--theme-ink-strong);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.75);
 }
 
 .dark .theme-eyebrow {
-  border-color: rgba(var(--theme-bright-rgb), 0.34);
-  background-color: rgba(var(--theme-accent-rgb), 0.18);
+  border-color: rgba(var(--theme-accent-rgb), 0.46);
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--theme-accent-rgb), 0.26) 0%,
+    rgba(8, 12, 24, 0.46) 100%
+  );
   color: var(--theme-ink-strong);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 0 rgba(var(--theme-accent-rgb), 0.42);
 }
 
 .theme-dot {
   background-color: var(--theme-accent);
-  box-shadow: 0 0 8px rgba(var(--theme-bright-rgb), 0.58);
-}
-
-.dark .theme-dot {
-  background-color: var(--theme-accent-bright);
+  box-shadow: 0 0 9px rgba(var(--theme-accent-rgb), 0.65);
 }
 
 .theme-ink {
   color: var(--theme-ink);
 }
 
-/* Route-Aware Inner Tinted Glass Panel (zero nested backdrop-filter) */
+.theme-ink-strong {
+  color: var(--theme-ink-strong);
+}
+
+/* Route-Aware Inner Stained Translucent Glass Panel (zero nested backdrop-filter) */
 .theme-panel {
-  background-color: var(--panel-surface);
-  border-color: var(--panel-border);
+  background-color: transparent;
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.14) 0%,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.06) 100%
+  );
+  border-color: rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+.dark .theme-panel {
+  background-color: transparent;
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.18) 0%,
+    rgba(8, 12, 24, 0.50) 100%
+  );
+  border-color: rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.34);
+  box-shadow: inset 0 1px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.32);
 }
 
 /* Route-Aware Input Focus Ring Helper */
 .theme-input:focus {
-  border-color: rgba(var(--theme-accent-rgb), 0.72);
-  box-shadow: 0 0 0 3px rgba(var(--theme-accent-rgb), 0.16);
+  border-color: rgba(var(--theme-accent-rgb), 0.78);
+  box-shadow: 0 0 0 3px rgba(var(--theme-accent-rgb), 0.18);
   outline: none;
 }
 
 .dark .theme-input:focus {
-  border-color: rgba(var(--theme-bright-rgb), 0.74);
-  box-shadow: 0 0 0 3px rgba(var(--theme-bright-rgb), 0.2);
+  border-color: rgba(var(--theme-accent-rgb), 0.80);
+  box-shadow: 0 0 0 3px rgba(var(--theme-accent-rgb), 0.24);
 }
 
 .num-tabular {
@@ -482,105 +368,155 @@ body {
 }
 
 /* =====================================================================
-   1A. STRONG CRYSTAL LIQUID GLASS (.liquid-pill & .liquid-nav-shell)
-   Higher 3D elevation + crisp tinted specular bevels + true frosted blur
-   (Zero heavy SVG filters, zero nested backdrop-filter)
+   1A. STAINED / TINTED ACRYLIC LIQUID GLASS PILLS, CHIPS & FLOATING NAVBAR
    ===================================================================== */
 .liquid-pill {
   position: relative;
-  background-color: var(--pill-surface);
+  background-color: rgba(255, 255, 255, 0.26);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, transparent 52%),
+    linear-gradient(135deg, rgba(var(--theme-accent-rgb), 0.18) 0%, rgba(var(--theme-accent-rgb), 0.09) 100%);
   box-shadow:
-    inset 0 0 0 1px var(--glass-card-border),
-    inset 0 1px 0 var(--card-top-specular),
-    inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 10%), transparent),
-    0 8px 22px -6px rgba(15, 23, 42, 0.12);
+    inset 0 0 0 1.25px rgba(var(--theme-accent-rgb), 0.34),
+    inset 0 1.25px 0 rgba(255, 255, 255, 0.88),
+    0 8px 22px -6px rgba(var(--theme-accent-rgb), 0.16);
   transition:
     background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms ease;
 }
 
+.dark .liquid-pill {
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 46%),
+    linear-gradient(135deg, rgba(var(--theme-accent-rgb), 0.24) 0%, rgba(8, 12, 24, 0.56) 100%);
+  box-shadow:
+    inset 0 0 0 1.25px rgba(var(--theme-accent-rgb), 0.40),
+    inset 0 1.25px 0 rgba(var(--theme-accent-rgb), 0.56),
+    0 10px 26px -8px rgba(0, 0, 0, 0.58);
+}
+
 @media (min-width: 768px) and (hover: hover) {
   .liquid-pill {
-    -webkit-backdrop-filter: blur(6px) saturate(145%);
-    backdrop-filter: blur(6px) saturate(145%);
+    -webkit-backdrop-filter: blur(8px) saturate(150%);
+    backdrop-filter: blur(8px) saturate(150%);
   }
 }
 
-/* Floating Top Navbar: Preserved translucent frosted blur (blur 8px saturate 150%) + route-tinted glass rim */
+/* Floating Top Navbar: Preserved translucent frosted blur + stained colored acrylic tint */
 .liquid-nav-shell {
   position: relative;
-  background-color: var(--nav-surface);
-  background-image: var(--nav-sheen);
-  -webkit-backdrop-filter: blur(8px) saturate(150%);
-  backdrop-filter: blur(8px) saturate(150%);
+  background-color: rgba(255, 255, 255, 0.24);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.06) 52%, transparent 100%),
+    linear-gradient(135deg, rgba(var(--theme-accent-rgb), 0.18) 0%, rgba(var(--theme-accent-rgb), 0.09) 100%);
+  -webkit-backdrop-filter: blur(10px) saturate(155%);
+  backdrop-filter: blur(10px) saturate(155%);
   box-shadow:
-    inset 0 0 0 1px var(--nav-rim),
-    inset 0 1.25px 0 0 var(--nav-top-specular),
-    inset 2px 3.2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 90%), transparent),
-    inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 76%), transparent),
-    inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 50%), transparent),
-    inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 12%), transparent),
-    inset -1.6px 2.8px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 20%), transparent),
-    inset 0px 3.2px 4.5px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 18%), transparent),
+    inset 0 0 0 1.25px rgba(var(--theme-accent-rgb), 0.34),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.90),
+    inset 2px 3.2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 84%), transparent),
+    inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 66%), transparent),
     var(--float-shadow-nav);
   transition:
     background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.dark .liquid-nav-shell {
+  background-color: rgba(8, 12, 24, 0.26);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 100%),
+    linear-gradient(135deg, rgba(var(--theme-accent-rgb), 0.24) 0%, rgba(8, 12, 24, 0.58) 100%);
+  box-shadow:
+    inset 0 0 0 1.25px rgba(var(--theme-accent-rgb), 0.42),
+    inset 0 1.25px 0 0 rgba(var(--theme-accent-rgb), 0.58),
+    var(--float-shadow-nav);
+}
+
 /* Nested-safe Tinted Liquid Chip (NO nested backdrop-filter — zero GPU double-pass!) */
 .liquid-chip {
   position: relative;
-  background-color: var(--chip-surface);
+  background-color: rgba(255, 255, 255, 0.28);
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.16) 0%,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.08) 100%
+  );
   box-shadow:
-    inset 0 0 0 1px var(--glass-card-border),
-    inset 0 1px 0 var(--card-top-specular),
-    inset -1.4px 2.2px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 16%), transparent),
-    0px 2px 6px rgba(15, 23, 42, 0.08);
+    inset 0 0 0 1px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    0px 2px 8px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.10);
   transition:
     background-color 180ms ease,
+    box-shadow 180ms ease,
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .liquid-chip:hover {
-  background-color: var(--chip-surface-hover);
+  background-color: rgba(255, 255, 255, 0.44);
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.24) 0%,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.12) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0px 4px 12px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.16);
 }
 
 .dark .liquid-chip {
+  background-color: transparent;
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.22) 0%,
+    rgba(8, 12, 24, 0.52) 100%
+  );
   box-shadow:
-    inset 0 0 0 1px var(--glass-card-border),
-    inset 0 1px 0 var(--card-top-specular),
-    inset -1.4px 2.2px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 22%), transparent),
-    0px 4px 10px rgba(0, 0, 0, 0.36);
+    inset 0 0 0 1px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.36),
+    inset 0 1px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.48),
+    0px 4px 10px rgba(0, 0, 0, 0.38);
+}
+
+.dark .liquid-chip:hover {
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.30) 0%,
+    rgba(8, 12, 24, 0.56) 100%
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.52),
+    inset 0 1px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.62),
+    0px 6px 14px rgba(0, 0, 0, 0.46);
 }
 
 /* Tactile Route-Tinted Sliding Active Indicator Pill (60fps GPU spring) */
 .liquid-pill-active {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.58);
   background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.78) 0%,
+    135deg,
+    rgba(var(--theme-accent-rgb), 0.24) 0%,
     rgba(var(--theme-accent-rgb), 0.12) 100%
   );
   box-shadow:
-    inset 0 0 0 1px rgba(var(--theme-accent-rgb), 0.32),
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.95),
-    0px 3px 10px -2px rgba(var(--theme-accent-rgb), 0.2),
-    0px 4px 12px -3px rgba(15, 23, 42, 0.08);
+    inset 0 0 0 1.25px rgba(var(--theme-accent-rgb), 0.42),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.94),
+    0px 3px 10px -2px rgba(var(--theme-accent-rgb), 0.24);
 }
 
 .dark .liquid-pill-active {
-  background-color: rgba(var(--theme-accent-rgb), 0.22);
+  background-color: transparent;
   background-image: linear-gradient(
-    180deg,
-    rgba(var(--theme-bright-rgb), 0.26) 0%,
-    rgba(var(--theme-accent-rgb), 0.12) 100%
+    135deg,
+    rgba(var(--theme-accent-rgb), 0.34) 0%,
+    rgba(8, 12, 24, 0.46) 100%
   );
   box-shadow:
-    inset 0 0 0 1px rgba(var(--theme-bright-rgb), 0.42),
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.28),
-    0px 4px 16px -2px rgba(var(--theme-accent-rgb), 0.32);
+    inset 0 0 0 1.25px rgba(var(--theme-accent-rgb), 0.56),
+    inset 0 1.25px 0 0 rgba(var(--theme-accent-rgb), 0.68),
+    0px 4px 16px -2px rgba(var(--theme-accent-rgb), 0.34);
 }
 
 /* Hero & Editorial Serif Highlight Phrase (Clinical Sapphire on Home, Subject Hue on Subject/Watch) */
@@ -596,7 +532,7 @@ body {
   background-image:
     radial-gradient(54% 48% at 22% 20%, rgba(37, 99, 235, 0.16) 0%, rgba(59, 130, 246, 0.06) 44%, transparent 74%),
     radial-gradient(56% 50% at 78% 26%, rgba(59, 130, 246, 0.18) 0%, rgba(96, 165, 250, 0.065) 44%, transparent 74%),
-    radial-gradient(48% 42% at 52% 72%, rgba(37, 99, 235, 0.1) 0%, transparent 72%);
+    radial-gradient(48% 42% at 52% 72%, rgba(37, 99, 235, 0.10) 0%, transparent 72%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
@@ -611,11 +547,12 @@ body {
   );
 }
 
+/* Dark Mode Hero Ambient Glow: Capped at 18% opacity so it stays calm and easy on the eyes */
 .hero-aurora-dark {
   background-image:
-    radial-gradient(54% 48% at 22% 20%, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.07) 44%, transparent 74%),
-    radial-gradient(56% 50% at 78% 26%, rgba(96, 165, 250, 0.18) 0%, rgba(59, 130, 246, 0.06) 44%, transparent 74%),
-    radial-gradient(48% 42% at 52% 72%, rgba(37, 99, 235, 0.12) 0%, transparent 72%);
+    radial-gradient(54% 48% at 22% 20%, rgba(59, 130, 246, 0.18) 0%, rgba(37, 99, 235, 0.06) 44%, transparent 74%),
+    radial-gradient(56% 50% at 78% 26%, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.05) 44%, transparent 74%),
+    radial-gradient(48% 42% at 52% 72%, rgba(59, 130, 246, 0.10) 0%, transparent 72%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
@@ -630,23 +567,23 @@ body {
   );
 }
 
-/* Primary Crystal Liquid Glass CTA Button (Route-Aware Single-Hue Clinical Sapphire / Subject Fill)
+/* Primary Crystal Liquid Glass CTA Button (Route-Aware Clinical Sapphire / Subject Fill)
    High-contrast crisp white text + glass top specular sheen + smooth hover lift */
 .crystal-cta {
   position: relative;
-  background-color: var(--theme-accent);
+  background-color: var(--theme-cta-start);
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 46%, transparent 58%),
-    linear-gradient(180deg, var(--theme-accent) 0%, var(--theme-accent-strong) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.05) 46%, transparent 58%),
+    linear-gradient(180deg, var(--theme-cta-start) 0%, var(--theme-cta-end) 100%);
   color: #ffffff;
-  text-shadow: 0 1px 1.5px rgba(15, 23, 42, 0.26);
+  text-shadow: 0 1px 1.5px rgba(15, 23, 42, 0.28);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.30),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.66),
     inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.52),
     inset -2px -2px 0px -2px rgba(0, 0, 0, 0.16),
-    0 14px 28px -8px rgba(var(--theme-accent-rgb), 0.46),
-    0 4px 12px -2px rgba(var(--theme-accent-rgb), 0.28);
+    0 14px 28px -8px rgba(var(--theme-accent-rgb), 0.48),
+    0 4px 12px -2px rgba(var(--theme-accent-rgb), 0.30);
   transition:
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms ease,
@@ -657,93 +594,162 @@ body {
   transform: translateY(-2px);
   filter: brightness(1.06);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.36),
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.38),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.76),
     inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.64),
     inset -2px -2px 0px -2px rgba(0, 0, 0, 0.14),
-    0 18px 34px -8px rgba(var(--theme-accent-rgb), 0.56),
-    0 6px 16px -2px rgba(var(--theme-accent-rgb), 0.34);
+    0 18px 34px -8px rgba(var(--theme-accent-rgb), 0.58),
+    0 6px 16px -2px rgba(var(--theme-accent-rgb), 0.36);
 }
 
 .dark .crystal-cta {
-  background-color: var(--theme-accent);
+  background-color: var(--theme-cta-start);
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 46%, transparent 58%),
-    linear-gradient(180deg, var(--theme-accent) 0%, var(--theme-accent-strong) 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.05) 46%, transparent 58%),
+    linear-gradient(180deg, var(--theme-cta-start) 0%, var(--theme-cta-end) 100%);
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(5, 9, 20, 0.36);
+  text-shadow: 0 1px 2px rgba(5, 9, 20, 0.42);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.52),
+    inset 0 0 0 1px rgba(var(--theme-accent-rgb), 0.62),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.58),
     inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.48),
-    0 16px 32px -8px rgba(var(--theme-accent-rgb), 0.5),
-    0 6px 18px -4px rgba(var(--theme-bright-rgb), 0.32);
+    0 16px 32px -8px rgba(var(--theme-accent-rgb), 0.50),
+    0 6px 18px -4px rgba(var(--theme-accent-rgb), 0.34);
 }
 
 .dark .crystal-cta:hover {
   transform: translateY(-2px);
-  filter: brightness(1.09);
+  filter: brightness(1.1);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.38),
-    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.66),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.6),
-    0 20px 38px -8px rgba(var(--theme-accent-rgb), 0.6),
-    0 8px 22px -4px rgba(var(--theme-bright-rgb), 0.4);
+    inset 0 0 0 1px rgba(var(--theme-accent-rgb), 0.78),
+    inset 0 1.25px 0 0 rgba(255, 255, 255, 0.72),
+    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.62),
+    0 20px 38px -8px rgba(var(--theme-accent-rgb), 0.62),
+    0 8px 22px -4px rgba(var(--theme-accent-rgb), 0.42);
 }
 
 /* =====================================================================
-   1B. TINTED FROSTED LIQUID GLASS CARDS + 60FPS SCROLL PERFORMANCE
-   Light Mode: Refined route-tinted translucent frosted glass + crisp specular rim
-   Dark Mode: Deep smoked route-tinted obsidian glass + luminous specular rim
-   Desktop gets light GPU-friendly blur(4px); mobile skips per-card blur for 60fps
+   1B. TRULY COLORED TRANSLUCENT STAINED / TINTED ACRYLIC GLASS CARDS & MENUS
+   Light Mode: linear-gradient(135deg, rgba(R,G,B,0.18) 0%, rgba(R,G,B,0.09) 100%)
+               + translucent colored border rgba(R,G,B,0.34) + white top specular sheen
+   Dark Mode:  linear-gradient(135deg, rgba(R,G,B,0.24) 0%, rgba(8,12,24,0.56) 100%)
+               + crisp colored glass rim highlight
+   Desktop gets GPU-friendly blur(8px); mobile skips per-card blur for 60fps
    ===================================================================== */
 .liquid-card,
-.liquid-glass {
+.liquid-glass,
+.glass-card {
   position: relative;
   --mx: 50%;
   --my: 0%;
   --sheen-opacity: 0;
-  background-color: var(--card-surface);
-  background-image: var(--card-gradient);
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 26%, transparent 52%),
+    linear-gradient(
+      135deg,
+      rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.18) 0%,
+      rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.09) 100%
+    );
   box-shadow:
-    inset 0 0 0 var(--glass-card-border-width) var(--glass-card-border),
-    inset 0 1px 0 var(--card-top-specular),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.14),
     var(--float-shadow);
   transition:
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Richer Tinted Frosted Glass Tier for Featured & KPI Panels (Visual Hierarchy) */
-.liquid-glass-featured {
-  background-image: var(--card-gradient-featured);
+.dark .liquid-card,
+.dark .liquid-glass,
+.dark .glass-card {
+  background-color: transparent;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, transparent 30%),
+    linear-gradient(
+      135deg,
+      rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.24) 0%,
+      rgba(8, 12, 24, 0.56) 100%
+    );
   box-shadow:
-    inset 0 0 0 var(--glass-card-border-width) var(--glass-card-border-featured),
-    inset 0 1.25px 0 var(--card-top-specular),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.40),
+    inset 0 1.25px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.60),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.34),
+    var(--float-shadow);
+}
+
+/* Richer Tinted Acrylic Glass Tier for Featured & KPI Panels (Visual Hierarchy) */
+.liquid-glass-featured {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.09) 26%, transparent 52%),
+    linear-gradient(
+      135deg,
+      rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.22) 0%,
+      rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.11) 100%
+    );
+  box-shadow:
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.40),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.18),
+    var(--float-shadow);
+}
+
+.dark .liquid-glass-featured {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, transparent 32%),
+    linear-gradient(
+      135deg,
+      rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.28) 0%,
+      rgba(8, 12, 24, 0.54) 100%
+    );
+  box-shadow:
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.48),
+    inset 0 1.25px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.68),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.38),
     var(--float-shadow);
 }
 
 @media (min-width: 768px) and (hover: hover) {
   .liquid-card,
-  .liquid-glass {
-    -webkit-backdrop-filter: blur(4px) saturate(135%);
-    backdrop-filter: blur(4px) saturate(135%);
+  .liquid-glass,
+  .glass-card {
+    -webkit-backdrop-filter: blur(8px) saturate(145%);
+    backdrop-filter: blur(8px) saturate(145%);
   }
 }
 
-/* Open dropdown menus & modals: single active overlay gets rich route-tinted frosted blur */
+/* Open dropdown menus & modals: single active overlay gets rich translucent colored frosted acrylic */
 .liquid-glass-strong {
   position: relative;
-  background-color: var(--card-surface-strong);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
+  background-color: rgba(255, 255, 255, 0.68);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, transparent 40%),
+    linear-gradient(
+      135deg,
+      rgba(var(--theme-accent-rgb), 0.22) 0%,
+      rgba(var(--theme-accent-rgb), 0.11) 100%
+    );
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
   box-shadow:
-    inset 0 0 0 var(--glass-card-border-width) var(--glass-card-border-featured),
-    inset 0 1px 0 var(--card-top-specular),
-    inset 2px 3.2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 84%), transparent),
-    inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 68%), transparent),
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--theme-accent-rgb), 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    var(--float-shadow-hover);
+}
+
+.dark .liquid-glass-strong {
+  background-color: rgba(8, 12, 24, 0.54);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, transparent 32%),
+    linear-gradient(
+      135deg,
+      rgba(var(--theme-accent-rgb), 0.28) 0%,
+      rgba(8, 12, 24, 0.78) 100%
+    );
+  box-shadow:
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--theme-accent-rgb), 0.46),
+    inset 0 1.25px 0 rgba(var(--theme-accent-rgb), 0.64),
     var(--float-shadow-hover);
 }
 
@@ -759,7 +765,7 @@ body {
       radial-gradient(
         260px circle at var(--mx) var(--my),
         var(--card-rim-core) 0%,
-        rgba(var(--accent-rgb, var(--theme-bright-rgb)), 0.45) 38%,
+        rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.55) 38%,
         transparent 72%
       );
     -webkit-mask:
@@ -807,20 +813,36 @@ body {
   z-index: 3;
 }
 
-/* Subject-Tinted Variant B Rim layered cleanly with tinted glass + crisp top specular */
+/* Subject-Tinted Variant B Rim layered cleanly with stained acrylic glass + crisp specular */
 .liquid-card-accent {
   box-shadow:
-    inset 0 0 0 var(--glass-card-border-width) rgba(var(--accent-rgb, var(--theme-accent-rgb)), 0.42),
-    inset 0 1px 0 var(--card-top-specular),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.16),
     var(--float-shadow);
 }
 
 .liquid-card-accent:hover {
   box-shadow:
-    inset 0 0 0 var(--glass-card-border-width) rgba(var(--accent-rgb, var(--theme-accent-rgb)), 0.58),
-    inset 0 1px 0 var(--card-top-specular),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.54),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.22),
+    var(--float-shadow-hover);
+}
+
+.dark .liquid-card-accent {
+  box-shadow:
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.44),
+    inset 0 1.25px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.64),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.34),
+    var(--float-shadow);
+}
+
+.dark .liquid-card-accent:hover {
+  box-shadow:
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.60),
+    inset 0 1.25px 0 rgba(var(--card-tint-rgb, var(--theme-accent-rgb)), 0.76),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.40),
     var(--float-shadow-hover);
 }
 

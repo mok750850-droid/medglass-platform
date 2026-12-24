@@ -135,8 +135,8 @@ export function HeroInteractiveQuizWidget() {
             title="Reveal clinical explanation"
             className={`flex h-6.5 w-6.5 items-center justify-center rounded-full border text-[11.5px] font-bold transition-colors ${
               showExplanation
-                ? "border-[#2563EB]/45 bg-[#2563EB]/16 text-[#1D4ED8] dark:border-[#60A5FA]/45 dark:bg-[#3B82F6]/22 dark:text-[#93C5FD]"
-                : "border-[#2563EB]/18 bg-white/80 text-slate-600 hover:text-slate-950 dark:border-[#60A5FA]/20 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:text-white"
+                ? "border-[rgba(var(--theme-accent-rgb),0.55)] bg-[rgba(var(--theme-accent-rgb),0.22)] text-[var(--theme-ink-strong)]"
+                : "border-[rgba(var(--theme-accent-rgb),0.28)] bg-[rgba(var(--theme-accent-rgb),0.10)] text-[var(--theme-ink-strong)] hover:bg-[rgba(var(--theme-accent-rgb),0.18)]"
             }`}
           >
             ?
@@ -156,18 +156,18 @@ export function HeroInteractiveQuizWidget() {
             const isCorrectOption = idx === mcq.correctIndex;
 
             let btnClass =
-              "border-slate-900/8 bg-white/74 text-slate-700 hover:border-slate-900/18 hover:bg-white/95 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-white/22 dark:hover:bg-white/[0.09]";
+              "border-[rgba(var(--theme-accent-rgb),0.24)] bg-[rgba(var(--theme-accent-rgb),0.08)] text-slate-800 hover:border-[rgba(var(--theme-accent-rgb),0.45)] hover:bg-[rgba(var(--theme-accent-rgb),0.15)] dark:border-[rgba(var(--theme-accent-rgb),0.28)] dark:bg-[rgba(8,12,24,0.44)] dark:text-slate-100 dark:hover:border-[rgba(var(--theme-accent-rgb),0.50)] dark:hover:bg-[rgba(var(--theme-accent-rgb),0.18)]";
 
             if (hasAnswered) {
               if (isCorrectOption) {
                 btnClass =
-                  "border-emerald-500/45 bg-emerald-500/14 text-emerald-950 dark:border-emerald-400/45 dark:bg-emerald-500/16 dark:text-emerald-100";
+                  "border-emerald-500/50 bg-emerald-500/18 text-emerald-950 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-100";
               } else if (isSelectedOption && !isCorrectOption) {
                 btnClass =
-                  "border-rose-500/45 bg-rose-500/14 text-rose-950 dark:border-rose-400/45 dark:bg-rose-500/16 dark:text-rose-100";
+                  "border-rose-500/50 bg-rose-500/18 text-rose-950 dark:border-rose-400/50 dark:bg-rose-500/20 dark:text-rose-100";
               } else {
                 btnClass =
-                  "border-slate-900/6 bg-white/40 text-slate-500 opacity-65 dark:border-white/6 dark:bg-white/[0.025] dark:text-slate-400";
+                  "border-[rgba(var(--theme-accent-rgb),0.14)] bg-[rgba(var(--theme-accent-rgb),0.04)] text-slate-500 opacity-65 dark:border-[rgba(var(--theme-accent-rgb),0.14)] dark:bg-[rgba(8,12,24,0.28)] dark:text-slate-400";
               }
             }
 
@@ -187,7 +187,7 @@ export function HeroInteractiveQuizWidget() {
                       ? "bg-emerald-500 text-white"
                       : hasAnswered && isSelectedOption && !isCorrectOption
                         ? "bg-rose-500 text-white"
-                        : "bg-slate-900/7 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                        : "bg-[rgba(var(--theme-accent-rgb),0.16)] text-[var(--theme-ink-strong)]"
                   }`}
                 >
                   {letter}
@@ -234,7 +234,7 @@ export function HeroInteractiveQuizWidget() {
                   setSelected(null);
                   setShowExplanation(false);
                 }}
-                className="inline-flex items-center gap-1 rounded-full border border-slate-900/10 bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-950 dark:border-white/12 dark:bg-white/8 dark:text-slate-300 dark:hover:text-white"
+                className="liquid-chip inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-200 dark:hover:text-white"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset

@@ -308,18 +308,18 @@ export function SmartMcqShowcase() {
                   const isThisCorrect = idx === current.correctIndex;
 
                   let optClass =
-                    "border-slate-900/8 bg-white/80 text-slate-700 hover:border-slate-900/20 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-white/22 dark:hover:bg-white/[0.09]";
+                    "border-[rgba(var(--theme-accent-rgb),0.24)] bg-[rgba(var(--theme-accent-rgb),0.08)] text-slate-800 hover:border-[rgba(var(--theme-accent-rgb),0.45)] hover:bg-[rgba(var(--theme-accent-rgb),0.15)] dark:border-[rgba(var(--theme-accent-rgb),0.28)] dark:bg-[rgba(8,12,24,0.44)] dark:text-slate-100 dark:hover:border-[rgba(var(--theme-accent-rgb),0.50)] dark:hover:bg-[rgba(var(--theme-accent-rgb),0.18)]";
 
                   if (isRevealed) {
                     if (isThisCorrect) {
                       optClass =
-                        "border-emerald-500/45 bg-emerald-500/14 text-emerald-950 dark:border-emerald-400/45 dark:bg-emerald-500/16 dark:text-emerald-100";
+                        "border-emerald-500/50 bg-emerald-500/18 text-emerald-950 dark:border-emerald-400/50 dark:bg-emerald-500/20 dark:text-emerald-100";
                     } else if (isThisSelected && !isThisCorrect) {
                       optClass =
-                        "border-rose-500/45 bg-rose-500/14 text-rose-950 dark:border-rose-400/45 dark:bg-rose-500/16 dark:text-rose-100";
+                        "border-rose-500/50 bg-rose-500/18 text-rose-950 dark:border-rose-400/50 dark:bg-rose-500/20 dark:text-rose-100";
                     } else {
                       optClass =
-                        "border-slate-900/6 bg-white/40 text-slate-500 opacity-65 dark:border-white/6 dark:bg-white/[0.025] dark:text-slate-400";
+                        "border-[rgba(var(--theme-accent-rgb),0.14)] bg-[rgba(var(--theme-accent-rgb),0.04)] text-slate-500 opacity-65 dark:border-[rgba(var(--theme-accent-rgb),0.14)] dark:bg-[rgba(8,12,24,0.28)] dark:text-slate-400";
                     }
                   }
 
@@ -341,7 +341,7 @@ export function SmartMcqShowcase() {
                             ? "bg-emerald-500 text-white"
                             : isRevealed && isThisSelected && !isThisCorrect
                               ? "bg-rose-500 text-white"
-                              : "bg-slate-900/7 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                              : "bg-[rgba(var(--theme-accent-rgb),0.16)] text-[var(--theme-ink-strong)]"
                         }`}
                       >
                         {letter}
@@ -359,8 +359,8 @@ export function SmartMcqShowcase() {
               </div>
 
               {isRevealed && (
-                <div className="mt-3.5 rounded-xl border border-slate-900/8 bg-white/80 p-3.5 text-[12.5px] leading-relaxed text-slate-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200">
-                  <span className="text-[11px] font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-300">
+                <div className="theme-panel mt-3.5 rounded-xl border p-3.5 text-[12.5px] leading-relaxed text-slate-700 dark:text-slate-200">
+                  <span className="theme-ink-strong text-[11px] font-bold tracking-wider uppercase">
                     Answer {String.fromCharCode(65 + current.correctIndex)} ·
                     Exam Explanation
                   </span>

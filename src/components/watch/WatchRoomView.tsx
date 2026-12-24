@@ -149,10 +149,10 @@ export function WatchRoomView({
               </span>
             </div>
 
-            <h1 className="mt-3.5 font-serif text-3xl leading-tight tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+            <h1 className="hero-accent-gradient mt-3.5 font-serif text-3xl leading-tight tracking-tight sm:text-4xl">
               {lecture.title}
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300/90">
+            <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-200/90">
               {lecture.subtitle}
             </p>
           </LiquidCard>
@@ -166,11 +166,11 @@ export function WatchRoomView({
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <ListVideo className="theme-ink h-4.5 w-4.5" />
-                  <h2 className="font-serif text-2xl text-slate-950 dark:text-white">
+                  <h2 className="theme-ink-strong font-serif text-2xl">
                     Video Chapter Timestamps
                   </h2>
                 </div>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="theme-ink text-xs font-semibold">
                   Tap any timestamp to seek
                 </span>
               </div>
@@ -195,9 +195,9 @@ export function WatchRoomView({
                         className="tabular-nums mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-bold"
                         style={{
                           backgroundColor: isActive
-                            ? "var(--theme-accent)"
-                            : "rgba(var(--theme-accent-rgb), 0.14)",
-                          color: isActive ? "#ffffff" : "var(--theme-ink)",
+                            ? "var(--theme-cta-start)"
+                            : "rgba(var(--theme-accent-rgb), 0.16)",
+                          color: isActive ? "#ffffff" : "var(--theme-ink-strong)",
                         }}
                       >
                         <Play className="h-2.5 w-2.5 fill-current" />
@@ -232,9 +232,9 @@ export function WatchRoomView({
                   href={`/watch/${prevLecture.id}`}
                   className="liquid-glass flex items-center gap-3 rounded-2xl p-4 hover:-translate-y-0.5"
                 >
-                  <ArrowLeft className="h-4 w-4 shrink-0 text-slate-500" />
+                  <ArrowLeft className="theme-ink h-4 w-4 shrink-0" />
                   <div className="min-w-0">
-                    <span className="tabular-nums text-[11px] font-semibold text-slate-400 uppercase">
+                    <span className="theme-ink tabular-nums text-[11px] font-bold uppercase">
                       Previous · L{prevLecture.lectureNumber}
                     </span>
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
@@ -252,14 +252,14 @@ export function WatchRoomView({
                   className="liquid-glass flex items-center justify-between gap-3 rounded-2xl p-4 text-right hover:-translate-y-0.5"
                 >
                   <div className="min-w-0 flex-1">
-                    <span className="tabular-nums text-[11px] font-semibold text-slate-400 uppercase">
+                    <span className="theme-ink tabular-nums text-[11px] font-bold uppercase">
                       Up Next · L{nextLecture.lectureNumber}
                     </span>
                     <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                       {nextLecture.title}
                     </p>
                   </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-500" />
+                  <ArrowRight className="theme-ink h-4 w-4 shrink-0" />
                 </Link>
               )}
             </div>

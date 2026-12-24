@@ -18,20 +18,20 @@ const SUBJECT_ACTIVE_TINTS: Record<
   { text: string; pillTint: string }
 > = {
   physiology: {
-    text: "text-[#6D28D9] dark:text-white",
-    pillTint: "ring-1 ring-[#7C3AED]/35 dark:ring-[#A78BFA]/42",
+    text: "text-[#7C3AED] dark:text-[#DDD6FE]",
+    pillTint: "ring-1 ring-[#7C3AED]/40 dark:ring-[#A78BFA]/50",
   },
   anatomy: {
-    text: "text-[#B91C1C] dark:text-white",
-    pillTint: "ring-1 ring-[#DC2626]/35 dark:ring-[#F87171]/42",
+    text: "text-[#DC2626] dark:text-[#FECACA]",
+    pillTint: "ring-1 ring-[#DC2626]/40 dark:ring-[#EF4444]/50",
   },
   biochemistry: {
-    text: "text-[#047857] dark:text-white",
-    pillTint: "ring-1 ring-[#059669]/35 dark:ring-[#34D399]/42",
+    text: "text-[#059669] dark:text-[#A7F3D0]",
+    pillTint: "ring-1 ring-[#059669]/40 dark:ring-[#34D399]/50",
   },
   histology: {
-    text: "text-[#0369A1] dark:text-white",
-    pillTint: "ring-1 ring-[#0284C7]/35 dark:ring-[#38BDF8]/42",
+    text: "text-[#0284C7] dark:text-[#BAE6FD]",
+    pillTint: "ring-1 ring-[#0284C7]/40 dark:ring-[#38BDF8]/50",
   },
 };
 

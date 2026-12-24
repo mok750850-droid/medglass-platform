@@ -36,7 +36,7 @@ const THUMBNAIL_CONFIG: Record<
       "Frosted translucent glass upper torso showing sculpted muscles and ribcage in rose and crimson tones",
     fallbackGradient: "linear-gradient(135deg, #FFF1F2 0%, #FEE2E2 100%)",
     lightAccentHex: "#DC2626",
-    accentHex: "#F87171",
+    accentHex: "#EF4444",
     label: "ANATOMY",
   },
   biochemistry: {

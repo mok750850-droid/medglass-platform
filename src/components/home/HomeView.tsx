@@ -99,7 +99,7 @@ export function HomeView({
                   Module 103 · Open Study Platform
                 </span>
                 {hydrated && totalWatched > 0 && (
-                  <span className="tabular-nums rounded-full bg-[#2563EB]/14 px-2 py-0.5 text-[10.5px] font-semibold text-[#1D4ED8] sm:text-[11px] dark:bg-[#3B82F6]/22 dark:text-[#93C5FD]">
+                  <span className="tabular-nums rounded-full bg-[#2563EB]/16 px-2 py-0.5 text-[10.5px] font-semibold text-[#2563EB] sm:text-[11px] dark:bg-[#3B82F6]/24 dark:text-[#93C5FD]">
                     {totalWatched}/{totalModuleLectures} Watched
                   </span>
                 )}
@@ -335,27 +335,11 @@ export function HomeView({
               return (
                 <LiquidCard
                   key={subject.id}
+                  data-card-tint={subject.id}
                   accentRgb={subject.accentRgb}
                   accentRim
                   className="group flex h-full flex-col justify-between overflow-hidden rounded-[30px] p-6 hover:-translate-y-1 sm:p-7"
                 >
-                  {/* Light Mode: Rich signature subject wash behind the glass */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
-                    style={{
-                      background: `radial-gradient(70% 62% at 96% 4%, rgba(${subject.lightAccentRgb}, 0.22) 0%, rgba(${subject.lightAccentRgb}, 0.08) 46%, transparent 78%), radial-gradient(52% 48% at 6% 96%, rgba(${subject.lightAccentRgb}, 0.12) 0%, transparent 72%)`,
-                    }}
-                  />
-                  {/* Dark Mode: Restrained corner tint */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 hidden opacity-65 transition-opacity duration-300 group-hover:opacity-100 dark:block"
-                    style={{
-                      background: `radial-gradient(56% 48% at 96% 4%, rgba(${subject.accentRgb}, 0.16) 0%, rgba(${subject.accentRgb}, 0.04) 48%, transparent 78%)`,
-                    }}
-                  />
-
                   <div>
                     {/* Card Top Row */}
                     <div className="flex items-start justify-between gap-4">
@@ -363,8 +347,8 @@ export function HomeView({
                       <div
                         className="flex h-13 w-13 items-center justify-center rounded-2xl border shadow-xs transition-transform duration-200 group-hover:scale-105 dark:hidden"
                         style={{
-                          backgroundColor: `rgba(${subject.lightAccentRgb}, 0.15)`,
-                          borderColor: `rgba(${subject.lightAccentRgb}, 0.34)`,
+                          backgroundColor: `rgba(${subject.lightAccentRgb}, 0.18)`,
+                          borderColor: `rgba(${subject.lightAccentRgb}, 0.38)`,
                           color: subject.lightAccentHex,
                         }}
                       >
@@ -377,8 +361,8 @@ export function HomeView({
                       <div
                         className="hidden h-13 w-13 items-center justify-center rounded-2xl border transition-transform duration-200 group-hover:scale-105 dark:flex"
                         style={{
-                          backgroundColor: `rgba(${subject.accentRgb}, 0.13)`,
-                          borderColor: `rgba(${subject.accentRgb}, 0.28)`,
+                          backgroundColor: `rgba(${subject.accentRgb}, 0.20)`,
+                          borderColor: `rgba(${subject.accentRgb}, 0.42)`,
                           color: subject.accentHex,
                         }}
                       >
@@ -389,23 +373,24 @@ export function HomeView({
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="tabular-nums rounded-full border border-slate-900/10 bg-white/82 px-3 py-1 text-[11.5px] font-semibold text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                        <span className="theme-panel tabular-nums rounded-full border px-3 py-1 text-[11.5px] font-semibold text-slate-800 dark:text-slate-200">
                           {subjectLectures.length} Lectures
                         </span>
                         <span
                           className="tabular-nums rounded-full border px-3 py-1 text-[11.5px] font-bold dark:hidden"
                           style={{
-                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.13)`,
-                            borderColor: `rgba(${subject.lightAccentRgb}, 0.26)`,
+                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.16)`,
+                            borderColor: `rgba(${subject.lightAccentRgb}, 0.34)`,
                             color: subject.lightAccentHex,
                           }}
                         >
                           {subject.mcqPoolCount} MCQs
                         </span>
                         <span
-                          className="tabular-nums hidden rounded-full px-3 py-1 text-[11.5px] font-semibold dark:inline-flex"
+                          className="tabular-nums hidden rounded-full border px-3 py-1 text-[11.5px] font-semibold dark:inline-flex"
                           style={{
-                            backgroundColor: `rgba(${subject.accentRgb}, 0.12)`,
+                            backgroundColor: `rgba(${subject.accentRgb}, 0.18)`,
+                            borderColor: `rgba(${subject.accentRgb}, 0.38)`,
                             color: subject.accentHex,
                           }}
                         >
@@ -420,7 +405,7 @@ export function HomeView({
                         <h3 className="font-serif text-3xl tracking-tight text-slate-950 sm:text-[34px] dark:text-white">
                           {subject.name}
                         </h3>
-                        <span className="text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
+                        <span className="text-[11.5px] font-semibold text-slate-600 dark:text-slate-300/80">
                           {subject.examWeight}
                         </span>
                       </div>
@@ -431,34 +416,34 @@ export function HomeView({
                         {subject.subtitle}
                       </p>
                       <p
-                        className="mt-1 hidden text-sm font-medium dark:block"
+                        className="mt-1 hidden text-sm font-semibold dark:block"
                         style={{ color: subject.accentHex }}
                       >
                         {subject.subtitle}
                       </p>
-                      <p className="mt-2.5 text-[14px] leading-relaxed text-slate-800 dark:text-slate-300/85">
+                      <p className="mt-2.5 text-[14px] leading-relaxed text-slate-800 dark:text-slate-200/90">
                         {subject.description}
                       </p>
                     </div>
 
-                    {/* Featured Lecture 1 Quick Pill */}
+                    {/* Featured Lecture 1 Quick Pill (translucent subject-tinted panel) */}
                     {lectureOne && (
                       <Link
                         href={`/watch/${lectureOne.id}`}
-                        className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-white/74 px-4 py-3 transition-colors hover:border-slate-900/18 hover:bg-white/95 dark:border-white/8 dark:bg-white/[0.045] dark:hover:border-white/16 dark:hover:bg-white/[0.08]"
+                        className="theme-panel mt-5 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 transition-all hover:brightness-105"
                       >
                         <div className="min-w-0">
-                          <span className="tabular-nums text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                          <span className="tabular-nums text-[11px] font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-300">
                             Lecture 01 · {lectureOne.durationLabel}
                           </span>
-                          <p className="truncate text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
+                          <p className="truncate text-[13.5px] font-semibold text-slate-950 dark:text-white">
                             {lectureOne.title}
                           </p>
                         </div>
                         <span
                           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full dark:hidden"
                           style={{
-                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.16)`,
+                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.18)`,
                             color: subject.lightAccentHex,
                           }}
                         >
@@ -467,7 +452,7 @@ export function HomeView({
                         <span
                           className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full dark:flex"
                           style={{
-                            backgroundColor: `rgba(${subject.accentRgb}, 0.15)`,
+                            backgroundColor: `rgba(${subject.accentRgb}, 0.22)`,
                             color: subject.accentHex,
                           }}
                         >
@@ -478,18 +463,26 @@ export function HomeView({
                   </div>
 
                   {/* Card Footer: Progress & Open Hub CTA */}
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-900/8 pt-4 dark:border-white/8">
+                  <div
+                    className="mt-6 flex items-center justify-between gap-4 border-t pt-4"
+                    style={{ borderColor: "rgba(var(--card-tint-rgb), 0.24)" }}
+                  >
                     <div className="flex flex-1 items-center gap-3">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
+                      <div
+                        className="h-2 flex-1 overflow-hidden rounded-full"
+                        style={{
+                          backgroundColor: "rgba(var(--card-tint-rgb), 0.18)",
+                        }}
+                      >
                         <div
                           className="h-full rounded-full transition-all duration-300"
                           style={{
                             width: `${progressPct}%`,
-                            backgroundColor: subject.lightAccentHex,
+                            backgroundColor: "rgb(var(--card-tint-rgb))",
                           }}
                         />
                       </div>
-                      <span className="tabular-nums shrink-0 text-[11.5px] font-semibold text-slate-600 dark:text-slate-400">
+                      <span className="tabular-nums shrink-0 text-[11.5px] font-semibold text-slate-700 dark:text-slate-300">
                         {watchedCount}/{subjectLectures.length} done
                       </span>
                     </div>
@@ -571,7 +564,7 @@ export function HomeView({
                     </div>
 
                     {/* Quick Action Links */}
-                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-900/7 pt-4 dark:border-white/8">
+                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--panel-border)] pt-4">
                       <Link
                         href={`/watch/${lecture.id}`}
                         className="crystal-cta inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold sm:min-h-0 sm:flex-none sm:py-2"
