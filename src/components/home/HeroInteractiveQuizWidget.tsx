@@ -79,7 +79,7 @@ export function HeroInteractiveQuizWidget() {
       {/* Top-Right Floating Mini-Badge (clean inline row on mobile, floating corner on sm+) */}
       <div className="mb-2.5 flex justify-end sm:mb-0">
         <div className="liquid-pill pointer-events-auto inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 sm:absolute sm:top-0 sm:right-0 sm:z-20">
-          <FileText className="h-3.5 w-3.5 text-[#4338CA] dark:text-[#818CF8]" />
+          <FileText className="h-3.5 w-3.5 text-sky-500" />
           <span className="text-[11px] font-semibold tracking-tight text-slate-800 dark:text-slate-100">
             Light &amp; Dark PDFs Included
           </span>
@@ -135,8 +135,8 @@ export function HeroInteractiveQuizWidget() {
             title="Reveal clinical explanation"
             className={`flex h-6.5 w-6.5 items-center justify-center rounded-full border text-[11.5px] font-bold transition-colors ${
               showExplanation
-                ? "border-[#4338CA]/40 bg-[#4338CA]/14 text-[#3730A3] dark:border-[#818CF8]/45 dark:bg-[#6366F1]/20 dark:text-[#A5B4FC]"
-                : "border-slate-900/12 bg-white/80 text-slate-600 hover:border-[#4338CA]/35 hover:text-[#3730A3] dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:border-[#818CF8]/40 dark:hover:text-[#A5B4FC]"
+                ? "border-sky-500/40 bg-sky-500/18 text-sky-700 dark:text-sky-300"
+                : "border-slate-900/12 bg-white/80 text-slate-600 hover:text-slate-950 dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             ?
@@ -242,7 +242,7 @@ export function HeroInteractiveQuizWidget() {
             )}
             <Link
               href={mcq.lectureHref}
-              className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#4338CA] transition-colors hover:text-[#3730A3] hover:underline dark:text-[#818CF8] dark:hover:text-[#A5B4FC]"
+              className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-sky-700 hover:underline dark:text-sky-300"
             >
               <span>Open Lecture</span>
               <ArrowUpRight className="h-3 w-3" />
@@ -260,8 +260,8 @@ export function HeroInteractiveQuizWidget() {
               transition={{ duration: 0.2 }}
               className="overflow-hidden"
             >
-              <div className="mt-3 rounded-xl border border-[#4338CA]/22 bg-[#4338CA]/[0.075] p-3 text-[12px] leading-relaxed text-slate-700 dark:border-[#818CF8]/26 dark:bg-[#6366F1]/[0.11] dark:text-slate-200">
-                <p className="text-[10.5px] font-bold tracking-wider text-[#3730A3] uppercase dark:text-[#A5B4FC]">
+              <div className="mt-3 rounded-xl border border-sky-500/22 bg-sky-500/[0.08] p-3 text-[12px] leading-relaxed text-slate-700 dark:border-sky-400/20 dark:bg-sky-500/[0.09] dark:text-slate-200">
+                <p className="text-[10.5px] font-bold tracking-wider text-sky-700 uppercase dark:text-sky-300">
                   Clinical Rationale · Key{" "}
                   {String.fromCharCode(65 + mcq.correctIndex)}
                 </p>

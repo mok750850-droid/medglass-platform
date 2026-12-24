@@ -151,7 +151,7 @@ export function McqEditorModal({
               <select
                 value={lectureId}
                 onChange={(e) => setLectureId(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:focus:border-[#818CF8] dark:focus:ring-[#6366F1]/28 dark:border-white/14 dark:bg-slate-900/90 dark:text-white"
+                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#B8893D] focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#E2BD6B] dark:focus:ring-[#E2BD6B]/20"
               >
                 {lectures.map((lec) => (
                   <option key={lec.id} value={lec.id}>
@@ -169,7 +169,7 @@ export function McqEditorModal({
               <select
                 value={tag}
                 onChange={(e) => setTag(e.target.value as QuizTier)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:focus:border-[#818CF8] dark:focus:ring-[#6366F1]/28 dark:border-white/14 dark:bg-slate-900/90 dark:text-white"
+                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#B8893D] focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#E2BD6B] dark:focus:ring-[#E2BD6B]/20"
               >
                 {QUIZ_TIERS.map((t) => (
                   <option key={t} value={t}>
@@ -190,7 +190,7 @@ export function McqEditorModal({
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Write the clinical or preclinical MCQ question stem..."
-              className="w-full rounded-xl border border-slate-900/12 bg-white/85 px-3.5 py-2 text-sm text-slate-950 focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:focus:border-[#818CF8] dark:focus:ring-[#6366F1]/28 dark:border-white/14 dark:bg-white/[0.06] dark:text-white"
+              className="w-full rounded-xl border border-slate-900/12 bg-white/85 px-3.5 py-2 text-sm text-slate-950 focus:border-[#B8893D] focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#E2BD6B] dark:focus:ring-[#E2BD6B]/20"
             />
           </div>
 
@@ -244,7 +244,7 @@ export function McqEditorModal({
               value={explanation}
               onChange={(e) => setExplanation(e.target.value)}
               placeholder="Explain why the correct answer is right and highlight any exam traps..."
-              className="w-full rounded-xl border border-slate-900/12 bg-white/85 px-3.5 py-2 text-sm text-slate-950 focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:focus:border-[#818CF8] dark:focus:ring-[#6366F1]/28 dark:border-white/14 dark:bg-white/[0.06] dark:text-white"
+              className="w-full rounded-xl border border-slate-900/12 bg-white/85 px-3.5 py-2 text-sm text-slate-950 focus:border-[#B8893D] focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#E2BD6B] dark:focus:ring-[#E2BD6B]/20"
             />
           </div>
 
@@ -256,7 +256,7 @@ export function McqEditorModal({
               type="number"
               value={sortOrder}
               onChange={(e) => setSortOrder(Number(e.target.value) || 1)}
-              className="tabular-nums min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-1.5 text-sm text-slate-950 focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:focus:border-[#818CF8] dark:focus:ring-[#6366F1]/28 dark:border-white/14 dark:bg-white/[0.06] dark:text-white"
+              className="tabular-nums min-h-[42px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-1.5 text-sm text-slate-950 focus:border-[#B8893D] focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#E2BD6B] dark:focus:ring-[#E2BD6B]/20"
             />
           </div>
 
@@ -457,7 +457,7 @@ export function BulkMcqImportModal({
               <select
                 value={lectureId}
                 onChange={(e) => setLectureId(e.target.value)}
-                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:focus:border-[#818CF8] dark:focus:ring-[#6366F1]/28 dark:border-white/14 dark:bg-slate-900/90 dark:text-white"
+                className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-[#B8893D] focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white dark:focus:border-[#E2BD6B] dark:focus:ring-[#E2BD6B]/20"
               >
                 {lectures.map((lec) => (
                   <option key={lec.id} value={lec.id}>
@@ -487,7 +487,7 @@ export function BulkMcqImportModal({
               value={rawJson}
               onChange={(e) => setRawJson(e.target.value)}
               placeholder='[ { "tag": "TRAP", "question": "...", "options": ["A","B","C","D"], "correct_index": 0, "explanation": "..." } ]'
-              className="w-full rounded-2xl border border-slate-900/12 bg-white/85 p-3.5 text-xs leading-relaxed text-slate-950 focus:border-[#4338CA] focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:focus:border-[#818CF8] dark:focus:ring-[#6366F1]/28 dark:border-white/14 dark:bg-white/[0.05] dark:text-slate-100"
+              className="w-full rounded-2xl border border-slate-900/12 bg-white/85 p-3.5 text-xs leading-relaxed text-slate-950 focus:border-[#B8893D] focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-white/[0.05] dark:text-slate-100 dark:focus:border-[#E2BD6B] dark:focus:ring-[#E2BD6B]/20"
             />
           </div>
 

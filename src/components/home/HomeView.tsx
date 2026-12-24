@@ -64,25 +64,18 @@ export function HomeView({
   return (
     <>
       {/* ==================== 1. FULL-VIEWPORT (100svh) SCULPTED PEARL-GLASS 3D HERO ==================== */}
-      <section className="relative -mt-24 flex min-h-[100svh] flex-col justify-between pt-[68px] pb-3.5 sm:pt-22 sm:pb-7 lg:pt-24 lg:pb-8">
-        {/* Soft, Restrained Royal Indigo Hero Ambient Radial Tint (Light & Dark Mode) */}
+      <section className="relative -mt-24 flex min-h-[100svh] flex-col justify-between overflow-x-clip pt-[68px] pb-3.5 sm:pt-22 sm:pb-7 lg:pt-24 lg:pb-8">
+        {/* Soft Hero-Only Multi-Subject Aurora (gentle whisper of all 4 subjects behind Hero glass only) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-0 dark:hidden"
-          style={{
-            background:
-              "radial-gradient(58% 52% at 24% 36%, rgba(67, 56, 202, 0.09) 0%, rgba(99, 102, 241, 0.045) 45%, transparent 74%), radial-gradient(46% 48% at 76% 44%, rgba(67, 56, 202, 0.065) 0%, transparent 70%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-0 hidden dark:block"
-          style={{
-            background:
-              "radial-gradient(56% 50% at 24% 38%, rgba(99, 102, 241, 0.11) 0%, rgba(129, 140, 248, 0.045) 44%, transparent 74%), radial-gradient(48% 50% at 76% 44%, rgba(129, 140, 248, 0.085) 0%, transparent 72%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 sm:px-6">
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+          style={{ contain: "paint" }}
+        >
+          <div className="hero-aurora-light absolute inset-0 dark:hidden" />
+          <div className="hero-aurora-dark absolute inset-0 hidden dark:block" />
+        </div>
+
+        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-2.5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Interactive 3D Sculpted Frosted Pearl-Glass Medical Centerpiece */}
             <div className="order-first lg:order-last lg:col-span-6">
@@ -100,13 +93,13 @@ export function HomeView({
               }}
               className="lg:col-span-6"
             >
-              <div className="liquid-pill mb-2.5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full px-3 py-1 ring-1 ring-[#4338CA]/20 sm:mb-5 sm:px-4 sm:py-1.5 dark:ring-[#818CF8]/26">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-[#4338CA] shadow-[0_0_8px_rgba(67,56,202,0.55)] dark:bg-[#818CF8] dark:shadow-[0_0_8px_rgba(129,140,248,0.65)]" />
-                <span className="tabular-nums text-[10.5px] font-semibold tracking-wider text-[#3730A3] uppercase sm:text-[11.5px] dark:text-[#A5B4FC]">
+              <div className="liquid-pill mb-2.5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full px-3 py-1 sm:mb-5 sm:px-4 sm:py-1.5">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.75)]" />
+                <span className="tabular-nums text-[10.5px] font-semibold tracking-wider text-slate-700 uppercase sm:text-[11.5px] dark:text-slate-200">
                   Module 103 · Open Study Platform
                 </span>
                 {hydrated && totalWatched > 0 && (
-                  <span className="tabular-nums rounded-full bg-[#4338CA]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#3730A3] sm:text-[11px] dark:bg-[#6366F1]/20 dark:text-[#A5B4FC]">
+                  <span className="tabular-nums rounded-full bg-[#B8893D]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#8F6522] sm:text-[11px] dark:bg-[#E2BD6B]/14 dark:text-[#E2BD6B]">
                     {totalWatched}/{totalModuleLectures} Watched
                   </span>
                 )}
@@ -137,9 +130,9 @@ export function HomeView({
 
                 <Link
                   href={firstLectureHref}
-                  className="liquid-pill inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-slate-900 hover:-translate-y-0.5 hover:text-[#3730A3] sm:min-h-[48px] sm:w-auto sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-[14px] dark:text-slate-100 dark:hover:text-[#A5B4FC]"
+                  className="liquid-pill inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-slate-900 hover:-translate-y-0.5 sm:min-h-[48px] sm:w-auto sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-[14px] dark:text-slate-100"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#4338CA]/12 text-[#4338CA] sm:h-6 sm:w-6 dark:bg-[#6366F1]/20 dark:text-[#818CF8]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B8893D]/12 text-[#8F6522] sm:h-6 sm:w-6 dark:bg-[#E2BD6B]/14 dark:text-[#E2BD6B]">
                     <Play className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
                   </span>
                   <span>Start Watching</span>
@@ -182,7 +175,7 @@ export function HomeView({
         <div className="relative z-10 mt-2.5 flex justify-center px-4 sm:mt-3">
           <a
             href="#live-mcq-spotlight"
-            className="liquid-pill group inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-slate-700 hover:-translate-y-0.5 hover:text-[#3730A3] sm:min-h-0 sm:px-5 sm:py-2 dark:text-slate-200 dark:hover:text-[#A5B4FC]"
+            className="liquid-pill group inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-slate-700 hover:-translate-y-0.5 hover:text-slate-950 sm:min-h-0 sm:px-5 sm:py-2 dark:text-slate-200 dark:hover:text-white"
           >
             <span>Scroll to explore</span>
             <motion.span
@@ -194,7 +187,7 @@ export function HomeView({
               }}
               className="inline-flex"
             >
-              <ArrowDown className="h-3.5 w-3.5 text-[#4338CA] dark:text-[#818CF8]" />
+              <ArrowDown className="h-3.5 w-3.5 text-[#B8893D] dark:text-[#E2BD6B]" />
             </motion.span>
           </a>
         </div>
@@ -234,8 +227,8 @@ export function HomeView({
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Spotlight Left Editorial Copy */}
             <div className="lg:col-span-5">
-              <span className="brand-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-                <Sparkles className="h-3.5 w-3.5 text-[#4338CA] dark:text-[#818CF8]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-600/22 bg-rose-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-rose-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-rose-300">
+                <Sparkles className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" />
                 Interactive Preview
               </span>
 
@@ -254,7 +247,7 @@ export function HomeView({
 
               <ul className="mt-5 space-y-2.5 text-[13.5px] text-slate-700 dark:text-slate-300">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4338CA] dark:text-[#818CF8]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <span>
                     Every lecture ships with{" "}
                     <strong className="font-semibold text-slate-950 dark:text-white">
@@ -264,7 +257,7 @@ export function HomeView({
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#4338CA] dark:text-[#818CF8]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
                   <span>
                     Paired side-by-side with{" "}
                     <strong className="font-semibold text-slate-950 dark:text-white">
@@ -285,7 +278,7 @@ export function HomeView({
                 </Link>
                 <a
                   href="#subjects-grid"
-                  className="liquid-pill inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-slate-800 hover:text-[#3730A3] sm:min-h-0 dark:text-slate-100 dark:hover:text-[#A5B4FC]"
+                  className="liquid-pill inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-slate-800 sm:min-h-0 dark:text-slate-100"
                 >
                   <span>Browse All 4 Subjects</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -304,8 +297,8 @@ export function HomeView({
         <section id="subjects-grid" className="cv-auto scroll-mt-24 py-8 sm:py-10">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="brand-eyebrow tabular-nums inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#4338CA] dark:bg-[#818CF8]" />
+              <span className="tabular-nums inline-flex items-center gap-1.5 rounded-full border border-sky-600/20 bg-sky-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-sky-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-600 dark:bg-sky-400" />
                 Module 103 Curriculum
               </span>
               <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">
@@ -513,8 +506,8 @@ export function HomeView({
         <section className="cv-auto mt-16 sm:mt-22">
           <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className="brand-eyebrow inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-widest uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#4338CA] dark:bg-[#818CF8]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/22 bg-emerald-500/12 px-3 py-1 text-[11px] font-bold tracking-widest text-emerald-700 uppercase dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
                 Start Right Here
               </span>
               <h2 className="mt-2.5 font-serif text-4xl tracking-tight text-slate-950 sm:text-[44px] dark:text-white">

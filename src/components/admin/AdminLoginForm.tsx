@@ -100,7 +100,7 @@ export function AdminLoginForm() {
       <div className="mb-5">
         <Link
           href="/"
-          className="liquid-pill inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 hover:text-[#3730A3] sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-[#A5B4FC]"
+          className="liquid-pill inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-950 sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to {BRAND_NAME}</span>
@@ -108,32 +108,24 @@ export function AdminLoginForm() {
       </div>
 
       <div className="liquid-card relative overflow-hidden rounded-[30px] p-6 sm:p-8">
-        {/* Subtle Royal Indigo radial tint */}
+        {/* Subtle warm champagne-gold top corner sheen */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-80 dark:hidden"
+          className="pointer-events-none absolute inset-0 opacity-75 dark:opacity-55"
           style={{
             background:
-              "radial-gradient(65% 55% at 95% 5%, rgba(67, 56, 202, 0.14) 0%, rgba(99, 102, 241, 0.06) 45%, transparent 78%)",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden opacity-60 dark:block"
-          style={{
-            background:
-              "radial-gradient(65% 55% at 95% 5%, rgba(99, 102, 241, 0.15) 0%, rgba(129, 140, 248, 0.06) 45%, transparent 78%)",
+              "radial-gradient(60% 50% at 95% 5%, rgba(184, 137, 61, 0.12) 0%, rgba(184, 137, 61, 0.03) 48%, transparent 76%)",
           }}
         />
 
         <div className="relative">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#4338CA]/26 bg-[#4338CA]/12 text-[#4338CA] dark:border-[#818CF8]/32 dark:bg-[#6366F1]/18 dark:text-[#818CF8]">
+            <span className="brand-mark-badge flex h-11 w-11 items-center justify-center rounded-2xl">
               <BrandMark className="h-6 w-6" />
             </span>
             <div>
-              <span className="brand-eyebrow inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider uppercase">
-                <ShieldCheck className="h-3 w-3 text-[#4338CA] dark:text-[#818CF8]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white/75 px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider text-slate-600 uppercase dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-300">
+                <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                 Protected Studio
               </span>
               <h1 className="mt-1 font-serif text-3xl leading-none tracking-tight text-slate-950 dark:text-white">
@@ -176,7 +168,7 @@ export function AdminLoginForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="medglass.admin@gmail.com"
-                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#4338CA] focus:bg-white focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#818CF8] dark:focus:bg-white/[0.1] dark:focus:ring-[#6366F1]/28"
+                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#B8893D]/70 focus:bg-white focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#E2BD6B]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#E2BD6B]/20"
                 />
               </div>
             </div>
@@ -199,7 +191,7 @@ export function AdminLoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-12 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#4338CA] focus:bg-white focus:ring-2 focus:ring-[#4338CA]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#818CF8] dark:focus:bg-white/[0.1] dark:focus:ring-[#6366F1]/28"
+                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-12 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#B8893D]/70 focus:bg-white focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#E2BD6B]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#E2BD6B]/20"
                 />
                 <button
                   type="button"

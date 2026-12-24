@@ -76,7 +76,7 @@ export function WatchRoomView({
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href={`/module-103/${subject.id}`}
-            className="liquid-pill inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 font-semibold text-slate-700 hover:text-[#3730A3] sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-[#A5B4FC]"
+            className="liquid-pill inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 py-2 font-semibold text-slate-700 hover:text-slate-950 sm:min-h-0 sm:px-3.5 sm:py-1.5 dark:text-slate-200 dark:hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to {subject.name}</span>

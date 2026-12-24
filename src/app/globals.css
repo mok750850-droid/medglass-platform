@@ -14,11 +14,10 @@
   --text-secondary: #334155;
   --text-muted: #64748b;
 
-  /* Signature Brand Accent: Royal Indigo (Light Mode) */
-  --brand-indigo: #4338ca;
-  --brand-indigo-hover: #3730a3;
-  --brand-indigo-rgb: 67, 56, 202;
-  --brand-indigo-ink: #3730a3;
+  /* Restrained 90/10 Signature Micro-Accent: Warm Champagne Gold (Light Mode) */
+  --accent-gold: #b8893d;
+  --accent-gold-ink: #8f6522;
+  --accent-gold-rgb: 184, 137, 61;
 
   /* Authentic Apple Liquid Glass Material Tokens (Light Mode) */
   --c-glass: #bbbbbc;
@@ -45,7 +44,7 @@
   /* Clean floating drop shadows */
   --float-shadow: 0 14px 36px rgba(15, 23, 42, 0.09), 0 3px 10px rgba(15, 23, 42, 0.04);
   --float-shadow-hover: 0 20px 46px rgba(15, 23, 42, 0.14), 0 6px 16px rgba(15, 23, 42, 0.06);
-  --float-shadow-nav: 0 16px 38px -10px rgba(67, 56, 202, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --float-shadow-nav: 0 16px 38px -10px rgba(15, 23, 42, 0.11), 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
 .dark {
@@ -54,11 +53,10 @@
   --text-secondary: #a2b2ca;
   --text-muted: #7688a3;
 
-  /* Signature Brand Accent: Royal Indigo (Dark Mode) */
-  --brand-indigo: #6366f1;
-  --brand-indigo-hover: #818cf8;
-  --brand-indigo-rgb: 99, 102, 241;
-  --brand-indigo-ink: #a5b4fc;
+  /* Restrained 90/10 Signature Micro-Accent: Warm Champagne Gold (Dark Mode) */
+  --accent-gold: #e2bd6b;
+  --accent-gold-ink: #f3d792;
+  --accent-gold-rgb: 226, 189, 107;
 
   /* Authentic Apple Liquid Glass Material Tokens (Dark Mode - Deep Midnight Slate) */
   --c-glass: #bbbbbc;
@@ -106,33 +104,52 @@ body {
   overflow-x: clip;
 }
 
-/* Signature Royal Indigo text selection highlight & accessible focus ring */
+/* Understated Warm Champagne Gold focus ring & text selection micro-accent */
 ::selection {
-  background-color: rgba(67, 56, 202, 0.2);
-  color: #1e1b4b;
+  background-color: rgba(184, 137, 61, 0.2);
+  color: #0f172a;
 }
 
 .dark ::selection {
-  background-color: rgba(99, 102, 241, 0.34);
+  background-color: rgba(226, 189, 107, 0.26);
   color: #ffffff;
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--brand-indigo);
+  outline: 2px solid rgba(var(--accent-gold-rgb), 0.72);
   outline-offset: 2px;
 }
 
-/* Neutral Section Eyebrow Pill with Refined Royal Indigo Glass Accent */
-.brand-eyebrow {
-  border: 1px solid rgba(67, 56, 202, 0.22);
-  background-color: rgba(67, 56, 202, 0.085);
-  color: #3730a3;
+/* Existing MedGlass Brand Mark Container — Fine Champagne Gold Specular Rim Sheen */
+.brand-mark-badge {
+  position: relative;
+  background-color: rgba(15, 23, 42, 0.045);
+  background-image: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(184, 137, 61, 0.08) 58%,
+    rgba(15, 23, 42, 0.04) 100%
+  );
+  color: #0f172a;
+  box-shadow:
+    inset 0 0 0 1px rgba(184, 137, 61, 0.36),
+    inset 0 1px 0 0 rgba(246, 226, 174, 0.75),
+    0 2px 8px -2px rgba(184, 137, 61, 0.18);
 }
 
-.dark .brand-eyebrow {
-  border-color: rgba(129, 140, 248, 0.3);
-  background-color: rgba(99, 102, 241, 0.14);
-  color: #a5b4fc;
+.dark .brand-mark-badge {
+  background-color: rgba(255, 255, 255, 0.075);
+  background-image: linear-gradient(
+    145deg,
+    rgba(226, 189, 107, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(0, 0, 0, 0.16) 100%
+  );
+  color: #f8fafc;
+  box-shadow:
+    inset 0 0 0 1px rgba(226, 189, 107, 0.38),
+    inset 0 1px 0 0 rgba(246, 226, 174, 0.5),
+    0 3px 10px -2px rgba(226, 189, 107, 0.16);
 }
 
 .num-tabular {
@@ -273,36 +290,91 @@ body {
     0px 4px 14px rgba(0, 0, 0, 0.48);
 }
 
-/* Hero Editorial Serif Gradient Accent (Royal Indigo Signature) */
+/* Hero Editorial Serif Gradient Accent (Delicate Metallic Warm Champagne Gold) */
 .hero-accent-gradient {
-  background-image: linear-gradient(120deg, #312e81 0%, #4338ca 52%, #6366f1 100%);
+  background-image: linear-gradient(
+    118deg,
+    #8a6120 0%,
+    #b8893d 42%,
+    #cfa052 72%,
+    #966b27 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .dark .hero-accent-gradient {
-  background-image: linear-gradient(120deg, #eef2ff 0%, #a5b4fc 48%, #818cf8 100%);
+  background-image: linear-gradient(
+    118deg,
+    #f6e2ae 0%,
+    #e2bd6b 46%,
+    #cfa24c 78%,
+    #f1d58d 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Primary Crystal Liquid Glass CTA Button (Royal Indigo Signature — Crisp Accessible White Text) */
+/* Soft Hero-Only Multi-Subject Aurora (Pure CSS Radial Mesh — Zero Blur Filter, 60fps Mobile) */
+.hero-aurora-light {
+  background-image:
+    radial-gradient(46% 42% at 18% 18%, rgba(2, 132, 199, 0.13) 0%, rgba(2, 132, 199, 0.04) 46%, transparent 74%),
+    radial-gradient(48% 44% at 80% 24%, rgba(124, 58, 237, 0.13) 0%, rgba(124, 58, 237, 0.04) 46%, transparent 74%),
+    radial-gradient(44% 40% at 68% 72%, rgba(5, 150, 105, 0.11) 0%, rgba(5, 150, 105, 0.035) 45%, transparent 72%),
+    radial-gradient(40% 36% at 28% 74%, rgba(225, 29, 72, 0.085) 0%, rgba(225, 29, 72, 0.025) 44%, transparent 72%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.hero-aurora-dark {
+  background-image:
+    radial-gradient(46% 42% at 18% 18%, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0.035) 46%, transparent 74%),
+    radial-gradient(48% 44% at 80% 24%, rgba(167, 139, 250, 0.13) 0%, rgba(167, 139, 250, 0.04) 46%, transparent 74%),
+    radial-gradient(44% 40% at 68% 72%, rgba(16, 185, 129, 0.105) 0%, rgba(16, 185, 129, 0.03) 45%, transparent 72%),
+    radial-gradient(40% 36% at 28% 74%, rgba(255, 77, 109, 0.085) 0%, rgba(255, 77, 109, 0.025) 44%, transparent 72%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.9) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.9) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Primary Crystal Liquid Glass CTA Button
+   Light Mode: Sleek Charcoal-Obsidian Pill + Crisp White Text + Subtle Champagne-Gold Specular Rim
+   Dark Mode: Crisp Luminous White Pill + Obsidian Text + Subtle Champagne-Gold Specular Rim */
 .crystal-cta {
   position: relative;
-  background-color: #4338ca;
-  background-image: linear-gradient(180deg, #4f46e5 0%, #4338ca 52%, #3730a3 100%);
+  background-color: #0f172a;
+  background-image: linear-gradient(180deg, #182236 0%, #0f172a 100%);
   color: #ffffff;
-  text-shadow: 0 1px 1px rgba(17, 15, 58, 0.24);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.56),
-    inset -2px -2px 0px -2px rgba(255, 255, 255, 0.22),
-    inset -1.5px 2.5px 0px -2px rgba(17, 15, 58, 0.28),
-    inset 0px 3px 4px -2px rgba(17, 15, 58, 0.22),
-    0 14px 28px -8px rgba(67, 56, 202, 0.42),
-    0 4px 10px rgba(15, 23, 42, 0.14);
+    inset 0 0 0 1px rgba(212, 169, 91, 0.34),
+    inset 0 1px 0 0 rgba(246, 226, 174, 0.44),
+    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.46),
+    inset -2px -2px 0px -2px rgba(184, 137, 61, 0.24),
+    inset -1.5px 2.5px 0px -2px rgba(0, 0, 0, 0.32),
+    inset 0px 3px 4px -2px rgba(0, 0, 0, 0.28),
+    0 14px 28px -8px rgba(15, 23, 42, 0.38),
+    0 4px 12px -2px rgba(184, 137, 61, 0.16);
   transition:
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms ease,
@@ -311,46 +383,47 @@ body {
 
 .crystal-cta:hover {
   transform: translateY(-1.5px);
-  background-color: #3730a3;
-  background-image: linear-gradient(180deg, #4338ca 0%, #3730a3 56%, #312e81 100%);
+  background-color: #111827;
+  background-image: linear-gradient(180deg, #1f293d 0%, #111827 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.26),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.66),
-    inset -2px -2px 0px -2px rgba(255, 255, 255, 0.28),
-    inset -1.5px 2.5px 0px -2px rgba(17, 15, 58, 0.3),
-    inset 0px 3px 4px -2px rgba(17, 15, 58, 0.24),
-    0 18px 34px -8px rgba(55, 48, 163, 0.5),
-    0 6px 14px rgba(15, 23, 42, 0.18);
+    inset 0 0 0 1px rgba(226, 189, 107, 0.48),
+    inset 0 1px 0 0 rgba(246, 226, 174, 0.62),
+    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.58),
+    inset -2px -2px 0px -2px rgba(226, 189, 107, 0.32),
+    inset -1.5px 2.5px 0px -2px rgba(0, 0, 0, 0.32),
+    inset 0px 3px 4px -2px rgba(0, 0, 0, 0.28),
+    0 18px 34px -8px rgba(15, 23, 42, 0.44),
+    0 6px 16px -2px rgba(184, 137, 61, 0.22);
 }
 
 .dark .crystal-cta {
-  background-color: #6366f1;
-  background-image: linear-gradient(180deg, #6f73f8 0%, #6366f1 54%, #4f46e5 100%);
-  color: #ffffff;
-  text-shadow: 0 1px 1px rgba(15, 13, 56, 0.28);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 246, 252, 0.93) 100%);
+  background-color: rgba(244, 248, 255, 0.94);
+  color: #050914;
   box-shadow:
-    inset 0 0 0 1px rgba(199, 210, 254, 0.34),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.64),
-    inset -2px -2px 0px -2px rgba(199, 210, 254, 0.3),
-    inset -3px -8px 1px -6px rgba(199, 210, 254, 0.24),
-    inset -0.3px -1px 4px 0px rgba(15, 13, 56, 0.26),
-    inset -1.5px 2.5px 0px -2px rgba(15, 13, 56, 0.28),
-    inset 0px 3px 4px -2px rgba(15, 13, 56, 0.22),
-    0 16px 34px -8px rgba(0, 0, 0, 0.64),
-    0 6px 22px -4px rgba(99, 102, 241, 0.42);
+    inset 0 0 0 1px rgba(226, 189, 107, 0.46),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    inset 1.8px 3px 0px -2px rgba(246, 226, 174, 0.65),
+    inset -2px -2px 0px -2px rgba(226, 189, 107, 0.34),
+    inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) 14%, transparent),
+    inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) 18%, transparent),
+    0 16px 36px -8px rgba(0, 0, 0, 0.65),
+    0 4px 16px -2px rgba(226, 189, 107, 0.2);
 }
 
 .dark .crystal-cta:hover {
   filter: none;
-  background-color: #6366f1;
-  background-image: linear-gradient(180deg, #818cf8 0%, #6366f1 56%, #4f46e5 100%);
+  background-image: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 255, 0.97) 100%);
+  background-color: rgba(252, 253, 255, 0.99);
   box-shadow:
-    inset 0 0 0 1px rgba(224, 231, 255, 0.46),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.78),
-    inset -2px -2px 0px -2px rgba(224, 231, 255, 0.36),
-    inset -0.3px -1px 4px 0px rgba(15, 13, 56, 0.24),
-    0 18px 38px -8px rgba(0, 0, 0, 0.7),
-    0 8px 26px -4px rgba(129, 140, 248, 0.48);
+    inset 0 0 0 1px rgba(226, 189, 107, 0.62),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    inset 1.8px 3px 0px -2px rgba(246, 226, 174, 0.78),
+    inset -2px -2px 0px -2px rgba(226, 189, 107, 0.44),
+    inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) 14%, transparent),
+    inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) 18%, transparent),
+    0 20px 40px -8px rgba(0, 0, 0, 0.72),
+    0 6px 20px -2px rgba(226, 189, 107, 0.28);
 }
 
 /* =====================================================================
@@ -485,13 +558,13 @@ body {
 .medical-doodle-pattern {
   background-repeat: repeat;
   background-size: 540px 540px;
-  opacity: 0.072;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'540'%20height%3D'540'%20viewBox%3D'0%200%20540%20540'%20fill%3D'none'%20stroke%3D'%234338CA'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cg%20transform%3D'translate(484%20410)%20rotate(-44)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(494%2044)%20rotate(-44)%20scale(1.06)'%20stroke-width%3D'1.13'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%2045)%20rotate(31)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(405%20463)%20rotate(-11)%20scale(0.96)'%20stroke-width%3D'1.25'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(402%20263)%20rotate(-3)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(180%20489)%20rotate(1)%20scale(0.94)'%20stroke-width%3D'1.28'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(165%20105)%20rotate(10)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(138%20263)%20rotate(0)%20scale(1.08)'%20stroke-width%3D'1.11'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(62%20201)%20rotate(-9)%20scale(1.04)'%20stroke-width%3D'1.15'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(287%20456)%20rotate(-16)%20scale(1.03)'%20stroke-width%3D'1.17'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(77%20510)%20rotate(-29)%20scale(1.02)'%20stroke-width%3D'1.18'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(309%20218)%20rotate(-42)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%20360)%20rotate(-6)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-4%20-13.5%20V-6.2%20C-4%20-3.8%20-7.2%20-3.4%20-7.2%20-1.2%20C-7.2%200.8%20-4.4%201.6%20-1.8%200.4%20C0.4%20-0.6%202.2%201.2%204.6%200.6%20C6.8%200%207.4%20-2.2%205.4%20-3.8%20C4.2%20-4.8%204%20-5.4%204%20-6.8%20V-13.5'%2F%3E%3Cpath%20d%3D'M-4%2013.5%20V7.2%20C-4%205.2%20-6.8%204.4%20-6.2%202.6%20C-5.4%200.8%20-2.6%202.6%200%202.6%20C2.6%202.6%205.4%200.8%206.2%202.6%20C6.8%204.4%204%205.2%204%207.2%20V13.5'%2F%3E%3Cpath%20d%3D'M-9.5%20-2.6%20C-11.2%200%20-11.2%202.6%20-9.5%205.2%20M9.5%20-2.6%20C11.2%200%2011.2%202.6%209.5%205.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(482%20154)%20rotate(32)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(85%20343)%20rotate(41)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(181%20341)%20rotate(-16)%20scale(0.95)'%20stroke-width%3D'1.26'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(499%20310)%20rotate(33)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(241%2035)%20rotate(-15)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(285%20336)%20rotate(-27)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(374%20138)%20rotate(-4)%20scale(1.1)'%20stroke-width%3D'1.09'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(67%2064)%20rotate(26)%20scale(1.11)'%20stroke-width%3D'1.08'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(283%20130)%20rotate(39)%20scale(1.07)'%20stroke-width%3D'1.12'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(220%20203)%20rotate(-25)%20scale(1.01)'%20stroke-width%3D'1.19'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(510%20498)%20rotate(18)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(48%20423)%20rotate(-3)%20scale(0.98)'%20stroke-width%3D'1.22'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'540'%20height%3D'540'%20viewBox%3D'0%200%20540%20540'%20fill%3D'none'%20stroke%3D'%232563EB'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cg%20transform%3D'translate(484%20410)%20rotate(-44)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(494%2044)%20rotate(-44)%20scale(1.06)'%20stroke-width%3D'1.13'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%2045)%20rotate(31)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(405%20463)%20rotate(-11)%20scale(0.96)'%20stroke-width%3D'1.25'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(402%20263)%20rotate(-3)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(180%20489)%20rotate(1)%20scale(0.94)'%20stroke-width%3D'1.28'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(165%20105)%20rotate(10)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(138%20263)%20rotate(0)%20scale(1.08)'%20stroke-width%3D'1.11'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(62%20201)%20rotate(-9)%20scale(1.04)'%20stroke-width%3D'1.15'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(287%20456)%20rotate(-16)%20scale(1.03)'%20stroke-width%3D'1.17'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(77%20510)%20rotate(-29)%20scale(1.02)'%20stroke-width%3D'1.18'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(309%20218)%20rotate(-42)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%20360)%20rotate(-6)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-4%20-13.5%20V-6.2%20C-4%20-3.8%20-7.2%20-3.4%20-7.2%20-1.2%20C-7.2%200.8%20-4.4%201.6%20-1.8%200.4%20C0.4%20-0.6%202.2%201.2%204.6%200.6%20C6.8%200%207.4%20-2.2%205.4%20-3.8%20C4.2%20-4.8%204%20-5.4%204%20-6.8%20V-13.5'%2F%3E%3Cpath%20d%3D'M-4%2013.5%20V7.2%20C-4%205.2%20-6.8%204.4%20-6.2%202.6%20C-5.4%200.8%20-2.6%202.6%200%202.6%20C2.6%202.6%205.4%200.8%206.2%202.6%20C6.8%204.4%204%205.2%204%207.2%20V13.5'%2F%3E%3Cpath%20d%3D'M-9.5%20-2.6%20C-11.2%200%20-11.2%202.6%20-9.5%205.2%20M9.5%20-2.6%20C11.2%200%2011.2%202.6%209.5%205.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(482%20154)%20rotate(32)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(85%20343)%20rotate(41)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(181%20341)%20rotate(-16)%20scale(0.95)'%20stroke-width%3D'1.26'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(499%20310)%20rotate(33)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(241%2035)%20rotate(-15)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(285%20336)%20rotate(-27)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(374%20138)%20rotate(-4)%20scale(1.1)'%20stroke-width%3D'1.09'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(67%2064)%20rotate(26)%20scale(1.11)'%20stroke-width%3D'1.08'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(283%20130)%20rotate(39)%20scale(1.07)'%20stroke-width%3D'1.12'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(220%20203)%20rotate(-25)%20scale(1.01)'%20stroke-width%3D'1.19'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(510%20498)%20rotate(18)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(48%20423)%20rotate(-3)%20scale(0.98)'%20stroke-width%3D'1.22'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 
 .dark .medical-doodle-pattern {
-  opacity: 0.105;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'540'%20height%3D'540'%20viewBox%3D'0%200%20540%20540'%20fill%3D'none'%20stroke%3D'%23C7D2FE'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cg%20transform%3D'translate(484%20410)%20rotate(-44)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(494%2044)%20rotate(-44)%20scale(1.06)'%20stroke-width%3D'1.13'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%2045)%20rotate(31)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(405%20463)%20rotate(-11)%20scale(0.96)'%20stroke-width%3D'1.25'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(402%20263)%20rotate(-3)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(180%20489)%20rotate(1)%20scale(0.94)'%20stroke-width%3D'1.28'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(165%20105)%20rotate(10)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(138%20263)%20rotate(0)%20scale(1.08)'%20stroke-width%3D'1.11'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(62%20201)%20rotate(-9)%20scale(1.04)'%20stroke-width%3D'1.15'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(287%20456)%20rotate(-16)%20scale(1.03)'%20stroke-width%3D'1.17'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(77%20510)%20rotate(-29)%20scale(1.02)'%20stroke-width%3D'1.18'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(309%20218)%20rotate(-42)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%20360)%20rotate(-6)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-4%20-13.5%20V-6.2%20C-4%20-3.8%20-7.2%20-3.4%20-7.2%20-1.2%20C-7.2%200.8%20-4.4%201.6%20-1.8%200.4%20C0.4%20-0.6%202.2%201.2%204.6%200.6%20C6.8%200%207.4%20-2.2%205.4%20-3.8%20C4.2%20-4.8%204%20-5.4%204%20-6.8%20V-13.5'%2F%3E%3Cpath%20d%3D'M-4%2013.5%20V7.2%20C-4%205.2%20-6.8%204.4%20-6.2%202.6%20C-5.4%200.8%20-2.6%202.6%200%202.6%20C2.6%202.6%205.4%200.8%206.2%202.6%20C6.8%204.4%204%205.2%204%207.2%20V13.5'%2F%3E%3Cpath%20d%3D'M-9.5%20-2.6%20C-11.2%200%20-11.2%202.6%20-9.5%205.2%20M9.5%20-2.6%20C11.2%200%2011.2%202.6%209.5%205.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(482%20154)%20rotate(32)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(85%20343)%20rotate(41)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(181%20341)%20rotate(-16)%20scale(0.95)'%20stroke-width%3D'1.26'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(499%20310)%20rotate(33)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(241%2035)%20rotate(-15)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(285%20336)%20rotate(-27)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(374%20138)%20rotate(-4)%20scale(1.1)'%20stroke-width%3D'1.09'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(67%2064)%20rotate(26)%20scale(1.11)'%20stroke-width%3D'1.08'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(283%20130)%20rotate(39)%20scale(1.07)'%20stroke-width%3D'1.12'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(220%20203)%20rotate(-25)%20scale(1.01)'%20stroke-width%3D'1.19'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(510%20498)%20rotate(18)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(48%20423)%20rotate(-3)%20scale(0.98)'%20stroke-width%3D'1.22'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  opacity: 0.125;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'540'%20height%3D'540'%20viewBox%3D'0%200%20540%20540'%20fill%3D'none'%20stroke%3D'%23E2E8F0'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cg%20transform%3D'translate(484%20410)%20rotate(-44)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(494%2044)%20rotate(-44)%20scale(1.06)'%20stroke-width%3D'1.13'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%2045)%20rotate(31)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(405%20463)%20rotate(-11)%20scale(0.96)'%20stroke-width%3D'1.25'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(402%20263)%20rotate(-3)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(180%20489)%20rotate(1)%20scale(0.94)'%20stroke-width%3D'1.28'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(165%20105)%20rotate(10)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(138%20263)%20rotate(0)%20scale(1.08)'%20stroke-width%3D'1.11'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(62%20201)%20rotate(-9)%20scale(1.04)'%20stroke-width%3D'1.15'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(287%20456)%20rotate(-16)%20scale(1.03)'%20stroke-width%3D'1.17'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(77%20510)%20rotate(-29)%20scale(1.02)'%20stroke-width%3D'1.18'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(309%20218)%20rotate(-42)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(373%20360)%20rotate(-6)%20scale(1.19)'%20stroke-width%3D'1.01'%3E%3Cpath%20d%3D'M-4%20-13.5%20V-6.2%20C-4%20-3.8%20-7.2%20-3.4%20-7.2%20-1.2%20C-7.2%200.8%20-4.4%201.6%20-1.8%200.4%20C0.4%20-0.6%202.2%201.2%204.6%200.6%20C6.8%200%207.4%20-2.2%205.4%20-3.8%20C4.2%20-4.8%204%20-5.4%204%20-6.8%20V-13.5'%2F%3E%3Cpath%20d%3D'M-4%2013.5%20V7.2%20C-4%205.2%20-6.8%204.4%20-6.2%202.6%20C-5.4%200.8%20-2.6%202.6%200%202.6%20C2.6%202.6%205.4%200.8%206.2%202.6%20C6.8%204.4%204%205.2%204%207.2%20V13.5'%2F%3E%3Cpath%20d%3D'M-9.5%20-2.6%20C-11.2%200%20-11.2%202.6%20-9.5%205.2%20M9.5%20-2.6%20C11.2%200%2011.2%202.6%209.5%205.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(482%20154)%20rotate(32)%20scale(0.92)'%20stroke-width%3D'1.3'%3E%3Cpath%20d%3D'M-11%20-2.2%20C-13.2%20-4.4%20-15.5%20-3.8%20-16%20-1.4%20C-16.3%200%20-15.4%201.5%20-13.8%202%20C-15.3%203.1%20-15.2%205.2%20-13.3%206%20C-11.4%206.8%20-9.5%205.3%20-9.2%203.2%20L9%203.2%20C9.4%205.3%2011.3%206.8%2013.2%206%20C15.1%205.2%2015.2%203.1%2013.7%202%20C15.3%201.5%2016.2%200%2015.9%20-1.4%20C15.4%20-3.8%2013.1%20-4.4%2010.9%20-2.2%20C9.3%20-0.6%207.8%20-0.6%206.8%20-0.6%20L-7%20-0.6%20C-8%20-0.6%20-9.4%20-0.6%20-11%20-2.2%20Z'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(85%20343)%20rotate(41)%20scale(1.09)'%20stroke-width%3D'1.1'%3E%3Cellipse%20cx%3D'-10.5'%20cy%3D'0'%20rx%3D'3'%20ry%3D'5.8'%2F%3E%3Cpath%20d%3D'M-10.5%20-5.8%20L10%20-5.8%20C12%20-5.8%2013.2%20-3.2%2013.2%200%20C13.2%203.2%2012%205.8%2010%205.8%20L-10.5%205.8'%2F%3E%3Cpath%20d%3D'M-6.5%20-2.4%20H11.2%20M-6.5%200%20H12%20M-6.5%202.4%20H11.2'%2F%3E%3Cpath%20d%3D'M-2.5%20-5.2%20V5.2%20M3%20-5.2%20V5.2%20M8%20-5.2%20V5.2'%20stroke-opacity%3D'0.6'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(181%20341)%20rotate(-16)%20scale(0.95)'%20stroke-width%3D'1.26'%3E%3Cpath%20d%3D'M-4.6%20-13.5%20C4.6%20-8.8%204.6%20-2.6%20-4.6%202%20C-10%205%20-10%2010%20-2.6%2013.5'%2F%3E%3Cpath%20d%3D'M4.6%20-13.5%20C-4.6%20-8.8%20-4.6%20-2.6%204.6%202%20C10%205%2010%2010%202.6%2013.5'%2F%3E%3Cpath%20d%3D'M-2.6%20-10.2%20H2.6%20M-1.2%20-5.2%20H1.2%20M-3%200.2%20H3%20M-5.6%205%20H5.6%20M-4.4%209.6%20H4.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(499%20310)%20rotate(33)%20scale(1.15)'%20stroke-width%3D'1.04'%3E%3Crect%20x%3D'-13.5'%20y%3D'-6.8'%20width%3D'27'%20height%3D'13.6'%20rx%3D'6.8'%2F%3E%3Cpath%20d%3D'M-9.4%200%20C-9.4%20-3.6%20-6.2%20-3.6%20-6.2%200%20C-6.2%203.2%20-3.1%203.2%20-3.1%20-1%20C-3.1%20-3.6%200%20-3.6%200%201%20C0%203.6%203.1%203.6%203.1%20-1%20C3.1%20-3.6%206.2%20-3.6%206.2%200.6%20C6.2%203.1%209.4%203.1%209.4%200'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(241%2035)%20rotate(-15)%20scale(1)'%20stroke-width%3D'1.2'%3E%3Cpath%20d%3D'M-2%20-13.2%20L3%20-11.6%20L-1%20-0.6%20L-6%20-2.2%20Z'%2F%3E%3Cpath%20d%3D'M0.5%20-6.2%20C6.2%20-5.2%209.5%20-0.6%209.5%205.2%20C9.5%208.8%206.8%2011.4%203.2%2012.6'%2F%3E%3Cpath%20d%3D'M-8.4%205.2%20H3.2%20M-10.5%2012.6%20H10.5'%2F%3E%3Ccircle%20cx%3D'0.6'%20cy%3D'-6'%20r%3D'1.4'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(285%20336)%20rotate(-27)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-8%20-1%20L-12.8%20-5%20M-8%200%20L-13.6%200.6%20M-7.4%202.2%20L-11.6%206%20M-5%20-4%20L-6.8%20-9%20M-4%204%20L-5%209'%2F%3E%3Cpath%20d%3D'M-7.6%20-1.6%20C-5%20-4.5%20-1.8%20-4%200%20-1%20C2.1%201%202.1%202.1%200%203.6%20C-2.4%205%20-6%204.5%20-7.6%201.6%20Z'%2F%3E%3Cpath%20d%3D'M1.6%201%20H13.4'%2F%3E%3Crect%20x%3D'3.6'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Crect%20x%3D'8.2'%20y%3D'-0.5'%20width%3D'3.1'%20height%3D'3.1'%20rx%3D'1.1'%2F%3E%3Cpath%20d%3D'M13.4%201%20L16.2%20-2%20M13.4%201%20L16.8%201%20M13.4%201%20L15.8%204'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(374%20138)%20rotate(-4)%20scale(1.1)'%20stroke-width%3D'1.09'%3E%3Cpath%20d%3D'M-15.5%201.2%20H-9.4%20C-8%20-1.8%20-6%20-1.8%20-5%201.2%20H-3%20L-1.4%205.2%20L1.4%20-9.2%20L4.2%207.2%20L6.2%201.2%20H9.2%20C10.6%20-2.2%2013%20-2.2%2014.4%201.2%20H16.5'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(67%2064)%20rotate(26)%20scale(1.11)'%20stroke-width%3D'1.08'%3E%3Cpolygon%20points%3D'0%2C-9%207.8%2C-4.5%207.8%2C4.5%200%2C9%20-7.8%2C4.5%20-7.8%2C-4.5'%2F%3E%3Ccircle%20cx%3D'0'%20cy%3D'0'%20r%3D'3.7'%2F%3E%3Cpath%20d%3D'M0%20-9%20V-13.5%20M7.8%20-4.5%20L11.8%20-6.8%20M7.8%204.5%20L11.8%206.8%20M-7.8%204.5%20L-11.8%206.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(283%20130)%20rotate(39)%20scale(1.07)'%20stroke-width%3D'1.12'%3E%3Cpath%20d%3D'M-2.2%20-7.4%20V-12%20C-2.2%20-13.6%200.8%20-14.2%202.2%20-12.6%20L4.2%20-9.6%20M2%20-12.8%20V-14.6%20M-5.2%20-6.2%20V-11.4%20M-7.4%20-3.2%20C-9.6%20-0.2%20-8.6%205.2%20-4.2%208.8%20C-1.4%2011%201.4%2012.2%203.2%2012.6%20C6.6%2010.6%209.8%206.2%209.4%200.8%20C9.1%20-3.4%206.2%20-6.6%202.8%20-7.2%20C-0.2%20-7.8%20-5.4%20-6%20-7.4%20-3.2%20Z'%2F%3E%3Cpath%20d%3D'M-1%20-2.8%20C0.6%20-0.4%201.8%202.4%201.2%206.8'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(220%20203)%20rotate(-25)%20scale(1.01)'%20stroke-width%3D'1.19'%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'10.5'%20ry%3D'7.8'%2F%3E%3Cellipse%20cx%3D'0'%20cy%3D'0'%20rx%3D'4.8'%20ry%3D'3.1'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(510%20498)%20rotate(18)%20scale(1.16)'%20stroke-width%3D'1.03'%3E%3Cpath%20d%3D'M-3.8%20-12%20H3.8%20M-2.6%20-12%20V-4.8%20L-9.6%209%20C-10.3%2010.4%20-9.3%2012%20-7.6%2012%20H7.6%20C9.3%2012%2010.3%2010.4%209.6%209%20L2.6%20-4.8%20V-12'%2F%3E%3Cpath%20d%3D'M-6.2%204.6%20H6.2'%2F%3E%3Ccircle%20cx%3D'-1.6'%20cy%3D'7.8'%20r%3D'1.1'%2F%3E%3Ccircle%20cx%3D'2.4'%20cy%3D'8.6'%20r%3D'0.8'%2F%3E%3C%2Fg%3E%3Cg%20transform%3D'translate(48%20423)%20rotate(-3)%20scale(0.98)'%20stroke-width%3D'1.22'%3E%3Crect%20x%3D'-11.5'%20y%3D'-5'%20width%3D'23'%20height%3D'10'%20rx%3D'5'%2F%3E%3Cpath%20d%3D'M0%20-5%20V5'%2F%3E%3Cpath%20d%3D'M-7%20-1.6%20H-3.2'%20stroke-opacity%3D'0.65'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 
 /* Subtle custom scrollbars for companion dock & modals */

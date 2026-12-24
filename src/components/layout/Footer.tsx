@@ -15,11 +15,11 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-3 lg:col-span-5">
-            <Link href="/" className="group inline-flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#4338CA]/12 text-[#4338CA] ring-1 ring-[#4338CA]/22 transition-colors group-hover:bg-[#4338CA]/18 dark:bg-[#6366F1]/18 dark:text-[#818CF8] dark:ring-[#818CF8]/30 dark:group-hover:bg-[#6366F1]/24">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="brand-mark-badge flex h-8 w-8 items-center justify-center rounded-full">
                 <BrandMark className="h-5 w-5" />
               </span>
-              <span className="font-serif text-2xl text-slate-950 transition-colors group-hover:text-[#3730A3] dark:text-white dark:group-hover:text-[#A5B4FC]">
+              <span className="font-serif text-2xl text-slate-950 dark:text-white">
                 {BRAND_NAME}
               </span>
             </Link>
@@ -28,8 +28,8 @@ export function Footer() {
               structured lecture streams, verbatim Light &amp; Dark PDFs, and
               380 verified 5-tier exam MCQs with local browser progress.
             </p>
-            <div className="brand-eyebrow inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#4338CA] dark:bg-[#818CF8]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-emerald-700 dark:text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               Open Free Access · Zero Login Required
             </div>
           </div>
@@ -44,11 +44,11 @@ export function Footer() {
                 <li key={mod.id}>
                   <Link
                     href="/module-103/physiology"
-                    className="tabular-nums inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-[#3730A3] dark:text-slate-300 dark:hover:text-[#A5B4FC]"
+                    className="tabular-nums inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                   >
                     <span>{mod.label}</span>
                     {mod.status === "active" ? (
-                      <span className="brand-eyebrow rounded-full px-1.5 py-0.5 text-[10px] font-semibold tracking-wide">
+                      <span className="rounded-full bg-sky-500/14 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 dark:text-sky-300">
                         LIVE
                       </span>
                     ) : (
@@ -72,7 +72,7 @@ export function Footer() {
                 <li key={subject.id}>
                   <Link
                     href={`/module-103/${subject.id}`}
-                    className="inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-[#3730A3] dark:text-slate-300 dark:hover:text-[#A5B4FC]"
+                    className="inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                   >
                     <span
                       className="h-2 w-2 rounded-full"
@@ -135,7 +135,7 @@ export function Footer() {
             </span>
             <Link
               href="/admin"
-              className="text-slate-400 transition-colors hover:text-[#3730A3] dark:text-slate-500 dark:hover:text-[#A5B4FC]"
+              className="text-slate-400 transition-colors hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200"
             >
               Admin
             </Link>
