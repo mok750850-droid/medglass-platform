@@ -108,13 +108,13 @@ export function AdminLoginForm() {
       </div>
 
       <div className="liquid-card relative overflow-hidden rounded-[30px] p-6 sm:p-8">
-        {/* Subtle warm champagne-gold top corner sheen */}
+        {/* Subtle Brain-Prism top corner sheen */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-75 dark:opacity-55"
+          className="pointer-events-none absolute inset-0 opacity-75 dark:opacity-45"
           style={{
             background:
-              "radial-gradient(60% 50% at 95% 5%, rgba(184, 137, 61, 0.12) 0%, rgba(184, 137, 61, 0.03) 48%, transparent 76%)",
+              "radial-gradient(62% 52% at 95% 5%, rgba(56, 189, 248, 0.12) 0%, rgba(139, 92, 246, 0.06) 46%, transparent 76%)",
           }}
         />
 
@@ -168,7 +168,7 @@ export function AdminLoginForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="medglass.admin@gmail.com"
-                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#B8893D]/70 focus:bg-white focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#E2BD6B]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#E2BD6B]/20"
+                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-4 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#3B82F6]/70 focus:bg-white focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#60A5FA]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#A78BFA]/22"
                 />
               </div>
             </div>
@@ -191,7 +191,7 @@ export function AdminLoginForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-12 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#B8893D]/70 focus:bg-white focus:ring-2 focus:ring-[#B8893D]/18 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#E2BD6B]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#E2BD6B]/20"
+                  className="min-h-[46px] w-full rounded-2xl border border-slate-900/12 bg-white/80 py-2.5 pr-12 pl-10 text-sm text-slate-950 placeholder:text-slate-400 transition-colors focus:border-[#3B82F6]/70 focus:bg-white focus:ring-2 focus:ring-[#38BDF8]/22 focus:outline-none dark:border-white/14 dark:bg-white/[0.06] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-[#60A5FA]/70 dark:focus:bg-white/[0.1] dark:focus:ring-[#A78BFA]/22"
                 />
                 <button
                   type="button"

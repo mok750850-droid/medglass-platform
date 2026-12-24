@@ -65,7 +65,7 @@ export function HomeView({
     <>
       {/* ==================== 1. FULL-VIEWPORT (100svh) SCULPTED PEARL-GLASS 3D HERO ==================== */}
       <section className="relative -mt-24 flex min-h-[100svh] flex-col justify-between overflow-x-clip pt-[68px] pb-3.5 sm:pt-22 sm:pb-7 lg:pt-24 lg:pb-8">
-        {/* Soft Hero-Only Multi-Subject Aurora (gentle whisper of all 4 subjects behind Hero glass only) */}
+        {/* Soft Hero-Only Brain-Prism Aurora (slightly richer airy pastel in Light, whisper-subtle in Dark) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
@@ -99,7 +99,7 @@ export function HomeView({
                   Module 103 · Open Study Platform
                 </span>
                 {hydrated && totalWatched > 0 && (
-                  <span className="tabular-nums rounded-full bg-[#B8893D]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#8F6522] sm:text-[11px] dark:bg-[#E2BD6B]/14 dark:text-[#E2BD6B]">
+                  <span className="tabular-nums rounded-full bg-gradient-to-r from-[#38BDF8]/15 to-[#A78BFA]/15 px-2 py-0.5 text-[10.5px] font-semibold text-[#1D4ED8] sm:text-[11px] dark:from-[#38BDF8]/18 dark:to-[#A78BFA]/20 dark:text-[#BAE6FD]">
                     {totalWatched}/{totalModuleLectures} Watched
                   </span>
                 )}
@@ -132,7 +132,7 @@ export function HomeView({
                   href={firstLectureHref}
                   className="liquid-pill inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] font-semibold whitespace-nowrap text-slate-900 hover:-translate-y-0.5 sm:min-h-[48px] sm:w-auto sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-[14px] dark:text-slate-100"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B8893D]/12 text-[#8F6522] sm:h-6 sm:w-6 dark:bg-[#E2BD6B]/14 dark:text-[#E2BD6B]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#38BDF8]/18 to-[#A78BFA]/18 text-[#2563EB] sm:h-6 sm:w-6 dark:from-[#60A5FA]/20 dark:to-[#A78BFA]/22 dark:text-[#93C5FD]">
                     <Play className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
                   </span>
                   <span>Start Watching</span>
@@ -187,7 +187,7 @@ export function HomeView({
               }}
               className="inline-flex"
             >
-              <ArrowDown className="h-3.5 w-3.5 text-[#B8893D] dark:text-[#E2BD6B]" />
+              <ArrowDown className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#7DD3FC]" />
             </motion.span>
           </a>
         </div>

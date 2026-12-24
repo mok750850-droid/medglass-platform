@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 import type { SubjectMeta } from "@/types/curriculum";
 
 interface IconProps {
@@ -7,6 +7,10 @@ interface IconProps {
 }
 
 export function BrandMark({ className = "h-6 w-6" }: IconProps) {
+  const uid = useId().replace(/:/g, "");
+  const strokeGradId = `medglass-brain-stroke-${uid}`;
+  const fillGradId = `medglass-brain-fill-${uid}`;
+
   return (
     <svg
       viewBox="0 0 32 32"
@@ -15,13 +19,41 @@ export function BrandMark({ className = "h-6 w-6" }: IconProps) {
       className={className}
       aria-hidden="true"
     >
+      <defs>
+        <linearGradient
+          id={strokeGradId}
+          x1="3"
+          y1="3"
+          x2="29"
+          y2="29"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="var(--brain-cyan, #0284c7)" />
+          <stop offset="48%" stopColor="var(--brain-sapphire, #2563eb)" />
+          <stop offset="84%" stopColor="var(--brain-violet, #8b5cf6)" />
+          <stop offset="100%" stopColor="var(--brain-rose, #f472b6)" />
+        </linearGradient>
+        <linearGradient
+          id={fillGradId}
+          x1="3"
+          y1="3"
+          x2="29"
+          y2="29"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.14" />
+          <stop offset="56%" stopColor="#8B5CF6" stopOpacity="0.13" />
+          <stop offset="100%" stopColor="#F472B6" stopOpacity="0.09" />
+        </linearGradient>
+      </defs>
       <rect
         x="2.5"
         y="2.5"
         width="27"
         height="27"
         rx="9"
-        className="fill-[#B8893D]/10 stroke-[#B8893D]/70 dark:fill-[#E2BD6B]/12 dark:stroke-[#E2BD6B]/75"
+        fill={`url(#${fillGradId})`}
+        stroke={`url(#${strokeGradId})`}
         strokeWidth="1.5"
       />
       <path
@@ -34,9 +66,9 @@ export function BrandMark({ className = "h-6 w-6" }: IconProps) {
         cx="16"
         cy="16"
         r="3.25"
-        className="fill-white dark:fill-[#03060E]"
-        stroke="currentColor"
-        strokeWidth="1.6"
+        className="fill-white dark:fill-[#090D18]"
+        stroke={`url(#${strokeGradId})`}
+        strokeWidth="1.65"
       />
     </svg>
   );

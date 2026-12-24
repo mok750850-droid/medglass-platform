@@ -14,10 +14,17 @@
   --text-secondary: #334155;
   --text-muted: #64748b;
 
-  /* Restrained 90/10 Signature Micro-Accent: Warm Champagne Gold (Light Mode) */
-  --accent-gold: #b8893d;
-  --accent-gold-ink: #8f6522;
-  --accent-gold-rgb: 184, 137, 61;
+  /* Signature Brain-Prism Accent Tokens (extracted from Hero 3D Brain) */
+  --brain-cyan: #0284c7;
+  --brain-cyan-rgb: 2, 132, 199;
+  --brain-sky-rgb: 56, 189, 248;
+  --brain-sapphire: #2563eb;
+  --brain-sapphire-rgb: 37, 99, 235;
+  --brain-violet: #8b5cf6;
+  --brain-violet-rgb: 139, 92, 246;
+  --brain-rose: #ec4899;
+  --brain-rose-rgb: 244, 114, 182;
+  --brain-focus-rgb: 59, 130, 246;
 
   /* Authentic Apple Liquid Glass Material Tokens (Light Mode) */
   --c-glass: #bbbbbc;
@@ -53,10 +60,17 @@
   --text-secondary: #a2b2ca;
   --text-muted: #7688a3;
 
-  /* Restrained 90/10 Signature Micro-Accent: Warm Champagne Gold (Dark Mode) */
-  --accent-gold: #e2bd6b;
-  --accent-gold-ink: #f3d792;
-  --accent-gold-rgb: 226, 189, 107;
+  /* Signature Brain-Prism Accent Tokens (extracted from Hero 3D Brain) */
+  --brain-cyan: #38bdf8;
+  --brain-cyan-rgb: 56, 189, 248;
+  --brain-sky-rgb: 96, 165, 250;
+  --brain-sapphire: #60a5fa;
+  --brain-sapphire-rgb: 96, 165, 250;
+  --brain-violet: #a78bfa;
+  --brain-violet-rgb: 167, 139, 250;
+  --brain-rose: #f472b6;
+  --brain-rose-rgb: 244, 114, 182;
+  --brain-focus-rgb: 96, 165, 250;
 
   /* Authentic Apple Liquid Glass Material Tokens (Dark Mode - Deep Midnight Slate) */
   --c-glass: #bbbbbc;
@@ -104,52 +118,113 @@ body {
   overflow-x: clip;
 }
 
-/* Understated Warm Champagne Gold focus ring & text selection micro-accent */
+/* Unified Brain-Prism focus ring & text selection micro-accent */
 ::selection {
-  background-color: rgba(184, 137, 61, 0.2);
+  background-color: rgba(56, 189, 248, 0.2);
   color: #0f172a;
 }
 
 .dark ::selection {
-  background-color: rgba(226, 189, 107, 0.26);
+  background-color: rgba(139, 92, 246, 0.3);
   color: #ffffff;
 }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid rgba(var(--accent-gold-rgb), 0.72);
+  outline: 2px solid rgba(var(--brain-focus-rgb), 0.72);
   outline-offset: 2px;
 }
 
-/* Existing MedGlass Brand Mark Container — Fine Champagne Gold Specular Rim Sheen */
+/* Existing MedGlass Brand Mark Container — Luminous Brain-Prism Specular Rim Sheen */
 .brand-mark-badge {
   position: relative;
-  background-color: rgba(15, 23, 42, 0.045);
+  background-color: rgba(255, 255, 255, 0.72);
   background-image: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(184, 137, 61, 0.08) 58%,
-    rgba(15, 23, 42, 0.04) 100%
+    135deg,
+    rgba(56, 189, 248, 0.12) 0%,
+    rgba(139, 92, 246, 0.1) 62%,
+    rgba(244, 114, 182, 0.08) 100%
   );
   color: #0f172a;
   box-shadow:
-    inset 0 0 0 1px rgba(184, 137, 61, 0.36),
-    inset 0 1px 0 0 rgba(246, 226, 174, 0.75),
-    0 2px 8px -2px rgba(184, 137, 61, 0.18);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 2px 10px -2px rgba(59, 130, 246, 0.16);
+}
+
+.brand-mark-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.62) 0%,
+    rgba(96, 165, 250, 0.48) 38%,
+    rgba(139, 92, 246, 0.56) 76%,
+    rgba(244, 114, 182, 0.42) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .dark .brand-mark-badge {
-  background-color: rgba(255, 255, 255, 0.075);
+  background-color: rgba(15, 23, 42, 0.52);
   background-image: linear-gradient(
-    145deg,
-    rgba(226, 189, 107, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 55%,
-    rgba(0, 0, 0, 0.16) 100%
+    135deg,
+    rgba(56, 189, 248, 0.14) 0%,
+    rgba(167, 139, 250, 0.12) 64%,
+    rgba(244, 114, 182, 0.08) 100%
   );
   color: #f8fafc;
   box-shadow:
-    inset 0 0 0 1px rgba(226, 189, 107, 0.38),
-    inset 0 1px 0 0 rgba(246, 226, 174, 0.5),
-    0 3px 10px -2px rgba(226, 189, 107, 0.16);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    0 3px 12px -2px rgba(96, 165, 250, 0.2);
+}
+
+.dark .brand-mark-badge::before {
+  background: linear-gradient(
+    135deg,
+    rgba(125, 211, 252, 0.58) 0%,
+    rgba(96, 165, 250, 0.46) 38%,
+    rgba(167, 139, 250, 0.56) 76%,
+    rgba(244, 114, 182, 0.4) 100%
+  );
+}
+
+/* Active Home Pill Brain-Prism Specular Hairline */
+.liquid-pill-home-active::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(2, 132, 199, 0.46) 0%,
+    rgba(59, 130, 246, 0.36) 42%,
+    rgba(139, 92, 246, 0.46) 80%,
+    rgba(244, 114, 182, 0.32) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.dark .liquid-pill-home-active::before {
+  background: linear-gradient(
+    120deg,
+    rgba(125, 211, 252, 0.52) 0%,
+    rgba(96, 165, 250, 0.4) 42%,
+    rgba(167, 139, 250, 0.52) 80%,
+    rgba(244, 114, 182, 0.34) 100%
+  );
 }
 
 .num-tabular {
@@ -290,14 +365,14 @@ body {
     0px 4px 14px rgba(0, 0, 0, 0.48);
 }
 
-/* Hero Editorial Serif Gradient Accent (Delicate Metallic Warm Champagne Gold) */
+/* Hero Editorial Serif Gradient Accent (Extracted Brain Prism: Cyan -> Sapphire -> Orchid -> Whisper Rose) */
 .hero-accent-gradient {
   background-image: linear-gradient(
     118deg,
-    #8a6120 0%,
-    #b8893d 42%,
-    #cfa052 72%,
-    #966b27 100%
+    #0284c7 0%,
+    #2563eb 36%,
+    #8b5cf6 76%,
+    #d95fa8 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -307,78 +382,102 @@ body {
 .dark .hero-accent-gradient {
   background-image: linear-gradient(
     118deg,
-    #f6e2ae 0%,
-    #e2bd6b 46%,
-    #cfa24c 78%,
-    #f1d58d 100%
+    #7dd3fc 0%,
+    #60a5fa 34%,
+    #a78bfa 74%,
+    #f472b6 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Soft Hero-Only Multi-Subject Aurora (Pure CSS Radial Mesh — Zero Blur Filter, 60fps Mobile) */
+/* Soft Hero-Only Brain-Prism Aurora (Pure CSS Radial Mesh — Zero Blur Filter, 60fps Mobile)
+   Light Mode: Slightly richer airy pastel prism behind Hero glass
+   Dark Mode: Whisper-subtle deep neural aura (zero neon disco) */
 .hero-aurora-light {
   background-image:
-    radial-gradient(46% 42% at 18% 18%, rgba(2, 132, 199, 0.13) 0%, rgba(2, 132, 199, 0.04) 46%, transparent 74%),
-    radial-gradient(48% 44% at 80% 24%, rgba(124, 58, 237, 0.13) 0%, rgba(124, 58, 237, 0.04) 46%, transparent 74%),
-    radial-gradient(44% 40% at 68% 72%, rgba(5, 150, 105, 0.11) 0%, rgba(5, 150, 105, 0.035) 45%, transparent 72%),
-    radial-gradient(40% 36% at 28% 74%, rgba(225, 29, 72, 0.085) 0%, rgba(225, 29, 72, 0.025) 44%, transparent 72%);
+    radial-gradient(48% 44% at 18% 18%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0.045) 46%, transparent 74%),
+    radial-gradient(50% 46% at 80% 26%, rgba(167, 139, 250, 0.135) 0%, rgba(167, 139, 250, 0.042) 46%, transparent 74%),
+    radial-gradient(44% 40% at 64% 70%, rgba(96, 165, 250, 0.10) 0%, rgba(96, 165, 250, 0.03) 45%, transparent 72%),
+    radial-gradient(38% 34% at 32% 72%, rgba(244, 114, 182, 0.07) 0%, rgba(244, 114, 182, 0.02) 44%, transparent 72%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.92) 60%,
+    rgba(0, 0, 0, 0.9) 58%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.92) 60%,
+    rgba(0, 0, 0, 0.9) 58%,
     rgba(0, 0, 0, 0) 100%
   );
 }
 
 .hero-aurora-dark {
   background-image:
-    radial-gradient(46% 42% at 18% 18%, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0.035) 46%, transparent 74%),
-    radial-gradient(48% 44% at 80% 24%, rgba(167, 139, 250, 0.13) 0%, rgba(167, 139, 250, 0.04) 46%, transparent 74%),
-    radial-gradient(44% 40% at 68% 72%, rgba(16, 185, 129, 0.105) 0%, rgba(16, 185, 129, 0.03) 45%, transparent 72%),
-    radial-gradient(40% 36% at 28% 74%, rgba(255, 77, 109, 0.085) 0%, rgba(255, 77, 109, 0.025) 44%, transparent 72%);
+    radial-gradient(46% 42% at 20% 20%, rgba(96, 165, 250, 0.055) 0%, rgba(96, 165, 250, 0.018) 46%, transparent 74%),
+    radial-gradient(50% 44% at 78% 28%, rgba(167, 139, 250, 0.055) 0%, rgba(167, 139, 250, 0.018) 46%, transparent 74%),
+    radial-gradient(42% 38% at 64% 70%, rgba(56, 189, 248, 0.04) 0%, rgba(56, 189, 248, 0.012) 45%, transparent 72%),
+    radial-gradient(36% 32% at 32% 72%, rgba(244, 114, 182, 0.028) 0%, transparent 70%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.9) 60%,
+    rgba(0, 0, 0, 0.88) 58%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.9) 60%,
+    rgba(0, 0, 0, 0.88) 58%,
     rgba(0, 0, 0, 0) 100%
   );
 }
 
 /* Primary Crystal Liquid Glass CTA Button
-   Light Mode: Sleek Charcoal-Obsidian Pill + Crisp White Text + Subtle Champagne-Gold Specular Rim
-   Dark Mode: Crisp Luminous White Pill + Obsidian Text + Subtle Champagne-Gold Specular Rim */
+   Light Mode: Sleek Charcoal-Obsidian Pill + Crisp White Text + Luminous Brain-Gradient Rim Sheen
+   Dark Mode: Crisp Luminous White Pill + Obsidian Text + Luminous Brain-Gradient Rim Sheen */
 .crystal-cta {
   position: relative;
   background-color: #0f172a;
   background-image: linear-gradient(180deg, #182236 0%, #0f172a 100%);
   color: #ffffff;
   box-shadow:
-    inset 0 0 0 1px rgba(212, 169, 91, 0.34),
-    inset 0 1px 0 0 rgba(246, 226, 174, 0.44),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.46),
-    inset -2px -2px 0px -2px rgba(184, 137, 61, 0.24),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.44),
+    inset -2px -2px 0px -2px rgba(167, 139, 250, 0.24),
     inset -1.5px 2.5px 0px -2px rgba(0, 0, 0, 0.32),
     inset 0px 3px 4px -2px rgba(0, 0, 0, 0.28),
     0 14px 28px -8px rgba(15, 23, 42, 0.38),
-    0 4px 12px -2px rgba(184, 137, 61, 0.16);
+    0 4px 14px -2px rgba(59, 130, 246, 0.18);
   transition:
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms ease,
     background-color 200ms ease;
+}
+
+.crystal-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    122deg,
+    rgba(56, 189, 248, 0.62) 0%,
+    rgba(96, 165, 250, 0.48) 38%,
+    rgba(167, 139, 250, 0.58) 76%,
+    rgba(244, 114, 182, 0.42) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.78;
+  transition: opacity 200ms ease;
 }
 
 .crystal-cta:hover {
@@ -386,44 +485,60 @@ body {
   background-color: #111827;
   background-image: linear-gradient(180deg, #1f293d 0%, #111827 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(226, 189, 107, 0.48),
-    inset 0 1px 0 0 rgba(246, 226, 174, 0.62),
-    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.58),
-    inset -2px -2px 0px -2px rgba(226, 189, 107, 0.32),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
+    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.56),
+    inset -2px -2px 0px -2px rgba(167, 139, 250, 0.34),
     inset -1.5px 2.5px 0px -2px rgba(0, 0, 0, 0.32),
     inset 0px 3px 4px -2px rgba(0, 0, 0, 0.28),
     0 18px 34px -8px rgba(15, 23, 42, 0.44),
-    0 6px 16px -2px rgba(184, 137, 61, 0.22);
+    0 6px 18px -2px rgba(96, 165, 250, 0.24);
+}
+
+.crystal-cta:hover::before {
+  opacity: 1;
 }
 
 .dark .crystal-cta {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 246, 252, 0.93) 100%);
-  background-color: rgba(244, 248, 255, 0.94);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 246, 252, 0.94) 100%);
+  background-color: rgba(244, 248, 255, 0.95);
   color: #050914;
   box-shadow:
-    inset 0 0 0 1px rgba(226, 189, 107, 0.46),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
-    inset 1.8px 3px 0px -2px rgba(246, 226, 174, 0.65),
-    inset -2px -2px 0px -2px rgba(226, 189, 107, 0.34),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
+    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.92),
+    inset -2px -2px 0px -2px rgba(167, 139, 250, 0.32),
     inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) 14%, transparent),
     inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) 18%, transparent),
     0 16px 36px -8px rgba(0, 0, 0, 0.65),
-    0 4px 16px -2px rgba(226, 189, 107, 0.2);
+    0 4px 16px -2px rgba(96, 165, 250, 0.22);
+}
+
+.dark .crystal-cta::before {
+  background: linear-gradient(
+    122deg,
+    rgba(56, 189, 248, 0.72) 0%,
+    rgba(96, 165, 250, 0.56) 38%,
+    rgba(167, 139, 250, 0.68) 76%,
+    rgba(244, 114, 182, 0.46) 100%
+  );
+  opacity: 0.74;
 }
 
 .dark .crystal-cta:hover {
   filter: none;
-  background-image: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 255, 0.97) 100%);
+  background-image: linear-gradient(180deg, #ffffff 0%, rgba(248, 250, 255, 0.98) 100%);
   background-color: rgba(252, 253, 255, 0.99);
   box-shadow:
-    inset 0 0 0 1px rgba(226, 189, 107, 0.62),
     inset 0 1px 0 0 rgba(255, 255, 255, 1),
-    inset 1.8px 3px 0px -2px rgba(246, 226, 174, 0.78),
-    inset -2px -2px 0px -2px rgba(226, 189, 107, 0.44),
+    inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.96),
+    inset -2px -2px 0px -2px rgba(167, 139, 250, 0.44),
     inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) 14%, transparent),
     inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) 18%, transparent),
     0 20px 40px -8px rgba(0, 0, 0, 0.72),
-    0 6px 20px -2px rgba(226, 189, 107, 0.28);
+    0 6px 20px -2px rgba(139, 92, 246, 0.28);
+}
+
+.dark .crystal-cta:hover::before {
+  opacity: 1;
 }
 
 /* =====================================================================

@@ -46,9 +46,8 @@ const NAV_LIGHT_STYLES: Record<
   { activeText: string; pillTint: string }
 > = {
   home: {
-    activeText: "text-[#8F6522] dark:text-[#F3D792]",
-    pillTint:
-      "ring-1 ring-[#B8893D]/34 dark:ring-[#E2BD6B]/38",
+    activeText: "text-[#1D4ED8] dark:text-[#E0F2FE]",
+    pillTint: "liquid-pill-home-active",
   },
   physiology: {
     activeText: "text-violet-700 dark:text-white",
@@ -463,7 +462,7 @@ export function FloatingNavbar() {
                         className={`flex min-h-[44px] items-center justify-between rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                           isActive
                             ? item.id === "home"
-                              ? "border border-[#B8893D]/26 bg-[#B8893D]/[0.08] text-[#8F6522] dark:border-[#E2BD6B]/28 dark:bg-[#E2BD6B]/[0.1] dark:text-[#F3D792]"
+                              ? "border border-[#38BDF8]/30 bg-gradient-to-r from-[#38BDF8]/[0.10] to-[#A78BFA]/[0.10] text-[#1D4ED8] dark:border-[#60A5FA]/32 dark:from-[#38BDF8]/[0.12] dark:to-[#A78BFA]/[0.12] dark:text-[#E0F2FE]"
                               : "bg-slate-900/8 text-slate-950 dark:bg-white/12 dark:text-white"
                             : "text-slate-600 hover:bg-slate-900/5 dark:text-slate-300 dark:hover:bg-white/6"
                         }`}
@@ -478,7 +477,7 @@ export function FloatingNavbar() {
                             <span
                               className={`h-2 w-2 rounded-full ${
                                 isActive
-                                  ? "bg-[#B8893D] dark:bg-[#E2BD6B]"
+                                  ? "bg-gradient-to-br from-[#0284C7] via-[#3B82F6] to-[#8B5CF6] dark:from-[#7DD3FC] dark:via-[#60A5FA] dark:to-[#A78BFA]"
                                   : "bg-slate-400"
                               }`}
                             />
@@ -579,15 +578,15 @@ export function FloatingNavbar() {
               className="liquid-glass-strong w-full max-w-2xl overflow-hidden rounded-[28px]"
             >
               {/* Search Bar */}
-              <div className="group flex items-center gap-3 border-b border-slate-900/8 px-5 py-4 transition-colors focus-within:border-[#B8893D]/45 dark:border-white/10 dark:focus-within:border-[#E2BD6B]/48">
-                <Search className="h-4.5 w-4.5 shrink-0 text-slate-400 transition-colors group-focus-within:text-[#B8893D] dark:group-focus-within:text-[#E2BD6B]" />
+              <div className="group flex items-center gap-3 border-b border-slate-900/8 px-5 py-4 transition-colors focus-within:border-[#3B82F6]/48 dark:border-white/10 dark:focus-within:border-[#60A5FA]/50">
+                <Search className="h-4.5 w-4.5 shrink-0 text-slate-400 transition-colors group-focus-within:text-[#2563EB] dark:group-focus-within:text-[#7DD3FC]" />
                 <input
                   ref={inputRef}
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Module 103 lectures, chapters, enzymes, fascia, cartilage..."
-                  className="w-full bg-transparent text-[15px] text-slate-900 caret-[#B8893D] placeholder:text-slate-400 focus:outline-none dark:text-white dark:caret-[#E2BD6B] dark:placeholder:text-slate-500"
+                  className="w-full bg-transparent text-[15px] text-slate-900 caret-[#2563EB] placeholder:text-slate-400 focus:outline-none dark:text-white dark:caret-[#7DD3FC] dark:placeholder:text-slate-500"
                 />
                 {query && (
                   <button
