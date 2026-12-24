@@ -21,9 +21,9 @@
   --glass-reflex-light: 1.08;
   --glass-reflex-dark: 1.15;
 
-  /* Truly Sheer Translucent Glass Cards (Light Mode) */
+  /* Frosted Translucent Glass Cards (Light Mode) */
   --card-surface: transparent;
-  --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.16) 100%);
+  --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.28) 100%);
   --card-surface-strong: rgba(255, 255, 255, 0.78);
   --card-top-specular: rgba(255, 255, 255, 0.85);
   --pill-surface: rgba(255, 255, 255, 0.3);
@@ -55,9 +55,9 @@
   --glass-reflex-light: 0.52;
   --glass-reflex-dark: 2.05;
 
-  /* Sheer dark smoked translucent glass cards sitting over #090d18 canvas */
+  /* Frosted dark smoked translucent glass cards sitting over #090d18 canvas */
   --card-surface: transparent;
-  --card-gradient: linear-gradient(135deg, rgba(2, 4, 10, 0.44) 0%, rgba(2, 4, 10, 0.28) 100%);
+  --card-gradient: linear-gradient(135deg, rgba(2, 4, 10, 0.56) 0%, rgba(2, 4, 10, 0.40) 100%);
   --card-surface-strong: rgba(5, 7, 14, 0.8);
   --card-top-specular: rgba(255, 255, 255, 0.18);
   --pill-surface: rgba(8, 12, 22, 0.36);
