@@ -1,6 +1,6 @@
 export type SubjectId = "physiology" | "anatomy" | "biochemistry" | "histology";
 
-export type ModuleId = "module-101" | "module-102" | "module-103";
+export type ModuleId = "module-103";
 
 export type QuizTier =
   | "TRAP"
@@ -30,7 +30,7 @@ export interface ModuleMeta {
   label: string;
   title: string;
   description: string;
-  status: "active" | "coming-soon";
+  status: "active";
 }
 
 export interface VideoChapter {

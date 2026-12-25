@@ -104,10 +104,7 @@ function mapLectureRow(
   row: DbLectureRow,
   mcqsForLecture: DbMcqRow[]
 ): Lecture {
-  const validModules: ModuleId[] = ["module-101", "module-102", "module-103"];
-  const moduleId: ModuleId = validModules.includes(row.module_id as ModuleId)
-    ? (row.module_id as ModuleId)
-    : "module-103";
+  const moduleId: ModuleId = "module-103";
 
   const chapters: VideoChapter[] = Array.isArray(row.chapters)
     ? row.chapters

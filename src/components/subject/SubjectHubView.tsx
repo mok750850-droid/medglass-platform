@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
-  ArrowRight,
   Check,
   Clock,
   FileText,
@@ -17,8 +16,8 @@ import {
   Sun,
   Target,
 } from "lucide-react";
-import { getLecturesBySubject, MODULES } from "@/data/curriculum";
-import type { Lecture, ModuleId, SubjectMeta } from "@/types/curriculum";
+import { getLecturesBySubject } from "@/data/curriculum";
+import type { Lecture, SubjectMeta } from "@/types/curriculum";
 import { SUBJECT_VISUALS } from "@/lib/subject-visuals";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { LiquidCard } from "@/components/ui/LiquidCard";
@@ -32,7 +31,6 @@ export function SubjectHubView({
   subject,
   lectures: incomingLectures,
 }: SubjectHubViewProps) {
-  const [activeModule, setActiveModule] = useState<ModuleId>("module-103");
   const { getLectureProgress, toggleWatched, hydrated } = useProgress();
 
   const allSubjectLectures = useMemo(
@@ -40,21 +38,17 @@ export function SubjectHubView({
     [incomingLectures, subject.id]
   );
 
-  const lectures = useMemo(
-    () => allSubjectLectures.filter((l) => l.moduleId === activeModule),
-    [allSubjectLectures, activeModule]
-  );
-
   const module103Lectures = useMemo(
     () => allSubjectLectures.filter((l) => l.moduleId === "module-103"),
     [allSubjectLectures]
   );
 
+  const lectures = module103Lectures;
+
   const watchedCount = hydrated
     ? module103Lectures.filter((l) => getLectureProgress(l.id).watched).length
     : 0;
 
-  const activeModuleMeta = MODULES.find((m) => m.id === activeModule);
   const visual = SUBJECT_VISUALS[subject.id];
 
   return (
@@ -187,104 +181,57 @@ export function SubjectHubView({
         </LiquidCard>
       </section>
 
-      {/* ==================== MODULE FILTER PILLS ==================== */}
-      <section className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <div
-          role="tablist"
-          aria-label="Filter by Module"
-          className="liquid-pill no-scrollbar flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full p-1.5 sm:inline-flex"
-        >
-          {MODULES.map((mod) => {
-            const isSelected = activeModule === mod.id;
-            return (
-              <button
-                key={mod.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveModule(mod.id)}
-                className={`tabular-nums relative min-h-[44px] shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-colors sm:min-h-0 sm:text-[13px] ${
-                  isSelected
-                    ? "text-slate-950 dark:text-white"
-                    : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-                }`}
-              >
-                {isSelected && (
-                  <motion.span
-                    layoutId="module-filter-pill"
-                    transition={{ type: "spring", stiffness: 440, damping: 35 }}
-                    className="liquid-pill-active absolute inset-0 -z-10 rounded-full"
-                  />
-                )}
-                <span className="flex items-center gap-1.5">
-                  {mod.label}
-                  {mod.status === "active" && (
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: subject.accentHex }}
-                    />
-                  )}
-                </span>
-              </button>
-            );
-          })}
+      {/* ==================== MODULE 103 CURRICULUM HEADER STRIP ==================== */}
+      <section className="mt-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="liquid-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-slate-900 dark:text-white">
+          <span
+            className="h-2 w-2 rounded-full"
+            style={{ backgroundColor: subject.accentHex }}
+          />
+          <span className="tabular-nums">Module 103 Curriculum</span>
         </div>
 
         <p className="tabular-nums text-xs font-medium text-slate-500 dark:text-slate-400">
           Showing {lectures.length}{" "}
           {lectures.length === 1 ? "lecture" : "lectures"} in{" "}
           <span className="font-semibold text-slate-800 dark:text-slate-200">
-            {activeModuleMeta?.label}
+            Module 103
           </span>
         </p>
       </section>
 
       {/* ==================== CONNECTED VERTICAL CURRICULUM TRACK ==================== */}
       <section className="mt-7">
-        <AnimatePresence mode="wait">
-          {lectures.length === 0 ? (
-            <motion.div
-              key={activeModule}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="liquid-glass rounded-[30px] px-6 py-14 text-center"
+        {lectures.length === 0 ? (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="liquid-glass rounded-[30px] px-6 py-14 text-center"
+          >
+            <div
+              className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl"
+              style={{
+                backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                color: subject.accentHex,
+              }}
             >
-              <div
-                className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl"
-                style={{
-                  backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
-                  color: subject.accentHex,
-                }}
-              >
-                <Sparkles className="h-5 w-5" />
-              </div>
-              <h2 className="mt-4 font-serif text-3xl text-slate-950 dark:text-white">
-                {activeModuleMeta?.label} — {subject.name} coming soon
-              </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-300">
-                {activeModuleMeta?.description} Module 103 is fully live and
-                ready to study today.
-              </p>
-              <button
-                type="button"
-                onClick={() => setActiveModule("module-103")}
-                className={`mt-6 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold ${visual.ctaClassName}`}
-              >
-                <span>Return to Module 103</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </motion.div>
-          ) : (
-            <motion.div
-              key={activeModule}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="relative"
-            >
+              <Sparkles className="h-5 w-5" />
+            </div>
+            <h2 className="mt-4 font-serif text-3xl text-slate-950 dark:text-white">
+              Module 103 — {subject.name}
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-300">
+              No published lectures are listed for {subject.name} yet.
+            </p>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="relative"
+          >
               {lectures.map((lecture, idx) => {
                 const progress = hydrated
                   ? getLectureProgress(lecture.id)
@@ -513,10 +460,9 @@ export function SubjectHubView({
                     </LiquidCard>
                   </article>
                 );
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>
+            })}
+          </motion.div>
+        )}
       </section>
     </div>
   );

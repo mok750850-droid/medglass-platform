@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Send, Youtube } from "lucide-react";
 import { BRAND_NAME, SITE_CONFIG } from "@/config/site";
-import { MODULES, SUBJECT_LIST } from "@/data/curriculum";
+import { SUBJECT_LIST } from "@/data/curriculum";
 import { BrandMark } from "@/components/icons/MedicalIcons";
 
 export function Footer() {
@@ -34,31 +34,47 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Modules Column */}
+          {/* Module 103 Column */}
           <div className="col-span-1 lg:col-span-2">
-            <h3 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-              Modules
+            <h3 className="tabular-nums text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+              Module 103
             </h3>
             <ul className="mt-3 space-y-2.5 text-[13px] sm:text-sm">
-              {MODULES.map((mod) => (
-                <li key={mod.id}>
-                  <Link
-                    href="/module-103/physiology"
-                    className="tabular-nums inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-slate-950 sm:gap-2 dark:text-slate-300 dark:hover:text-white"
-                  >
-                    <span>{mod.label}</span>
-                    {mod.status === "active" ? (
-                      <span className="rounded-full bg-sky-500/14 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 dark:text-sky-300">
-                        LIVE
-                      </span>
-                    ) : (
-                      <span className="text-[11px] font-medium text-slate-400">
-                        Soon
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link
+                  href="/#subjects-grid"
+                  className="tabular-nums inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-slate-950 sm:gap-2 dark:text-slate-300 dark:hover:text-white"
+                >
+                  <span>Overview</span>
+                  <span className="rounded-full bg-sky-500/14 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 dark:text-sky-300">
+                    LIVE
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/watch/m103-phys-l1"
+                  className="inline-flex items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                >
+                  Start Watching
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#live-mcq-spotlight"
+                  className="inline-flex items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                >
+                  Live MCQ Drill
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#study-toolkit"
+                  className="inline-flex items-center text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                >
+                  Study Toolkit
+                </Link>
+              </li>
             </ul>
           </div>
 

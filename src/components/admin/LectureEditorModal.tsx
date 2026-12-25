@@ -248,8 +248,6 @@ export function LectureEditorModal({
                 className="min-h-[44px] w-full rounded-xl border border-slate-900/12 bg-white/85 px-3 py-2 text-sm text-slate-950 focus:border-violet-500 focus:outline-none dark:border-white/14 dark:bg-slate-900/90 dark:text-white"
               >
                 <option value="module-103">Module 103</option>
-                <option value="module-102">Module 102</option>
-                <option value="module-101">Module 101</option>
               </select>
             </div>
 

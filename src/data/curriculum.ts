@@ -8,24 +8,6 @@ import type {
 
 export const MODULES: ModuleMeta[] = [
   {
-    id: "module-101",
-    code: "MOD 101",
-    label: "Module 101",
-    title: "Foundations of Human Structure & Function",
-    description:
-      "Introductory cellular organization, anatomical terminology, and basic medical chemistry.",
-    status: "coming-soon",
-  },
-  {
-    id: "module-102",
-    code: "MOD 102",
-    label: "Module 102",
-    title: "Blood, Immunity & Autonomic Integration",
-    description:
-      "Hematopoiesis, innate & adaptive immunity, and autonomic neurotransmission.",
-    status: "coming-soon",
-  },
-  {
     id: "module-103",
     code: "MOD 103",
     label: "Module 103",

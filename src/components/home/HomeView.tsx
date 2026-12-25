@@ -127,7 +127,10 @@ export function HomeView({
           <div className="grid grid-cols-1 items-center gap-2.5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Interactive 3D Sculpted Frosted Pearl-Glass Medical Centerpiece */}
             <div className="order-first lg:order-last lg:col-span-6">
-              <HeroPearlGlassCenterpiece />
+              <HeroPearlGlassCenterpiece
+                subjects={subjects}
+                lectures={lectures}
+              />
             </div>
 
             {/* Left Column: Editorial Serif Headline, Pitch, CTAs, Live Stats Strip */}
