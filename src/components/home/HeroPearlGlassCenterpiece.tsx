@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
-import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -27,12 +26,8 @@ import {
 } from "@/data/neural-spotlight";
 
 const BRAIN_MODEL_URL = "/models/brain.glb";
-const STUDIO_HDRI_URL = "/hdri/studio.hdr";
-
-// Exclude extra-cortical vessels, dural sinuses, cranial nerve strands & spinal cords
-// from brain.glb so only pure cerebral gyri/sulci, cerebellum, and brainstem are sculpted.
-const NON_CORTICAL_REGEX =
-  /artery|sinus|tentorium|falx|choroid|vertebral|carotid|vein|spinal|branch|nerve|tract|fasciculus|radiation|lemniscus|peduncle/i;
+const BRAIN_POSTER_LIGHT_URL = "/images/brain-poster-light.webp";
+const BRAIN_POSTER_DARK_URL = "/images/brain-poster-dark.webp";
 
 // Iconic front-3/4 camera spherical angles (combined with orientedPivot.rotation.y = -0.33π)
 const SPOTLIGHT_CAM_THETA = 0.14;
@@ -448,6 +443,102 @@ function createDarkModeStudioEnv(
 }
 
 /**
+ * Light Mode Zero-Network Inline Procedural Studio PMREM Environment:
+ * Eliminates the 1.58 MB external/network .hdr download waterfall so frosted
+ * pearl-silver glass renders crisply on Frame 1 with zero stall.
+ */
+function createLightModeStudioEnv(
+  renderer: THREE.WebGLRenderer
+): THREE.WebGLRenderTarget {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+
+  const studioScene = new THREE.Scene();
+  const tempGeoms: THREE.BufferGeometry[] = [];
+  const tempMats: THREE.Material[] = [];
+
+  const addPanel = (
+    geo: THREE.BufferGeometry,
+    color: THREE.Color,
+    pos: [number, number, number],
+    lookAtOrigin = true,
+    backSide = false
+  ) => {
+    const mat = new THREE.MeshBasicMaterial({
+      color,
+      side: backSide ? THREE.BackSide : THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(pos[0], pos[1], pos[2]);
+    if (lookAtOrigin) {
+      mesh.lookAt(0, 0, 0);
+    }
+    studioScene.add(mesh);
+    tempGeoms.push(geo);
+    tempMats.push(mat);
+  };
+
+  // Bright luminous pearl-studio cyclorama enclosure
+  addPanel(
+    new THREE.BoxGeometry(30, 30, 30),
+    new THREE.Color(0xcbd7e8),
+    [0, 0, 0],
+    false,
+    true
+  );
+  // Wide overhead Apple-studio softbox for glassy crown sheen
+  addPanel(
+    new THREE.PlaneGeometry(18, 12),
+    new THREE.Color(3.1, 3.2, 3.45),
+    [0, 11.4, 2.2]
+  );
+  // Crisp front-right vertical specular strip
+  addPanel(
+    new THREE.PlaneGeometry(3.2, 13.5),
+    new THREE.Color(4.2, 4.35, 4.65),
+    [8.2, 3.8, 7.0]
+  );
+  // Secondary front-left specular strip
+  addPanel(
+    new THREE.PlaneGeometry(2.6, 11.0),
+    new THREE.Color(3.4, 3.6, 3.95),
+    [-8.0, 4.8, 5.6]
+  );
+  // Soft cool-sky studio bounce on left
+  addPanel(
+    new THREE.PlaneGeometry(9.0, 10.5),
+    new THREE.Color(0xbae6fd).multiplyScalar(1.35),
+    [-10.2, 0.8, 2.8]
+  );
+  // Soft pearlescent lavender bounce on back-right
+  addPanel(
+    new THREE.PlaneGeometry(9.0, 10.5),
+    new THREE.Color(0xddd6fe).multiplyScalar(1.25),
+    [9.4, -0.6, -5.2]
+  );
+  // Subtle cool-slate horizon accent cards for crisp glass contrast inside sulci
+  addPanel(
+    new THREE.PlaneGeometry(14.0, 3.6),
+    new THREE.Color(0x7c8fa8),
+    [0, -1.6, -10.8]
+  );
+  // Luminous silver-white lower bounce card
+  addPanel(
+    new THREE.PlaneGeometry(16, 14),
+    new THREE.Color(1.45, 1.56, 1.72),
+    [0, -11.2, 2.6]
+  );
+
+  const envRT = pmrem.fromScene(studioScene, 0.032);
+
+  tempGeoms.forEach((g) => g.dispose());
+  tempMats.forEach((m) => m.dispose());
+  pmrem.dispose();
+
+  return envRT;
+}
+
+/**
  * Light Mode — Apple Frosted Pearl-Silver Glass Material with Custom GLSL Neural Filaments,
  * subtle interactive subject rim tinting, and crisp Action Potential surface pulse wave.
  */
@@ -696,96 +787,39 @@ function createLightModePearlCrystalMaterial(): {
   return { material, uniforms };
 }
 
-function prepareCleanWorldGeometry(
-  mesh: THREE.Mesh
-): THREE.BufferGeometry | null {
-  const src = mesh.geometry;
-  if (!src || !src.getAttribute("position")) return null;
-
-  const cloned = src.clone();
-  cloned.applyMatrix4(mesh.matrixWorld);
-
-  if (!cloned.getAttribute("normal")) {
-    cloned.computeVertexNormals();
-  } else {
-    cloned.normalizeNormals();
-  }
-
-  const unified = cloned.index ? cloned.toNonIndexed() : cloned;
-  if (unified !== cloned) {
-    cloned.dispose();
-  }
-
-  for (const key of Object.keys(unified.attributes)) {
-    if (key !== "position" && key !== "normal") {
-      unified.deleteAttribute(key);
-    }
-  }
-
-  return unified;
-}
-
 function buildSculptedBrainFromGltf(
   root: THREE.Object3D,
   material: THREE.Material
 ): { group: THREE.Group; mesh: THREE.Mesh | null } {
-  root.updateMatrixWorld(true);
-
-  const corticalGeoms: THREE.BufferGeometry[] = [];
-  const otherGeoms: THREE.BufferGeometry[] = [];
-
+  let sourceMesh: THREE.Mesh | null = null;
   root.traverse((obj) => {
-    if (obj instanceof THREE.Mesh && obj.geometry) {
-      const name = obj.name || obj.parent?.name || "";
-      const prepared = prepareCleanWorldGeometry(obj);
-      if (!prepared) return;
-
-      if (!NON_CORTICAL_REGEX.test(name)) {
-        corticalGeoms.push(prepared);
-      } else {
-        otherGeoms.push(prepared);
-      }
+    if (!sourceMesh && obj instanceof THREE.Mesh && obj.geometry) {
+      sourceMesh = obj;
     }
   });
-
-  const chosen =
-    corticalGeoms.length >= 12
-      ? corticalGeoms
-      : [...corticalGeoms, ...otherGeoms];
-  const unused = corticalGeoms.length >= 12 ? otherGeoms : [];
-  unused.forEach((g) => g.dispose());
-
-  root.traverse((obj) => {
-    if (obj instanceof THREE.Mesh) {
-      obj.geometry?.dispose();
-      if (Array.isArray(obj.material)) {
-        obj.material.forEach((m) => m.dispose());
-      } else {
-        obj.material?.dispose();
-      }
-    }
-  });
-
-  const merged = mergeGeometries(chosen, false);
-  chosen.forEach((g) => g.dispose());
 
   const wrapper = new THREE.Group();
-  if (!merged) return { group: wrapper, mesh: null };
+  if (!sourceMesh) return { group: wrapper, mesh: null };
 
-  merged.computeBoundingBox();
-  const center = new THREE.Vector3();
-  if (merged.boundingBox) {
-    merged.boundingBox.getCenter(center);
-    merged.translate(-center.x, -center.y, -center.z);
+  // Pre-baked Meshopt brain.glb is already a single merged, centered, radius-1.48
+  // indexed mesh with smooth normals — attach directly with zero main-thread cloning!
+  const foundMesh = sourceMesh as THREE.Mesh;
+  const geom = foundMesh.geometry;
+  if (!geom.getAttribute("normal")) {
+    geom.computeVertexNormals();
   }
-  merged.computeBoundingSphere();
+  if (!geom.boundingSphere) {
+    geom.computeBoundingSphere();
+  }
 
-  const currentRadius = merged.boundingSphere?.radius || 1;
-  const scale = 1.48 / currentRadius;
-  merged.scale(scale, scale, scale);
-  merged.computeBoundingSphere();
+  // Dispose unused default GLB material before swapping to our custom glass shader material
+  if (Array.isArray(foundMesh.material)) {
+    foundMesh.material.forEach((m) => m.dispose());
+  } else {
+    foundMesh.material?.dispose();
+  }
 
-  const brainMesh = new THREE.Mesh(merged, material);
+  const brainMesh = new THREE.Mesh(geom, material);
 
   const orientedPivot = new THREE.Group();
   orientedPivot.add(brainMesh);
@@ -1070,11 +1104,10 @@ export function HeroPearlGlassCenterpiece({
     let isVisible = true;
     let rafId: number | null = null;
     let isDark = document.documentElement.classList.contains("dark");
-    let entranceScale = 0.92;
+    let hasPaintedFirstBrainFrame = false;
     let tapRecoil = 0;
     let brainGroup: THREE.Group | null = null;
     let brainMesh: THREE.Mesh | null = null;
-    let lightHdriTexture: THREE.DataTexture | null = null;
 
     // Shortest-path spherical camera straightening & subject rim tint targets
     let isStraighteningCamera = false;
@@ -1093,12 +1126,19 @@ export function HeroPearlGlassCenterpiece({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const getTargetDpr = () => {
+      const isMobile =
+        window.innerWidth < 768 ||
+        window.matchMedia("(pointer: coarse)").matches;
+      return Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+    };
+
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(getTargetDpr());
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = isDark ? 1.16 : 1.08;
@@ -1108,21 +1148,25 @@ export function HeroPearlGlassCenterpiece({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const darkEnvRT = createDarkModeStudioEnv(renderer);
-    scene.environment = isDark ? darkEnvRT.texture : null;
+    // Lazy-init opposite theme's procedural PMREM only on first theme switch so startup
+    // only generates 1 PMREM cube (~2ms) with zero network HDRI waterfall!
+    let darkEnvRT: THREE.WebGLRenderTarget | null = isDark
+      ? createDarkModeStudioEnv(renderer)
+      : null;
+    let lightEnvRT: THREE.WebGLRenderTarget | null = isDark
+      ? null
+      : createLightModeStudioEnv(renderer);
 
-    const rgbeLoader = new RGBELoader();
-    rgbeLoader.load(STUDIO_HDRI_URL, (hdrTexture) => {
-      if (disposed) {
-        hdrTexture.dispose();
-        return;
+    const getEnvTexture = (dark: boolean): THREE.Texture => {
+      if (dark) {
+        if (!darkEnvRT) darkEnvRT = createDarkModeStudioEnv(renderer);
+        return darkEnvRT.texture;
       }
-      hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
-      lightHdriTexture = hdrTexture;
-      if (!isDark) {
-        scene.environment = lightHdriTexture;
-      }
-    });
+      if (!lightEnvRT) lightEnvRT = createLightModeStudioEnv(renderer);
+      return lightEnvRT.texture;
+    };
+
+    scene.environment = getEnvTexture(isDark);
 
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
     camera.position.set(0, 0.04, 5.2);
@@ -1229,7 +1273,7 @@ export function HeroPearlGlassCenterpiece({
     };
 
     const syncThemeVisuals = (dark: boolean) => {
-      scene.environment = dark ? darkEnvRT.texture : lightHdriTexture;
+      scene.environment = getEnvTexture(dark);
       renderer.toneMappingExposure = dark ? 1.16 : 1.08;
 
       hemiLight.color.setHex(dark ? 0x60a5fa : 0xf8faff);
@@ -1303,12 +1347,8 @@ export function HeroPearlGlassCenterpiece({
     renderer.domElement.addEventListener("pointerdown", onPointerDown);
     renderer.domElement.addEventListener("pointerup", onPointerUp);
 
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath(
-      "https://www.gstatic.com/draco/versioned/decoders/1.5.7/"
-    );
     const gltfLoader = new GLTFLoader();
-    gltfLoader.setDRACOLoader(dracoLoader);
+    gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
     gltfLoader.load(
       BRAIN_MODEL_URL,
@@ -1318,16 +1358,20 @@ export function HeroPearlGlassCenterpiece({
         const built = buildSculptedBrainFromGltf(gltf.scene, activeMaterial);
         brainGroup = built.group;
         brainMesh = built.mesh;
-        entranceScale = 0.93;
-        floatGroup.scale.setScalar(entranceScale);
+        floatGroup.scale.setScalar(1);
         floatGroup.add(built.group);
+
+        // Render first WebGL frame synchronously right now so the crossfade
+        // only begins once the live GPU buffer actually holds the sculpted brain
+        controls.update();
+        renderer.render(scene, camera);
+        hasPaintedFirstBrainFrame = true;
         setIsLoading(false);
+        startLoop();
       },
       undefined,
       () => {
-        if (!disposed) {
-          setIsLoading(false);
-        }
+        // Keep the crisp static poster visible if WebGL model load ever fails
       }
     );
 
@@ -1352,7 +1396,7 @@ export function HeroPearlGlassCenterpiece({
       const stageHeight = Math.max(200, Math.floor(rect.height));
       camera.aspect = stageWidth / stageHeight;
       camera.updateProjectionMatrix();
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(getTargetDpr());
       renderer.setSize(stageWidth, stageHeight, false);
     };
     resize();
@@ -1473,10 +1517,7 @@ export function HeroPearlGlassCenterpiece({
         tapRecoil = 0;
       }
 
-      if (entranceScale < 0.999) {
-        entranceScale += (1 - entranceScale) * 0.14;
-      }
-      const scaleWithRecoil = entranceScale * (1 - tapRecoil * 0.025);
+      const scaleWithRecoil = 1 - tapRecoil * 0.025;
       floatGroup.scale.setScalar(scaleWithRecoil);
 
       if (!reducedMotion) {
@@ -1491,10 +1532,12 @@ export function HeroPearlGlassCenterpiece({
 
       controls.update();
       renderer.render(scene, camera);
+      if (brainMesh && !hasPaintedFirstBrainFrame) {
+        hasPaintedFirstBrainFrame = true;
+        setIsLoading(false);
+      }
       rafId = requestAnimationFrame(animate);
     };
-
-    startLoop();
 
     return () => {
       disposed = true;
@@ -1508,9 +1551,8 @@ export function HeroPearlGlassCenterpiece({
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
       controls.dispose();
-      dracoLoader.dispose();
-      darkEnvRT.dispose();
-      lightHdriTexture?.dispose();
+      darkEnvRT?.dispose();
+      lightEnvRT?.dispose();
 
       if (brainGroup) {
         brainGroup.traverse((obj) => {
@@ -1596,12 +1638,12 @@ export function HeroPearlGlassCenterpiece({
             }}
           />
 
-          {/* Soft floating elliptical contact shadow underneath (fades softly when elevated) */}
+          {/* Soft floating elliptical contact shadow underneath (visible immediately at 0ms) */}
           <div
             ref={shadowRef}
             aria-hidden="true"
             className="pointer-events-none absolute right-[18%] bottom-1 left-[18%] h-7 rounded-full transition-opacity duration-300"
-            style={{ opacity: isLoading ? 0 : isSpotlightVisible ? 0.35 : 1 }}
+            style={{ opacity: isSpotlightVisible ? 0.35 : 1 }}
           >
             <div
               className="h-full w-full rounded-full dark:hidden"
@@ -1618,23 +1660,42 @@ export function HeroPearlGlassCenterpiece({
             />
           </div>
 
-          {/* WebGL Canvas Mount */}
+          {/* Zero-Delay Instant Poster (Apple.com Technique): visible on First Paint, fades out smoothly over 250ms once first WebGL frame paints */}
+          <div
+            aria-hidden={!isLoading}
+            className={`pointer-events-none absolute inset-0 transition-opacity duration-[250ms] ease-out ${
+              isLoading ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Image
+              src={BRAIN_POSTER_LIGHT_URL}
+              alt="Interactive 3D Liquid Glass Brain"
+              fill
+              priority
+              fetchPriority="high"
+              unoptimized
+              sizes="(max-width: 640px) 240px, (max-width: 1024px) 356px, 504px"
+              className="h-full w-full object-contain select-none dark:hidden"
+            />
+            <Image
+              src={BRAIN_POSTER_DARK_URL}
+              alt="Interactive 3D Liquid Glass Brain"
+              fill
+              priority
+              fetchPriority="high"
+              unoptimized
+              sizes="(max-width: 640px) 240px, (max-width: 1024px) 356px, 504px"
+              className="hidden h-full w-full object-contain select-none dark:block"
+            />
+          </div>
+
+          {/* WebGL Canvas Mount — crossfades in cleanly over 250ms the instant the first frame renders */}
           <div
             ref={stageRef}
-            className={`relative h-full w-full ${
-              isElevated ? "overflow-hidden rounded-full" : ""
-            }`}
+            className={`relative h-full w-full transition-opacity duration-[250ms] ease-out ${
+              isLoading ? "opacity-0" : "opacity-100"
+            } ${isElevated ? "overflow-hidden rounded-full" : ""}`}
           />
-
-          {/* Non-blocking loading spinner while brain.glb decodes */}
-          {isLoading && (
-            <div
-              aria-live="polite"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-            >
-              <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-400/25 border-t-sky-500" />
-            </div>
-          )}
         </div>
       </div>
 
