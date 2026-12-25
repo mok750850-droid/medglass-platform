@@ -295,8 +295,9 @@ function createSinglePassLiquidGlassMaterial(
     varying vec3 vWorldNormal;
     varying vec3 vWorldPos;
 
-    // Fast transcendental-free fiber sharpening (crisp delicate strands on mobile & desktop, zero pow() SFU stalls)
-    vec2 fastFiberPair(float sA, float sB) {
+    // Fast transcendental-free fiber sharpening (zero pow() SFU stalls).
+    // Dark Mode uses ~25% thinner core strokes and tighter halo so veins sit delicately inside obsidian glass.
+    vec2 fastFiberPair(float sA, float sB, float isDark) {
       float rA = max(1.0 - abs(sA), 0.0);
       float rB = max(1.0 - abs(sB), 0.0);
 
@@ -311,6 +312,12 @@ function createSinglePassLiquidGlassMaterial(
       float b8 = b4 * b4;
       float b16 = b8 * b8;
       float b36 = b16 * b16 * b4;
+
+      if (isDark > 0.5) {
+        float darkCore = max(a32 * a8 * a4, b36 * b8 * b4 * 0.80);
+        float darkHalo = max(a16 * a4, b16 * b8 * 0.72);
+        return vec2(darkCore, darkHalo);
+      }
 
       float core = max(a32, b36 * 0.86);
       float halo = max(a8 * a4, b16 * 0.80);
@@ -463,22 +470,26 @@ function createSinglePassLiquidGlassMaterial(
       // Physiology Violet (#8B5CF6)
       vec2 veinP = fastFiberPair(
         sin(vLocalPos.x * veinFreq + vLocalPos.y * (veinFreq * 0.86) + w1 + w2 * 0.90),
-        sin((vLocalPos.z - vLocalPos.x) * veinSecFreq + vLocalPos.y * (veinSecFreq * 0.74) + w1 * 0.82 - w2 * 0.88 + 1.15)
+        sin((vLocalPos.z - vLocalPos.x) * veinSecFreq + vLocalPos.y * (veinSecFreq * 0.74) + w1 * 0.82 - w2 * 0.88 + 1.15),
+        uIsDark
       );
       // Anatomy Crimson (#EF4444)
       vec2 veinA = fastFiberPair(
         sin(vLocalPos.z * (veinFreq * 0.98) - vLocalPos.y * (veinFreq * 0.83) + w1 * 1.05 - w2 + 0.95),
-        sin((vLocalPos.x + vLocalPos.y) * veinSecFreq - vLocalPos.z * (veinSecFreq * 0.72) - w1 * 0.78 + w2 * 1.08 + 2.45)
+        sin((vLocalPos.x + vLocalPos.y) * veinSecFreq - vLocalPos.z * (veinSecFreq * 0.72) - w1 * 0.78 + w2 * 1.08 + 2.45),
+        uIsDark
       );
       // Biochemistry Emerald (#10B981 / #059669)
       vec2 veinB = fastFiberPair(
         sin((vLocalPos.x - vLocalPos.z) * (veinFreq * 1.01) + vLocalPos.y * (veinFreq * 0.78) - w1 * 0.90 + w2 * 1.16 + 2.15),
-        sin(vLocalPos.y * (veinFreq * 1.03) + vLocalPos.z * (veinFreq * 0.81) + w1 * 0.78 + w2 * 0.82 + 3.75)
+        sin(vLocalPos.y * (veinFreq * 1.03) + vLocalPos.z * (veinFreq * 0.81) + w1 * 0.78 + w2 * 0.82 + 3.75),
+        uIsDark
       );
       // Histology Sky Blue (#0EA5E9)
       vec2 veinH = fastFiberPair(
         sin((vLocalPos.x + vLocalPos.z) * (veinFreq * 1.01) - vLocalPos.y * (veinFreq * 0.76) + w1 * 1.04 + w2 * 0.72 + 3.35),
-        sin(vLocalPos.x * (veinSecFreq * 0.97) - vLocalPos.y * (veinSecFreq * 0.92) - w1 * 1.02 - w2 * 0.78 + 4.65)
+        sin(vLocalPos.x * (veinSecFreq * 0.97) - vLocalPos.y * (veinSecFreq * 0.92) - w1 * 1.02 - w2 * 0.78 + 4.65),
+        uIsDark
       );
 
       // Gentle traveling synaptic pulses along each discipline's pathways
@@ -494,7 +505,7 @@ function createSinglePassLiquidGlassMaterial(
       float gateH = mix(1.0, 0.44 + 0.56 * smoothstep(0.14, 0.78, 0.5 + 0.5 * sin(-vLocalPos.x * 1.9 + vLocalPos.z * 1.8 - w2 * 0.9)), uIsDark);
 
       float regionFocus = mix(smoothstep(1.38, -0.35, vLocalPos.y) * 0.36 + 0.64, 1.0, uIsDark);
-      float foldFocus = (mix(0.38, 0.34, uIsDark) + mix(0.62, 0.66, uIsDark) * sulcusMask) * regionFocus;
+      float foldFocus = (mix(0.38, 0.22, uIsDark) + mix(0.62, 0.78, uIsDark) * sulcusMask) * regionFocus;
 
       float coreP = veinP.x * gateP * veinPulseP * foldFocus;
       float coreA = veinA.x * gateA * veinPulseA * foldFocus;
@@ -517,11 +528,11 @@ function createSinglePassLiquidGlassMaterial(
       float wSum = wSharp.x + wSharp.y + wSharp.z + wSharp.w + 0.0001;
       float biocDom = wSharp.z / wSum;
 
-      // Dark Mode: vivid linear luminous neon veins under ACESFilmic
-      vec3 dColPhys = vec3(0.420, 0.165, 1.380); // Physiology #8B5CF6
-      vec3 dColAnat = vec3(1.380, 0.095, 0.115); // Anatomy    #EF4444
-      vec3 dColBioc = vec3(0.020, 1.050, 0.480); // Biochem    #10B981
-      vec3 dColHist = vec3(0.032, 0.720, 1.380); // Histology  #0EA5E9
+      // Dark Mode: delicately embedded, refined-saturation 4-subject glass filaments (toned down ~38%)
+      vec3 dColPhys = vec3(0.340, 0.195, 0.960); // Physiology — refined amethyst violet
+      vec3 dColAnat = vec3(0.860, 0.165, 0.200); // Anatomy    — restrained ruby crimson
+      vec3 dColBioc = vec3(0.080, 0.650, 0.390); // Biochem    — soft embedded jade emerald
+      vec3 dColHist = vec3(0.100, 0.490, 0.920); // Histology  — refined sapphire sky blue
       vec3 darkVeinColor = (dColPhys * wSharp.x + dColAnat * wSharp.y + dColBioc * wSharp.z + dColHist * wSharp.w) / wSum;
       darkVeinColor = mix(darkVeinColor, uTintColor, uTintStrength * 0.26);
 
@@ -529,7 +540,7 @@ function createSinglePassLiquidGlassMaterial(
       float maxCore = max(max(coreP, coreA), max(coreB, coreH));
       float maxHalo = max(max(haloP, haloA), max(haloB, haloH));
 
-      darkGlass += darkVeinColor * (maxCore * 1.85 + maxHalo * 0.34);
+      darkGlass += darkVeinColor * (maxCore * 1.10 + maxHalo * 0.16);
 
       // Combine Light & Dark glass body before ACESFilmic tone mapping
       vec3 finalLinear = mix(lightGlass, darkGlass, uIsDark);
