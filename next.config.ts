@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/hdri/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/images/brain-poster-:theme.webp",
         headers: [
           {

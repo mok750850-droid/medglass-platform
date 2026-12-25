@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import {
   CheckCircle2,
@@ -26,6 +27,7 @@ import {
 } from "@/data/neural-spotlight";
 
 const BRAIN_MODEL_URL = "/models/brain.glb";
+const STUDIO_HDRI_URL = "/hdri/studio.hdr";
 const BRAIN_POSTER_LIGHT_URL = "/images/brain-poster-light.webp";
 const BRAIN_POSTER_DARK_URL = "/images/brain-poster-dark.webp";
 
@@ -1105,9 +1107,12 @@ export function HeroPearlGlassCenterpiece({
     let rafId: number | null = null;
     let isDark = document.documentElement.classList.contains("dark");
     let hasPaintedFirstBrainFrame = false;
+    let isModelReady = false;
+    let isLightEnvReady = false;
     let tapRecoil = 0;
     let brainGroup: THREE.Group | null = null;
     let brainMesh: THREE.Mesh | null = null;
+    let lightHdriTexture: THREE.DataTexture | null = null;
 
     // Shortest-path spherical camera straightening & subject rim tint targets
     let isStraighteningCamera = false;
@@ -1130,7 +1135,7 @@ export function HeroPearlGlassCenterpiece({
       const isMobile =
         window.innerWidth < 768 ||
         window.matchMedia("(pointer: coarse)").matches;
-      return Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+      return Math.min(window.devicePixelRatio || 1, isMobile ? 2 : 2.5);
     };
 
     const renderer = new THREE.WebGLRenderer({
@@ -1148,23 +1153,17 @@ export function HeroPearlGlassCenterpiece({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    // Lazy-init opposite theme's procedural PMREM only on first theme switch so startup
-    // only generates 1 PMREM cube (~2ms) with zero network HDRI waterfall!
-    let darkEnvRT: THREE.WebGLRenderTarget | null = isDark
-      ? createDarkModeStudioEnv(renderer)
-      : null;
-    let lightEnvRT: THREE.WebGLRenderTarget | null = isDark
-      ? null
-      : createLightModeStudioEnv(renderer);
+    const darkEnvRT = createDarkModeStudioEnv(renderer);
+    let lightFallbackEnvRT: THREE.WebGLRenderTarget | null = null;
 
-    const getEnvTexture = (dark: boolean): THREE.Texture => {
-      if (dark) {
-        if (!darkEnvRT) darkEnvRT = createDarkModeStudioEnv(renderer);
-        return darkEnvRT.texture;
-      }
-      if (!lightEnvRT) lightEnvRT = createLightModeStudioEnv(renderer);
-      return lightEnvRT.texture;
+    const getLightEnvTexture = (): THREE.Texture | null => {
+      if (lightHdriTexture) return lightHdriTexture;
+      if (lightFallbackEnvRT) return lightFallbackEnvRT.texture;
+      return null;
     };
+
+    const getEnvTexture = (dark: boolean): THREE.Texture | null =>
+      dark ? darkEnvRT.texture : getLightEnvTexture();
 
     scene.environment = getEnvTexture(isDark);
 
@@ -1347,6 +1346,46 @@ export function HeroPearlGlassCenterpiece({
     renderer.domElement.addEventListener("pointerdown", onPointerDown);
     renderer.domElement.addEventListener("pointerup", onPointerUp);
 
+    const maybeRevealFirstFrame = () => {
+      if (disposed || hasPaintedFirstBrainFrame || !isModelReady) return;
+      // In Light Mode, wait for the preloaded local studio.hdr so the very first
+      // revealed WebGL frame has 100% rich original studio glass reflections (zero flash).
+      if (!isDark && !isLightEnvReady) return;
+      controls.update();
+      renderer.render(scene, camera);
+      hasPaintedFirstBrainFrame = true;
+      setIsLoading(false);
+      startLoop();
+    };
+
+    const rgbeLoader = new RGBELoader();
+    rgbeLoader.load(
+      STUDIO_HDRI_URL,
+      (hdrTexture) => {
+        if (disposed) {
+          hdrTexture.dispose();
+          return;
+        }
+        hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
+        lightHdriTexture = hdrTexture;
+        isLightEnvReady = true;
+        if (!isDark) {
+          scene.environment = lightHdriTexture;
+        }
+        maybeRevealFirstFrame();
+      },
+      undefined,
+      () => {
+        if (disposed) return;
+        lightFallbackEnvRT = createLightModeStudioEnv(renderer);
+        isLightEnvReady = true;
+        if (!isDark) {
+          scene.environment = lightFallbackEnvRT.texture;
+        }
+        maybeRevealFirstFrame();
+      }
+    );
+
     const gltfLoader = new GLTFLoader();
     gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
@@ -1360,14 +1399,8 @@ export function HeroPearlGlassCenterpiece({
         brainMesh = built.mesh;
         floatGroup.scale.setScalar(1);
         floatGroup.add(built.group);
-
-        // Render first WebGL frame synchronously right now so the crossfade
-        // only begins once the live GPU buffer actually holds the sculpted brain
-        controls.update();
-        renderer.render(scene, camera);
-        hasPaintedFirstBrainFrame = true;
-        setIsLoading(false);
-        startLoop();
+        isModelReady = true;
+        maybeRevealFirstFrame();
       },
       undefined,
       () => {
@@ -1380,6 +1413,7 @@ export function HeroPearlGlassCenterpiece({
       if (nextDark !== isDark) {
         isDark = nextDark;
         syncThemeVisuals(isDark);
+        maybeRevealFirstFrame();
       }
     });
     themeObserver.observe(document.documentElement, {
@@ -1404,7 +1438,7 @@ export function HeroPearlGlassCenterpiece({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
 
-    const startLoop = () => {
+    function startLoop() {
       if (
         rafId === null &&
         (isVisible || focusPhaseRef.current !== "idle") &&
@@ -1414,7 +1448,7 @@ export function HeroPearlGlassCenterpiece({
         lastFrameTime = performance.now();
         rafId = requestAnimationFrame(animate);
       }
-    };
+    }
 
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
@@ -1551,8 +1585,9 @@ export function HeroPearlGlassCenterpiece({
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);
       controls.dispose();
-      darkEnvRT?.dispose();
-      lightEnvRT?.dispose();
+      darkEnvRT.dispose();
+      lightFallbackEnvRT?.dispose();
+      lightHdriTexture?.dispose();
 
       if (brainGroup) {
         brainGroup.traverse((obj) => {
