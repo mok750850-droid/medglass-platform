@@ -27,73 +27,9 @@ import {
 } from "@/data/neural-spotlight";
 
 const BRAIN_MODEL_URL = "/models/brain.glb";
-const BRAIN_MOBILE_MODEL_URL = "/models/brain-mobile.glb";
 const STUDIO_HDRI_URL = "/hdri/studio.hdr";
 const BRAIN_POSTER_LIGHT_URL = "/images/brain-poster-light.webp";
 const BRAIN_POSTER_DARK_URL = "/images/brain-poster-dark.webp";
-
-type PerformanceTier = "high" | "fast";
-
-const LOW_MID_MOBILE_GPU_REGEX =
-  /Adreno \(TM\) [345]\d\d|Adreno \(TM\) 6[0-4]\d|Adreno \(TM\) 70\d|Mali-G[3456]\d|Mali-G7[12]|Mali-T\d|PowerVR|IMG B|Vivante/i;
-
-function detectInitialPerformanceTier(
-  gl?: WebGLRenderingContext | WebGL2RenderingContext | null
-): PerformanceTier {
-  if (typeof window === "undefined" || typeof navigator === "undefined") {
-    return "high";
-  }
-
-  const ua = navigator.userAgent || "";
-  const isAndroid = /Android/i.test(ua);
-  const isMobileUa =
-    isAndroid ||
-    /iPhone|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-  const isCoarseSmallScreen =
-    (window.matchMedia?.("(pointer: coarse)").matches ?? false) &&
-    window.innerWidth < 768;
-  const isMobileDevice = isMobileUa || isCoarseSmallScreen;
-
-  // Desktop & flagship laptops always start in Full High-Fidelity Mode
-  // (the 1.2s live FPS monitor still auto-switches if < 35fps).
-  if (!isMobileDevice) {
-    return "high";
-  }
-
-  const cores = navigator.hardwareConcurrency ?? 8;
-  const deviceMemory = (navigator as Navigator & { deviceMemory?: number })
-    .deviceMemory;
-
-  // Low/mid mobile RAM or CPU check
-  if (deviceMemory !== undefined && deviceMemory <= 4) {
-    return "fast";
-  }
-  if (isAndroid && cores <= 6) {
-    return "fast";
-  }
-  if (!isAndroid && cores <= 4) {
-    return "fast";
-  }
-
-  // Known budget/mid-range mobile GPU check via unmasked WebGL renderer
-  if (gl) {
-    try {
-      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-      if (dbg) {
-        const rendererStr = String(
-          gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ""
-        );
-        if (LOW_MID_MOBILE_GPU_REGEX.test(rendererStr)) {
-          return "fast";
-        }
-      }
-    } catch {
-      // Ignore restricted WebGL debug extension environments
-    }
-  }
-
-  return "high";
-}
 
 // Iconic front-3/4 camera spherical angles (combined with orientedPivot.rotation.y = -0.33π)
 const SPOTLIGHT_CAM_THETA = 0.14;
@@ -853,230 +789,6 @@ function createLightModePearlCrystalMaterial(): {
   return { material, uniforms };
 }
 
-/**
- * Single-Pass Fast Glass Mode (Light) for low/mid-tier mobile GPUs:
- * Zero transmission pass (transmission: 0, thickness: 0), glossy translucent PBR
- * with clearcoat + Fresnel rim highlight, and lightweight analytic 4-color neural veins
- * (zero 3D value-noise lookups) for locked 60fps on budget Android GPUs.
- */
-function createFastLightGlassMaterial(
-  uniforms: LightBrainShaderUniforms
-): THREE.MeshPhysicalMaterial {
-  const material = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#EDF3FC"),
-    transmission: 0,
-    thickness: 0,
-    roughness: 0.12,
-    metalness: 0.15,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    transparent: true,
-    opacity: 0.84,
-    depthWrite: true,
-    envMapIntensity: 1.65,
-  });
-
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.uTime = uniforms.uTime;
-    shader.uniforms.uTintColor = uniforms.uTintColor;
-    shader.uniforms.uTintStrength = uniforms.uTintStrength;
-    shader.uniforms.uClickOrigin = uniforms.uClickOrigin;
-    shader.uniforms.uPulseProgress = uniforms.uPulseProgress;
-    shader.uniforms.uPulseAccent = uniforms.uPulseAccent;
-
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        "#include <common>",
-        `#include <common>
-        varying vec3 vFastLocalPos;
-        varying vec3 vFastWorldNormal;
-        varying vec3 vFastViewDir;`
-      )
-      .replace(
-        "#include <begin_vertex>",
-        `#include <begin_vertex>
-        vFastLocalPos = position;
-        vec4 fastWp = modelMatrix * vec4(transformed, 1.0);
-        vFastWorldNormal = normalize(mat3(modelMatrix) * objectNormal);
-        vFastViewDir = normalize(cameraPosition - fastWp.xyz);`
-      );
-
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "#include <common>",
-        `#include <common>
-        uniform float uTime;
-        uniform vec3 uTintColor;
-        uniform float uTintStrength;
-        uniform vec3 uClickOrigin;
-        uniform float uPulseProgress;
-        uniform vec3 uPulseAccent;
-        varying vec3 vFastLocalPos;
-        varying vec3 vFastWorldNormal;
-        varying vec3 vFastViewDir;`
-      )
-      .replace(
-        "#include <dithering_fragment>",
-        `#include <dithering_fragment>
-        // Zero-noise single-pass analytic 4-color neural veins (lightweight mobile ALU)
-        float fw = sin(vFastLocalPos.x * 2.1 + vFastLocalPos.z * 1.9) * 1.15
-                 + cos(vFastLocalPos.y * 2.3 - vFastLocalPos.x * 1.5) * 0.85;
-
-        float vP = pow(max(1.0 - abs(sin(vFastLocalPos.x * 4.6 + vFastLocalPos.y * 3.9 + fw)), 0.0), 26.0);
-        float vA = pow(max(1.0 - abs(sin(vFastLocalPos.z * 4.5 - vFastLocalPos.y * 3.7 - fw + 0.9)), 0.0), 28.0);
-        float vB = pow(max(1.0 - abs(sin((vFastLocalPos.x - vFastLocalPos.z) * 4.6 + vFastLocalPos.y * 3.6 + fw * 0.8 + 1.9)), 0.0), 28.0);
-        float vH = pow(max(1.0 - abs(sin((vFastLocalPos.x + vFastLocalPos.z) * 4.5 - vFastLocalPos.y * 3.5 - fw * 0.8 + 2.9)), 0.0), 26.0);
-
-        float pulse = 0.78 + 0.22 * sin(vFastLocalPos.x * 1.8 + vFastLocalPos.z * 1.8 - uTime * 1.0);
-        float mP = vP * 0.82 * pulse;
-        float mA = vA * 0.80 * pulse;
-        float mB = vB * 0.72 * pulse;
-        float mH = vH * 0.82 * pulse;
-
-        vec4 w = vec4(mP, mA, mB, mH);
-        vec4 ws = w * w;
-        float wSum = ws.x + ws.y + ws.z + ws.w + 0.0001;
-        vec3 veinCol = (
-          vec3(0.545, 0.361, 0.965) * ws.x +
-          vec3(0.937, 0.267, 0.267) * ws.y +
-          vec3(0.032, 0.635, 0.435) * ws.z +
-          vec3(0.055, 0.647, 0.914) * ws.w
-        ) / wSum;
-        veinCol = mix(veinCol, uTintColor, uTintStrength * 0.30);
-
-        float veinMask = clamp(max(max(mP, mA), max(mB, mH)), 0.0, 0.86);
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, veinCol, veinMask * 0.78);
-
-        // Glossy Fresnel rim highlight
-        float fresnel = pow(1.0 - abs(dot(normalize(vFastWorldNormal), normalize(vFastViewDir))), 2.5);
-        vec3 rimCol = mix(vec3(0.42, 0.76, 0.98), vec3(0.76, 0.64, 0.98), clamp(vFastLocalPos.y * 0.4 + 0.5, 0.0, 1.0));
-        rimCol = mix(rimCol, uTintColor, uTintStrength * 0.72);
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, rimCol, fresnel * 0.48);
-        gl_FragColor.rgb += rimCol * fresnel * 0.14;
-
-        if (uPulseProgress < 1.5) {
-          float apDist = length(vFastLocalPos - uClickOrigin);
-          float apRing = exp(-pow((apDist - uPulseProgress * 2.55) * 4.8, 2.0));
-          float apEnv = smoothstep(0.0, 0.06, uPulseProgress) * (1.0 - smoothstep(0.68, 1.42, uPulseProgress));
-          gl_FragColor.rgb += mix(uPulseAccent, vec3(1.0), 0.35) * apRing * apEnv * 0.55;
-        }`
-      );
-  };
-
-  material.customProgramCacheKey = () => "medglass-fast-light-glass-v1";
-  return material;
-}
-
-/**
- * Single-Pass Fast Glass Mode (Dark) for low/mid-tier mobile GPUs:
- * Smoked sapphire single-pass PBR glass (transmission: 0, thickness: 0, clearcoat: 1)
- * with lightweight analytic 4-color glowing neural veins and subtle Fresnel rim highlight.
- */
-function createFastDarkGlassMaterial(
-  uniforms: BrainShaderUniforms
-): THREE.MeshPhysicalMaterial {
-  const material = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color("#FFFFFF"),
-    transmission: 0,
-    thickness: 0,
-    roughness: 0.12,
-    metalness: 0.15,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    transparent: true,
-    opacity: 0.85,
-    depthWrite: true,
-    envMapIntensity: 1.55,
-  });
-
-  material.onBeforeCompile = (shader) => {
-    shader.uniforms.uTime = uniforms.uTime;
-    shader.uniforms.uTintColor = uniforms.uTintColor;
-    shader.uniforms.uTintStrength = uniforms.uTintStrength;
-    shader.uniforms.uClickOrigin = uniforms.uClickOrigin;
-    shader.uniforms.uPulseProgress = uniforms.uPulseProgress;
-    shader.uniforms.uPulseAccent = uniforms.uPulseAccent;
-
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        "#include <common>",
-        `#include <common>
-        varying vec3 vFastDarkPos;
-        varying vec3 vFastDarkNormal;
-        varying vec3 vFastDarkView;`
-      )
-      .replace(
-        "#include <begin_vertex>",
-        `#include <begin_vertex>
-        vFastDarkPos = position;
-        vec4 fastDWp = modelMatrix * vec4(transformed, 1.0);
-        vFastDarkNormal = normalize(mat3(modelMatrix) * objectNormal);
-        vFastDarkView = normalize(cameraPosition - fastDWp.xyz);`
-      );
-
-    shader.fragmentShader = shader.fragmentShader
-      .replace(
-        "#include <common>",
-        `#include <common>
-        uniform float uTime;
-        uniform vec3 uTintColor;
-        uniform float uTintStrength;
-        uniform vec3 uClickOrigin;
-        uniform float uPulseProgress;
-        uniform vec3 uPulseAccent;
-        varying vec3 vFastDarkPos;
-        varying vec3 vFastDarkNormal;
-        varying vec3 vFastDarkView;`
-      )
-      .replace(
-        "#include <color_fragment>",
-        `#include <color_fragment>
-        float gMix = clamp((vFastDarkPos.y * 0.6 + vFastDarkPos.x * 0.3 + 1.2) / 2.4, 0.0, 1.0);
-        diffuseColor.rgb *= mix(vec3(0.08, 0.14, 0.26), vec3(0.12, 0.19, 0.34), gMix);`
-      )
-      .replace(
-        "#include <emissivemap_fragment>",
-        `#include <emissivemap_fragment>
-        float fw = sin(vFastDarkPos.x * 2.0 + vFastDarkPos.z * 1.8) * 1.1
-                 + cos(vFastDarkPos.y * 2.2 - vFastDarkPos.x * 1.4) * 0.8;
-
-        float vP = pow(max(1.0 - abs(sin(vFastDarkPos.x * 4.4 + vFastDarkPos.y * 3.7 + fw)), 0.0), 30.0);
-        float vA = pow(max(1.0 - abs(sin(vFastDarkPos.z * 4.3 - vFastDarkPos.y * 3.6 - fw + 1.2)), 0.0), 32.0);
-        float vB = pow(max(1.0 - abs(sin((vFastDarkPos.x - vFastDarkPos.z) * 4.4 + vFastDarkPos.y * 3.4 + fw * 0.8 + 2.5)), 0.0), 30.0);
-        float vH = pow(max(1.0 - abs(sin((vFastDarkPos.x + vFastDarkPos.z) * 4.5 - vFastDarkPos.y * 3.3 - fw * 0.8 + 3.9)), 0.0), 30.0);
-
-        float pulse = 0.74 + 0.26 * sin(vFastDarkPos.x * 1.9 + vFastDarkPos.z * 1.7 - uTime * 0.95);
-        vec4 w = vec4(vP, vA, vB, vH) * pulse;
-        vec4 ws = w * w;
-        float wSum = ws.x + ws.y + ws.z + ws.w + 0.0001;
-        vec3 veinCol = (
-          vec3(0.34, 0.15, 1.06) * ws.x +
-          vec3(1.06, 0.08, 0.10) * ws.y +
-          vec3(0.02, 0.78, 0.35) * ws.z +
-          vec3(0.03, 0.56, 1.06) * ws.w
-        ) / wSum;
-        float maxVein = max(max(w.x, w.y), max(w.z, w.w));
-
-        float fresnel = pow(1.0 - max(dot(normalize(vFastDarkNormal), normalize(vFastDarkView)), 0.0), 2.7);
-        vec3 rimTone = mix(vec3(0.65, 0.55, 0.98), vec3(0.38, 0.65, 0.98), clamp((vFastDarkPos.y + 1.1) / 2.2, 0.0, 1.0));
-        rimTone = mix(rimTone, uTintColor, uTintStrength * 0.8);
-
-        vec3 apGlow = vec3(0.0);
-        if (uPulseProgress < 1.5) {
-          float apDist = length(vFastDarkPos - uClickOrigin);
-          float apRing = exp(-pow((apDist - uPulseProgress * 2.55) * 4.8, 2.0));
-          float apEnv = smoothstep(0.0, 0.06, uPulseProgress) * (1.0 - smoothstep(0.68, 1.42, uPulseProgress));
-          apGlow = mix(uPulseAccent, vec3(1.0), 0.42) * apRing * apEnv * 1.15;
-        }
-
-        totalEmissiveRadiance += rimTone * fresnel * (0.56 + uTintStrength * 0.22) + veinCol * maxVein * 1.18 + apGlow;`
-      );
-  };
-
-  material.customProgramCacheKey = () => "medglass-fast-dark-glass-v1";
-  return material;
-}
-
 function buildSculptedBrainFromGltf(
   root: THREE.Object3D,
   material: THREE.Material
@@ -1420,12 +1132,6 @@ export function HeroPearlGlassCenterpiece({
     let brainGroup: THREE.Group | null = null;
     let brainMesh: THREE.Mesh | null = null;
     let lightHdriTexture: THREE.DataTexture | null = null;
-    let mobileMeshSwapStarted = false;
-
-    // Lightweight 1.2s live FPS monitor (auto-downshifts high -> fast if < 35fps)
-    let fpsMonitorDone = false;
-    let fpsFrameCount = 0;
-    let fpsAccumMs = 0;
 
     // Shortest-path spherical camera straightening & subject rim tint targets
     let isStraighteningCamera = false;
@@ -1444,29 +1150,18 @@ export function HeroPearlGlassCenterpiece({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const getTargetDpr = () => {
+      const isMobile =
+        window.innerWidth < 768 ||
+        window.matchMedia("(pointer: coarse)").matches;
+      return Math.min(window.devicePixelRatio || 1, isMobile ? 2 : 2.5);
+    };
+
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: true,
       powerPreference: "high-performance",
     });
-
-    // Adaptive GPU/hardware tier: low/mid mobile starts in Single-Pass Fast Glass Mode;
-    // Desktop & flagship devices start in Full High-Fidelity Mode (protected by 1.2s FPS monitor).
-    let performanceTier: PerformanceTier = detectInitialPerformanceTier(
-      renderer.getContext()
-    );
-
-    const getTargetDpr = () => {
-      const rawDpr = window.devicePixelRatio || 1;
-      if (performanceTier === "fast") {
-        return Math.min(rawDpr, 1.25);
-      }
-      const isMobile =
-        window.innerWidth < 768 ||
-        window.matchMedia("(pointer: coarse)").matches;
-      return Math.min(rawDpr, isMobile ? 2 : 2.5);
-    };
-
     renderer.setPixelRatio(getTargetDpr());
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1478,20 +1173,12 @@ export function HeroPearlGlassCenterpiece({
 
     const scene = new THREE.Scene();
     const darkEnvRT = createDarkModeStudioEnv(renderer);
-    let lightFallbackEnvRT: THREE.WebGLRenderTarget | null =
-      performanceTier === "fast" ? createLightModeStudioEnv(renderer) : null;
-    if (performanceTier === "fast") {
-      isLightEnvReady = true;
-    }
+    let lightFallbackEnvRT: THREE.WebGLRenderTarget | null = null;
 
     const getLightEnvTexture = (): THREE.Texture | null => {
-      if (performanceTier === "high" && lightHdriTexture) {
-        return lightHdriTexture;
-      }
-      if (!lightFallbackEnvRT) {
-        lightFallbackEnvRT = createLightModeStudioEnv(renderer);
-      }
-      return lightFallbackEnvRT.texture;
+      if (lightHdriTexture) return lightHdriTexture;
+      if (lightFallbackEnvRT) return lightFallbackEnvRT.texture;
+      return null;
     };
 
     const getEnvTexture = (dark: boolean): THREE.Texture | null =>
@@ -1538,26 +1225,6 @@ export function HeroPearlGlassCenterpiece({
       createLightModePearlCrystalMaterial();
     const { material: darkBrainMaterial, uniforms: darkBrainUniforms } =
       createDarkModeBrainMaterial();
-
-    // Lazily instantiated Single-Pass Fast Glass materials (share uniforms for seamless live tier switch)
-    let fastLightMaterial: THREE.MeshPhysicalMaterial | null = null;
-    let fastDarkMaterial: THREE.MeshPhysicalMaterial | null = null;
-
-    const getActiveMaterial = (dark: boolean): THREE.MeshPhysicalMaterial => {
-      if (performanceTier === "fast") {
-        if (dark) {
-          if (!fastDarkMaterial) {
-            fastDarkMaterial = createFastDarkGlassMaterial(darkBrainUniforms);
-          }
-          return fastDarkMaterial;
-        }
-        if (!fastLightMaterial) {
-          fastLightMaterial = createFastLightGlassMaterial(lightPearlUniforms);
-        }
-        return fastLightMaterial;
-      }
-      return dark ? darkBrainMaterial : lightPearlMaterial;
-    };
 
     const floatGroup = new THREE.Group();
     scene.add(floatGroup);
@@ -1606,7 +1273,6 @@ export function HeroPearlGlassCenterpiece({
         controls.autoRotate = false;
         isStraighteningCamera = true;
         firePulseWave(originLocal ?? defaultPulseOrigin, accent.accentHex);
-        startLoop();
       },
       pulseForPearl: (
         pearl: NeuralSpotlightPearl,
@@ -1645,7 +1311,7 @@ export function HeroPearlGlassCenterpiece({
       }
 
       if (brainMesh) {
-        brainMesh.material = getActiveMaterial(dark);
+        brainMesh.material = dark ? darkBrainMaterial : lightPearlMaterial;
       }
     };
 
@@ -1712,48 +1378,41 @@ export function HeroPearlGlassCenterpiece({
     };
 
     const rgbeLoader = new RGBELoader();
-    if (performanceTier === "high") {
-      rgbeLoader.load(
-        STUDIO_HDRI_URL,
-        (hdrTexture) => {
-          if (disposed) {
-            hdrTexture.dispose();
-            return;
-          }
-          hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
-          lightHdriTexture = hdrTexture;
-          isLightEnvReady = true;
-          if (!isDark && performanceTier === "high") {
-            scene.environment = lightHdriTexture;
-          }
-          maybeRevealFirstFrame();
-        },
-        undefined,
-        () => {
-          if (disposed) return;
-          if (!lightFallbackEnvRT) {
-            lightFallbackEnvRT = createLightModeStudioEnv(renderer);
-          }
-          isLightEnvReady = true;
-          if (!isDark) {
-            scene.environment = lightFallbackEnvRT.texture;
-          }
-          maybeRevealFirstFrame();
+    rgbeLoader.load(
+      STUDIO_HDRI_URL,
+      (hdrTexture) => {
+        if (disposed) {
+          hdrTexture.dispose();
+          return;
         }
-      );
-    }
+        hdrTexture.mapping = THREE.EquirectangularReflectionMapping;
+        lightHdriTexture = hdrTexture;
+        isLightEnvReady = true;
+        if (!isDark) {
+          scene.environment = lightHdriTexture;
+        }
+        maybeRevealFirstFrame();
+      },
+      undefined,
+      () => {
+        if (disposed) return;
+        lightFallbackEnvRT = createLightModeStudioEnv(renderer);
+        isLightEnvReady = true;
+        if (!isDark) {
+          scene.environment = lightFallbackEnvRT.texture;
+        }
+        maybeRevealFirstFrame();
+      }
+    );
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.setMeshoptDecoder(MeshoptDecoder);
 
-    const initialModelUrl =
-      performanceTier === "fast" ? BRAIN_MOBILE_MODEL_URL : BRAIN_MODEL_URL;
-
     gltfLoader.load(
-      initialModelUrl,
+      BRAIN_MODEL_URL,
       (gltf) => {
         if (disposed) return;
-        const activeMaterial = getActiveMaterial(isDark);
+        const activeMaterial = isDark ? darkBrainMaterial : lightPearlMaterial;
         const built = buildSculptedBrainFromGltf(gltf.scene, activeMaterial);
         brainGroup = built.group;
         brainMesh = built.mesh;
@@ -1768,48 +1427,6 @@ export function HeroPearlGlassCenterpiece({
       }
     );
 
-    const downgradeToFastGlassMode = () => {
-      if (disposed || performanceTier === "fast") return;
-      performanceTier = "fast";
-      fpsMonitorDone = true;
-
-      // Immediately cap DPR to 1.25 and swap to Single-Pass Fast Glass shader
-      renderer.setPixelRatio(getTargetDpr());
-      if (focusPhaseRef.current === "idle") {
-        resize();
-      }
-      if (!isDark) {
-        scene.environment = getLightEnvTexture();
-      }
-      if (brainMesh) {
-        brainMesh.material = getActiveMaterial(isDark);
-      }
-
-      // Hot-swap geometry in-place to the lightweight 56k-tri mobile mesh for locked 60fps
-      if (!mobileMeshSwapStarted && brainMesh) {
-        mobileMeshSwapStarted = true;
-        gltfLoader.load(
-          BRAIN_MOBILE_MODEL_URL,
-          (gltf) => {
-            if (disposed || !brainMesh) return;
-            const built = buildSculptedBrainFromGltf(
-              gltf.scene,
-              getActiveMaterial(isDark)
-            );
-            if (built.mesh?.geometry) {
-              const oldGeom = brainMesh.geometry;
-              brainMesh.geometry = built.mesh.geometry;
-              oldGeom?.dispose();
-            }
-          },
-          undefined,
-          () => {
-            // Fast shader + 1.25 DPR already active even if swap fails
-          }
-        );
-      }
-    };
-
     const themeObserver = new MutationObserver(() => {
       const nextDark = document.documentElement.classList.contains("dark");
       if (nextDark !== isDark) {
@@ -1823,29 +1440,22 @@ export function HeroPearlGlassCenterpiece({
       attributeFilter: ["class"],
     });
 
-    function resize() {
+    const resize = () => {
       if (disposed) return;
       // Avoid resizing the WebGL backing buffer while GPU-transform FLIP is active
       if (focusPhaseRef.current !== "idle") return;
-      const rect = container!.getBoundingClientRect();
+      const rect = container.getBoundingClientRect();
       const stageWidth = Math.max(200, Math.floor(rect.width));
       const stageHeight = Math.max(200, Math.floor(rect.height));
       camera.aspect = stageWidth / stageHeight;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(getTargetDpr());
       renderer.setSize(stageWidth, stageHeight, false);
-    }
+    };
     resize();
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-
-    function stopLoop() {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    }
 
     function startLoop() {
       if (
@@ -1859,28 +1469,17 @@ export function HeroPearlGlassCenterpiece({
       }
     }
 
-    // Completely pause WebGL animation/rendering whenever scrolled offscreen,
-    // freeing 100% of mobile GPU while browsing the rest of the page.
-    const observedHeroEl = placeholderRef.current ?? container;
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible) {
-          startLoop();
-        } else if (focusPhaseRef.current === "idle") {
-          stopLoop();
-        }
+        if (isVisible) startLoop();
       },
       { threshold: 0.01 }
     );
-    intersectionObserver.observe(observedHeroEl);
+    intersectionObserver.observe(container);
 
     const onVisibilityChange = () => {
-      if (document.hidden) {
-        stopLoop();
-      } else {
-        startLoop();
-      }
+      if (!document.hidden) startLoop();
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
 
@@ -1901,29 +1500,9 @@ export function HeroPearlGlassCenterpiece({
         return;
       }
 
-      const rawDtMs = now - lastFrameTime;
-      const dt = Math.min(rawDtMs * 0.001, 0.05);
+      const dt = Math.min((now - lastFrameTime) * 0.001, 0.05);
       lastFrameTime = now;
       const t = (now - startTime) * 0.001;
-
-      // Lightweight 1.2s live FPS monitor: auto-switches to Fast Glass Mode if FPS < 35fps
-      if (
-        performanceTier === "high" &&
-        !fpsMonitorDone &&
-        hasPaintedFirstBrainFrame &&
-        rawDtMs > 0 &&
-        rawDtMs < 250
-      ) {
-        fpsFrameCount += 1;
-        fpsAccumMs += rawDtMs;
-        if (fpsAccumMs >= 1200) {
-          fpsMonitorDone = true;
-          const avgFps = (fpsFrameCount * 1000) / fpsAccumMs;
-          if (avgFps < 35) {
-            downgradeToFastGlassMode();
-          }
-        }
-      }
 
       lightPearlUniforms.uTime.value = t;
       darkBrainUniforms.uTime.value = t;
@@ -2038,8 +1617,6 @@ export function HeroPearlGlassCenterpiece({
       }
       lightPearlMaterial.dispose();
       darkBrainMaterial.dispose();
-      fastLightMaterial?.dispose();
-      fastDarkMaterial?.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
