@@ -122,7 +122,7 @@ export function HomeView({
   return (
     <>
       {/* ==================== 1. FULL-VIEWPORT (100svh) SCULPTED PEARL-GLASS 3D HERO ==================== */}
-      <section className="relative -mt-24 flex min-h-[100svh] flex-col justify-between pt-[68px] pb-3.5 sm:pt-22 sm:pb-7 lg:pt-24 lg:pb-8">
+      <section className="relative -mt-24 flex min-h-[100svh] flex-col justify-between pt-[74px] pb-3.5 sm:pt-22 sm:pb-7 lg:pt-24 lg:pb-8">
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-2.5 sm:gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Interactive 3D Sculpted Frosted Pearl-Glass Medical Centerpiece */}
