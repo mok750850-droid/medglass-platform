@@ -793,6 +793,8 @@ function buildSculptedBrainFromGltf(
   root: THREE.Object3D,
   material: THREE.Material
 ): { group: THREE.Group; mesh: THREE.Mesh | null } {
+  root.updateMatrixWorld(true);
+
   let sourceMesh: THREE.Mesh | null = null;
   root.traverse((obj) => {
     if (!sourceMesh && obj instanceof THREE.Mesh && obj.geometry) {
@@ -803,16 +805,33 @@ function buildSculptedBrainFromGltf(
   const wrapper = new THREE.Group();
   if (!sourceMesh) return { group: wrapper, mesh: null };
 
-  // Pre-baked Meshopt brain.glb is already a single merged, centered, radius-1.48
-  // indexed mesh with smooth normals — attach directly with zero main-thread cloning!
   const foundMesh = sourceMesh as THREE.Mesh;
   const geom = foundMesh.geometry;
+
+  // KHR_mesh_quantization stores normalized Int16 positions in [-1, 1] and places
+  // the 1.398x world scale on the glTF node. Materialize Float32 world-space
+  // positions once (~2ms) so the mesh renders at its full commanding radius-1.48
+  // scale and shaders receive exact [-1.48, 1.48] coordinates with zero clamping.
+  const posAttr = geom.getAttribute("position");
+  if (posAttr) {
+    const count = posAttr.count;
+    const f32 = new Float32Array(count * 3);
+    const mat = foundMesh.matrixWorld;
+    const v = new THREE.Vector3();
+    for (let i = 0; i < count; i++) {
+      v.fromBufferAttribute(posAttr, i).applyMatrix4(mat);
+      f32[i * 3] = v.x;
+      f32[i * 3 + 1] = v.y;
+      f32[i * 3 + 2] = v.z;
+    }
+    geom.setAttribute("position", new THREE.BufferAttribute(f32, 3));
+  }
+
   if (!geom.getAttribute("normal")) {
     geom.computeVertexNormals();
   }
-  if (!geom.boundingSphere) {
-    geom.computeBoundingSphere();
-  }
+  geom.computeBoundingBox();
+  geom.computeBoundingSphere();
 
   // Dispose unused default GLB material before swapping to our custom glass shader material
   if (Array.isArray(foundMesh.material)) {
@@ -841,12 +860,12 @@ function computeSpotlightGeometry(
   const isMobile = vw < 640;
 
   const spotlightSize = isMobile
-    ? Math.min(162, Math.max(120, Math.round(vh * 0.205)))
-    : Math.min(224, Math.max(168, Math.round(vh * 0.255)));
+    ? Math.min(194, Math.max(148, Math.round(vh * 0.235)))
+    : Math.min(268, Math.max(204, Math.round(vh * 0.3)));
 
   const spotlightTop = isMobile
-    ? Math.max(10, Math.round(vh * 0.014))
-    : Math.max(16, Math.min(36, Math.round((vh - spotlightSize - 496) * 0.45)));
+    ? Math.max(8, Math.round(vh * 0.012))
+    : Math.max(12, Math.min(26, Math.round((vh - spotlightSize - 500) * 0.38)));
 
   const heroCenterX = rect.left + rect.width / 2;
   const heroCenterY = rect.top + rect.height / 2;
@@ -1168,7 +1187,7 @@ export function HeroPearlGlassCenterpiece({
     scene.environment = getEnvTexture(isDark);
 
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-    camera.position.set(0, 0.04, 5.2);
+    camera.position.set(0, 0.04, 5.1);
     const orbitRadius = camera.position.length();
 
     const hemiLight = new THREE.HemisphereLight(
@@ -1631,8 +1650,8 @@ export function HeroPearlGlassCenterpiece({
       : undefined;
 
   const cardTopOffset = spotlightGeo
-    ? spotlightGeo.spotlightTop + spotlightGeo.spotlightSize + 8
-    : 220;
+    ? spotlightGeo.spotlightTop + spotlightGeo.spotlightSize + 4
+    : 256;
 
   return (
     <div
@@ -1647,11 +1666,7 @@ export function HeroPearlGlassCenterpiece({
         {/* Live 3D Brain Stage — stays in Hero flow when idle, GPU-elevates above spotlight backdrop when focused */}
         <div
           style={elevatedWrapperStyle}
-          className={
-            isElevated
-              ? "rounded-full select-none"
-              : "relative h-full w-full select-none"
-          }
+          className="relative h-full w-full select-none"
         >
           {/* Dynamic subtle CSS radial-gradient aura behind canvas */}
           <div
@@ -1729,7 +1744,7 @@ export function HeroPearlGlassCenterpiece({
             ref={stageRef}
             className={`relative h-full w-full transition-opacity duration-[250ms] ease-out ${
               isLoading ? "opacity-0" : "opacity-100"
-            } ${isElevated ? "overflow-hidden rounded-full" : ""}`}
+            }`}
           />
         </div>
       </div>
