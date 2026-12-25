@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -10,18 +10,21 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
-  ArrowRight,
+  CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Rotate3d,
+  RotateCcw,
   Sparkles,
   X,
+  XCircle,
   Zap,
 } from "lucide-react";
 import {
-  LECTURES as STATIC_LECTURES,
-  SUBJECT_LIST as STATIC_SUBJECT_LIST,
-} from "@/data/curriculum";
-import type { Lecture, SubjectId, SubjectMeta } from "@/types/curriculum";
+  NEURAL_SPOTLIGHT_PEARLS,
+  SUBJECT_ACCENTS,
+  type NeuralSpotlightPearl,
+} from "@/data/neural-spotlight";
 
 const BRAIN_MODEL_URL = "/models/brain.glb";
 const STUDIO_HDRI_URL = "/hdri/studio.hdr";
@@ -31,167 +34,10 @@ const STUDIO_HDRI_URL = "/hdri/studio.hdr";
 const NON_CORTICAL_REGEX =
   /artery|sinus|tentorium|falx|choroid|vertebral|carotid|vein|spinal|branch|nerve|tract|fasciculus|radiation|lemniscus|peduncle/i;
 
-interface HotspotSpec {
-  id: SubjectId;
-  label: string;
-  regionLabel: string;
-  accentHex: string;
-  lightAccentHex: string;
-  accentRgb: string;
-  lightAccentRgb: string;
-  /** Outward cortical direction vector in brainGroup space */
-  direction: [number, number, number];
-}
-
-const HOTSPOT_SPECS: HotspotSpec[] = [
-  {
-    id: "physiology",
-    label: "Physiology",
-    regionLabel: "Frontal Cortex",
-    accentHex: "#A78BFA",
-    lightAccentHex: "#7C3AED",
-    accentRgb: "167, 139, 250",
-    lightAccentRgb: "124, 58, 237",
-    direction: [-0.36, 0.62, 0.69],
-  },
-  {
-    id: "anatomy",
-    label: "Anatomy",
-    regionLabel: "Temporal Lobe",
-    accentHex: "#FF4D6D",
-    lightAccentHex: "#E11D48",
-    accentRgb: "255, 77, 109",
-    lightAccentRgb: "225, 29, 72",
-    direction: [-0.79, -0.18, 0.59],
-  },
-  {
-    id: "biochemistry",
-    label: "Biochemistry",
-    regionLabel: "Parietal Ridge",
-    accentHex: "#10B981",
-    lightAccentHex: "#059669",
-    accentRgb: "16, 185, 129",
-    lightAccentRgb: "5, 150, 105",
-    direction: [0.77, 0.22, 0.6],
-  },
-  {
-    id: "histology",
-    label: "Histology",
-    regionLabel: "Occipital Pole",
-    accentHex: "#38BDF8",
-    lightAccentHex: "#0284C7",
-    accentRgb: "56, 189, 248",
-    lightAccentRgb: "2, 132, 199",
-    direction: [0.34, 0.46, -0.82],
-  },
-];
-
-const HOTSPOT_BY_ID: Record<SubjectId, HotspotSpec> = {
-  physiology: HOTSPOT_SPECS[0],
-  anatomy: HOTSPOT_SPECS[1],
-  biochemistry: HOTSPOT_SPECS[2],
-  histology: HOTSPOT_SPECS[3],
-};
-
-interface FlashFact {
-  id: string;
-  subjectId: SubjectId;
-  subjectName: string;
-  title: string;
-  fact: string;
-}
-
-/**
- * 12 Authentic Module 103 High-Yield Pearls (3 per subject),
- * interleaved round-robin across Physiology, Anatomy, Biochemistry, and Histology
- * so every tap on the 3D brain surfaces a fresh discipline pearl.
- */
-const MODULE_103_FLASH_FACTS: FlashFact[] = [
-  {
-    id: "ff-phys-1",
-    subjectId: "physiology",
-    subjectName: "Physiology",
-    title: "5% Dextrose Trap",
-    fact: "D5W is iso-osmotic in the IV bag (~278 mOsm/L), but functionally hypotonic after glucose uptake & metabolism — leaving free water that swells cells.",
-  },
-  {
-    id: "ff-anat-1",
-    subjectId: "anatomy",
-    subjectName: "Anatomy",
-    title: "Femoral Nerve Exception",
-    fact: "The femoral nerve lies strictly outside the femoral sheath (lateral to the femoral artery) — only the artery, vein, and femoral canal sit inside.",
-  },
-  {
-    id: "ff-bioc-1",
-    subjectId: "biochemistry",
-    subjectName: "Biochemistry",
-    title: "ATP ΔG Coupling",
-    fact: "Endergonic reactions (+ΔG) proceed in vivo by coupling to exergonic ATP hydrolysis (ΔG°′ ≈ −7.3 kcal/mol) via shared high-energy intermediates.",
-  },
-  {
-    id: "ff-hist-1",
-    subjectId: "histology",
-    subjectName: "Histology",
-    title: "Hyaline Cartilage Matrix",
-    fact: "Built on Type II collagen & aggrecan, cartilage is completely avascular and aneural — nourished strictly by diffusion from perichondrium or synovial fluid.",
-  },
-  {
-    id: "ff-phys-2",
-    subjectId: "physiology",
-    subjectName: "Physiology",
-    title: "Na⁺/K⁺-ATPase Stoichiometry",
-    fact: "Electrogenic primary active pump exporting 3 Na⁺ out and importing 2 K⁺ in per ATP hydrolyzed — vital for cell volume and resting membrane potential.",
-  },
-  {
-    id: "ff-anat-2",
-    subjectId: "anatomy",
-    subjectName: "Anatomy",
-    title: "Saphenous Opening",
-    fact: "Lies ~4 cm inferolateral to the pubic tubercle, covered by cribriform fascia and transmitting the great saphenous vein to join the femoral vein.",
-  },
-  {
-    id: "ff-bioc-2",
-    subjectId: "biochemistry",
-    subjectName: "Biochemistry",
-    title: "PFK-1 Rate-Limiting Step",
-    fact: "PFK-1 is the committed enzyme of glycolysis; fructose-2,6-bisphosphate is its most potent allosteric activator, overriding inhibitory ATP levels.",
-  },
-  {
-    id: "ff-hist-2",
-    subjectId: "histology",
-    subjectName: "Histology",
-    title: "No-Perichondrium Rule",
-    fact: "Two classic exam exceptions lack perichondrium entirely: fibrocartilage (dense Type I collagen bundles) and articular hyaline cartilage of synovial joints.",
-  },
-  {
-    id: "ff-phys-3",
-    subjectId: "physiology",
-    subjectName: "Physiology",
-    title: "Hydrated Na⁺ vs. K⁺ Trap",
-    fact: "Unhydrated Na⁺ is smaller than K⁺, yet its higher charge density attracts a thicker hydration shell — giving hydrated Na⁺ a larger effective diameter.",
-  },
-  {
-    id: "ff-anat-3",
-    subjectId: "anatomy",
-    subjectName: "Anatomy",
-    title: "Iliotibial (IT) Tract",
-    fact: "Lateral thickening of fascia lata receiving tensor fasciae latae and the superficial ¾ of gluteus maximus, inserting onto Gerdy's tubercle of the tibia.",
-  },
-  {
-    id: "ff-bioc-3",
-    subjectId: "biochemistry",
-    subjectName: "Biochemistry",
-    title: "NADH vs. NADPH Roles",
-    fact: "Catabolism is oxidative and yields NADH/FADH₂ for ETC ATP synthesis; anabolism is reductive and consumes NADPH for biosynthesis & glutathione defense.",
-  },
-  {
-    id: "ff-hist-3",
-    subjectId: "histology",
-    subjectName: "Histology",
-    title: "Osteoclasts & Volkmann Canals",
-    fact: "Multinucleated monocyte-lineage osteoclasts resorb bone in Howship's lacunae; Volkmann's canals pierce transversely without concentric lamellae.",
-  },
-];
+// Iconic front-3/4 camera spherical angles (combined with orientedPivot.rotation.y = -0.33π)
+const SPOTLIGHT_CAM_THETA = 0.14;
+const SPOTLIGHT_CAM_PHI = Math.PI * 0.475;
+const FLIP_CLOSE_DURATION_MS = 430;
 
 interface BrainShaderUniforms {
   uTime: { value: number };
@@ -220,39 +66,33 @@ interface LightBrainShaderUniforms {
   uPulseAccent: { value: THREE.Color };
 }
 
-/**
- * Generates a lightweight 64x64 procedural radial glow texture for the 4 hotspot halo sprites.
- * Zero network fetches, zero post-processing overhead.
- */
-function createGlowSpriteTexture(): THREE.CanvasTexture {
-  const size = 64;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    const grad = ctx.createRadialGradient(
-      size / 2,
-      size / 2,
-      0,
-      size / 2,
-      size / 2,
-      size / 2
-    );
-    grad.addColorStop(0, "rgba(255, 255, 255, 1.0)");
-    grad.addColorStop(0.28, "rgba(255, 255, 255, 0.65)");
-    grad.addColorStop(0.62, "rgba(255, 255, 255, 0.16)");
-    grad.addColorStop(1, "rgba(255, 255, 255, 0.0)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
-  return tex;
+interface SpotlightGeometry {
+  heroLeft: number;
+  heroTop: number;
+  heroSize: number;
+  dx: number;
+  dy: number;
+  scale: number;
+  spotlightSize: number;
+  spotlightTop: number;
+}
+
+type FocusPhase = "idle" | "open" | "closing";
+
+interface BrainApiHandle {
+  enterSpotlight: (
+    pearl: NeuralSpotlightPearl,
+    originLocal?: THREE.Vector3
+  ) => void;
+  pulseForPearl: (
+    pearl: NeuralSpotlightPearl,
+    originLocal?: THREE.Vector3
+  ) => void;
+  exitSpotlight: () => void;
 }
 
 /**
- * Dark Mode Brain Material — Preserves original smoked sapphire-glass (#142442 -> #1E2E54)
+ * Dark Mode Brain Material — Preserves smoked sapphire-glass (#142442 -> #1E2E54)
  * with soft #60A5FA / #A78BFA rim glow and slow neural shimmer, plus GPU-light
  * subject rim tinting and click-triggered Action Potential surface wave.
  */
@@ -682,7 +522,9 @@ function createLightModePearlCrystalMaterial(): {
   return { material, uniforms };
 }
 
-function prepareCleanWorldGeometry(mesh: THREE.Mesh): THREE.BufferGeometry | null {
+function prepareCleanWorldGeometry(
+  mesh: THREE.Mesh
+): THREE.BufferGeometry | null {
   const src = mesh.geometry;
   if (!src || !src.getAttribute("position")) return null;
 
@@ -780,120 +622,272 @@ function buildSculptedBrainFromGltf(
   return { group: wrapper, mesh: brainMesh };
 }
 
-interface HotspotSceneHandle {
-  spec: HotspotSpec;
-  anchor: THREE.Object3D;
-  coreMesh: THREE.Mesh;
-  haloSprite: THREE.Sprite;
-  localBrainOrigin: THREE.Vector3;
-}
+function computeSpotlightGeometry(
+  placeholderEl: HTMLDivElement
+): SpotlightGeometry {
+  const rect = placeholderEl.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const isMobile = vw < 640;
 
-interface BrainApiHandle {
-  focusSubject: (subjectId: SubjectId) => void;
-  clearFocus: () => void;
-  triggerPulseForFact: (fact: FlashFact, originLocal?: THREE.Vector3) => void;
+  const spotlightSize = isMobile
+    ? Math.min(162, Math.max(120, Math.round(vh * 0.205)))
+    : Math.min(224, Math.max(168, Math.round(vh * 0.255)));
+
+  const spotlightTop = isMobile
+    ? Math.max(10, Math.round(vh * 0.014))
+    : Math.max(16, Math.min(36, Math.round((vh - spotlightSize - 496) * 0.45)));
+
+  const heroCenterX = rect.left + rect.width / 2;
+  const heroCenterY = rect.top + rect.height / 2;
+  const targetCenterX = vw / 2;
+  const targetCenterY = spotlightTop + spotlightSize / 2;
+
+  return {
+    heroLeft: rect.left,
+    heroTop: rect.top,
+    heroSize: rect.width,
+    dx: targetCenterX - heroCenterX,
+    dy: targetCenterY - heroCenterY,
+    scale: spotlightSize / Math.max(1, rect.width),
+    spotlightSize,
+    spotlightTop,
+  };
 }
 
 interface HeroPearlGlassCenterpieceProps {
   className?: string;
-  subjects?: SubjectMeta[];
-  lectures?: Lecture[];
 }
 
 /**
- * Interactive 3D Sculpted Glass Brain Centerpiece:
- * 1) 4 Glowing Subject Hotspots attached directly to the cortical surface
- *    (Physiology purple, Anatomy crimson, Biochemistry emerald, Histology sky-blue).
- *    Clicking smoothly rotates/eases the brain toward that node, shifts rim/ambient tint,
- *    and opens a compact Liquid Glass preview card linking to /module-103/[subject].
- * 2) Clicking/tapping the brain surface (without dragging) fires a GPU-light luminous
- *    Action Potential neural pulse wave across the shader and cycles 12 authentic Module 103
- *    High-Yield Flash Facts in a compact Liquid Glass pill below the brain.
+ * Clean, Unobstructed 3D Sculpted Glass Brain with "Neural Spotlight" Focus Mode:
+ * - Zero floating hotspot dots — pure sculptural glass brain with 360° drag-to-rotate.
+ * - Tapping/clicking directly on the 3D brain (ignoring drags) smoothly elevates & centers
+ *   the live WebGL brain via GPU-composited FLIP transforms above a full-screen 18px frosted
+ *   blurred backdrop, auto-straightens the brain to an iconic front-3/4 angle with a luminous
+ *   neural pulse ripple, and reveals a Liquid Glass Spotlight Card with 12 Module 103
+ *   High-Yield Pearls paired with tricky 2nd-order Clinical Twist MCQs.
  */
 export function HeroPearlGlassCenterpiece({
   className = "",
-  subjects = STATIC_SUBJECT_LIST,
-  lectures = STATIC_LECTURES,
 }: HeroPearlGlassCenterpieceProps) {
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [selectedSubjectId, setSelectedSubjectId] = useState<SubjectId | null>(
+  const [mounted, setMounted] = useState<boolean>(false);
+  const [focusPhase, setFocusPhase] = useState<FocusPhase>("idle");
+  const [elevatedActive, setElevatedActive] = useState<boolean>(false);
+  const [spotlightGeo, setSpotlightGeo] = useState<SpotlightGeometry | null>(
     null
   );
-  const [hoveredHotspotId, setHoveredHotspotId] = useState<SubjectId | null>(
-    null
-  );
-  const [activeFactIndex, setActiveFactIndex] = useState<number | null>(null);
+  const [pearlIndex, setPearlIndex] = useState<number>(0);
+  const [answersByPearlId, setAnswersByPearlId] = useState<
+    Record<string, number>
+  >({});
 
+  const placeholderRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
-  const hotspotButtonRefs = useRef<
-    Partial<Record<SubjectId, HTMLButtonElement | null>>
-  >({});
   const brainApiRef = useRef<BrainApiHandle | null>(null);
-  const selectedSubjectRef = useRef<SubjectId | null>(null);
-  const factCursorRef = useRef<number>(-1);
+  const focusPhaseRef = useRef<FocusPhase>("idle");
+  const pearlIndexRef = useRef<number>(0);
+  const hasOpenedOnceRef = useRef<boolean>(false);
+  const closeTimerRef = useRef<number | null>(null);
+  const openRafARef = useRef<number | null>(null);
+  const openRafBRef = useRef<number | null>(null);
 
-  selectedSubjectRef.current = selectedSubjectId;
+  focusPhaseRef.current = focusPhase;
+  pearlIndexRef.current = pearlIndex;
 
-  const subjectStats = useMemo(() => {
-    const map = {} as Record<
-      SubjectId,
-      { meta: SubjectMeta; lectureCount: number; mcqCount: number }
-    >;
-    const module103Lectures = lectures.filter(
-      (l) => l.moduleId === "module-103"
-    );
-    for (const s of subjects) {
-      const count = module103Lectures.filter(
-        (l) => l.subjectId === s.id
-      ).length;
-      map[s.id] = {
-        meta: s,
-        lectureCount: count,
-        mcqCount: s.mcqPoolCount,
-      };
+  useEffect(() => {
+    setMounted(true);
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+      if (openRafARef.current !== null) {
+        cancelAnimationFrame(openRafARef.current);
+      }
+      if (openRafBRef.current !== null) {
+        cancelAnimationFrame(openRafBRef.current);
+      }
+    };
+  }, []);
+
+  const activePearl = NEURAL_SPOTLIGHT_PEARLS[pearlIndex];
+  const activeAccent = SUBJECT_ACCENTS[activePearl.subjectId];
+  const selectedOption = answersByPearlId[activePearl.id] ?? null;
+  const hasAnswered = selectedOption !== null;
+  const isCorrect = selectedOption === activePearl.mcq.correctIndex;
+  const isSpotlightVisible = focusPhase === "open";
+  const isElevated = focusPhase !== "idle" && spotlightGeo !== null;
+
+  const openSpotlight = useCallback((originLocal?: THREE.Vector3) => {
+    const placeholder = placeholderRef.current;
+    if (!placeholder) return;
+
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
     }
-    return map;
-  }, [subjects, lectures]);
+    if (openRafARef.current !== null) {
+      cancelAnimationFrame(openRafARef.current);
+      openRafARef.current = null;
+    }
+    if (openRafBRef.current !== null) {
+      cancelAnimationFrame(openRafBRef.current);
+      openRafBRef.current = null;
+    }
 
-  const activeSubjectInfo = selectedSubjectId
-    ? subjectStats[selectedSubjectId]
-    : null;
-  const activeHotspotSpec = selectedSubjectId
-    ? HOTSPOT_BY_ID[selectedSubjectId]
-    : null;
-  const activeFact =
-    activeFactIndex !== null ? MODULE_103_FLASH_FACTS[activeFactIndex] : null;
-  const activeFactSpec = activeFact ? HOTSPOT_BY_ID[activeFact.subjectId] : null;
+    const wasIdle = focusPhaseRef.current === "idle";
+    const nextIdx = hasOpenedOnceRef.current
+      ? (pearlIndexRef.current + 1) % NEURAL_SPOTLIGHT_PEARLS.length
+      : 0;
+    hasOpenedOnceRef.current = true;
+    pearlIndexRef.current = nextIdx;
+    setPearlIndex(nextIdx);
 
-  const handleSelectHotspot = useCallback((subjectId: SubjectId) => {
-    setActiveFactIndex(null);
-    setSelectedSubjectId(subjectId);
-    brainApiRef.current?.focusSubject(subjectId);
+    const geo = computeSpotlightGeometry(placeholder);
+    setSpotlightGeo(geo);
+    setFocusPhase("open");
+
+    const nextPearl = NEURAL_SPOTLIGHT_PEARLS[nextIdx];
+    brainApiRef.current?.enterSpotlight(nextPearl, originLocal);
+
+    if (wasIdle) {
+      setElevatedActive(false);
+      openRafARef.current = requestAnimationFrame(() => {
+        openRafBRef.current = requestAnimationFrame(() => {
+          setElevatedActive(true);
+        });
+      });
+    } else {
+      setElevatedActive(true);
+    }
   }, []);
 
-  const handleDismissHotspot = useCallback(() => {
-    setSelectedSubjectId(null);
-    brainApiRef.current?.clearFocus();
+  const closeSpotlight = useCallback(() => {
+    if (focusPhaseRef.current !== "open") return;
+
+    if (openRafARef.current !== null) {
+      cancelAnimationFrame(openRafARef.current);
+      openRafARef.current = null;
+    }
+    if (openRafBRef.current !== null) {
+      cancelAnimationFrame(openRafBRef.current);
+      openRafBRef.current = null;
+    }
+
+    const placeholder = placeholderRef.current;
+    if (placeholder) {
+      setSpotlightGeo(computeSpotlightGeometry(placeholder));
+    }
+
+    setFocusPhase("closing");
+    setElevatedActive(false);
+    brainApiRef.current?.exitSpotlight();
+
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      setFocusPhase("idle");
+      setSpotlightGeo(null);
+    }, FLIP_CLOSE_DURATION_MS);
   }, []);
 
-  const handleCycleFact = useCallback(
-    (originLocal?: THREE.Vector3) => {
-      const nextIdx = (factCursorRef.current + 1) % MODULE_103_FLASH_FACTS.length;
-      factCursorRef.current = nextIdx;
-      const nextFact = MODULE_103_FLASH_FACTS[nextIdx];
-      setSelectedSubjectId(null);
-      setActiveFactIndex(nextIdx);
-      brainApiRef.current?.triggerPulseForFact(nextFact, originLocal);
+  const stepPearl = useCallback(
+    (delta: number, originLocal?: THREE.Vector3) => {
+      const total = NEURAL_SPOTLIGHT_PEARLS.length;
+      const nextIdx = (pearlIndexRef.current + delta + total) % total;
+      pearlIndexRef.current = nextIdx;
+      setPearlIndex(nextIdx);
+      brainApiRef.current?.pulseForPearl(
+        NEURAL_SPOTLIGHT_PEARLS[nextIdx],
+        originLocal
+      );
     },
     []
   );
 
-  const handleDismissFact = useCallback(() => {
-    setActiveFactIndex(null);
-    brainApiRef.current?.clearFocus();
+  const jumpToPearl = useCallback((idx: number) => {
+    if (idx === pearlIndexRef.current) return;
+    pearlIndexRef.current = idx;
+    setPearlIndex(idx);
+    brainApiRef.current?.pulseForPearl(NEURAL_SPOTLIGHT_PEARLS[idx]);
   }, []);
 
+  const handleSelectOption = useCallback(
+    (optionIdx: number) => {
+      const pearl = NEURAL_SPOTLIGHT_PEARLS[pearlIndexRef.current];
+      setAnswersByPearlId((prev) => ({
+        ...prev,
+        [pearl.id]: optionIdx,
+      }));
+    },
+    []
+  );
+
+  const handleResetCurrentMcq = useCallback(() => {
+    const pearl = NEURAL_SPOTLIGHT_PEARLS[pearlIndexRef.current];
+    setAnswersByPearlId((prev) => {
+      const next = { ...prev };
+      delete next[pearl.id];
+      return next;
+    });
+  }, []);
+
+  // Lock page scroll (with scrollbar width compensation to prevent background shift)
+  useEffect(() => {
+    if (focusPhase === "idle") return;
+
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+    };
+  }, [focusPhase]);
+
+  // Keep spotlight geometry aligned on viewport resize while open/closing
+  useEffect(() => {
+    if (focusPhase === "idle") return;
+    const onResize = () => {
+      if (placeholderRef.current) {
+        setSpotlightGeo(computeSpotlightGeometry(placeholderRef.current));
+      }
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [focusPhase]);
+
+  // Keyboard navigation: Escape dismisses, Left/Right arrows cycle pearls
+  useEffect(() => {
+    if (focusPhase !== "open") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSpotlight();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepPearl(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepPearl(-1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [focusPhase, closeSpotlight, stepPearl]);
+
+  // Three.js WebGL Sculpted Glass Brain scene (zero hotspots, locked 60fps)
   useEffect(() => {
     const container = stageRef.current;
     if (!container) return;
@@ -908,8 +902,8 @@ export function HeroPearlGlassCenterpiece({
     let brainMesh: THREE.Mesh | null = null;
     let lightHdriTexture: THREE.DataTexture | null = null;
 
-    // Interactive camera easing & subject rim tint targets
-    let cameraEaseTarget: THREE.Vector3 | null = null;
+    // Shortest-path spherical camera straightening & subject rim tint targets
+    let isStraighteningCamera = false;
     let targetTintStrength = 0;
     let currentTintStrength = 0;
     const targetTintColor = new THREE.Color(isDark ? "#60A5FA" : "#38BDF8");
@@ -920,11 +914,6 @@ export function HeroPearlGlassCenterpiece({
 
     let pulseElapsed = 99;
     const PULSE_DURATION = 1.05;
-
-    const hotspotHandles: HotspotSceneHandle[] = [];
-    const hotspotGeos: THREE.BufferGeometry[] = [];
-    const hotspotMats: THREE.Material[] = [];
-    const glowSpriteTex = createGlowSpriteTexture();
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -941,7 +930,7 @@ export function HeroPearlGlassCenterpiece({
     renderer.toneMappingExposure = isDark ? 1.16 : 1.08;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.domElement.className =
-      "block h-full w-full cursor-grab active:cursor-grabbing";
+      "block h-full w-full cursor-pointer active:cursor-grabbing";
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -1019,7 +1008,7 @@ export function HeroPearlGlassCenterpiece({
 
     // Never fight user manual drag
     const onControlStart = () => {
-      cameraEaseTarget = null;
+      isStraighteningCamera = false;
     };
     controls.addEventListener("start", onControlStart);
 
@@ -1034,43 +1023,34 @@ export function HeroPearlGlassCenterpiece({
       darkBrainUniforms.uPulseProgress.value = 0;
     };
 
-    // Expose imperative bridge for React hotspot/toast controls
-    brainApiRef.current = {
-      focusSubject: (subjectId: SubjectId) => {
-        const handle = hotspotHandles.find((h) => h.spec.id === subjectId);
-        const spec = HOTSPOT_BY_ID[subjectId];
-        targetTintColor.set(isDark ? spec.accentHex : spec.lightAccentHex);
-        targetTintStrength = 1.0;
-        controls.autoRotate = false;
+    const defaultPulseOrigin = new THREE.Vector3(0.25, 0.18, 1.32);
 
-        if (handle) {
-          const wp = new THREE.Vector3();
-          handle.anchor.getWorldPosition(wp);
-          if (wp.lengthSq() > 0.0001) {
-            // Frame the selected hotspot slightly above center so the bottom floating card never covers it
-            wp.normalize();
-            wp.y = THREE.MathUtils.clamp(wp.y - 0.14, -0.78, 0.78);
-            wp.normalize().multiplyScalar(orbitRadius);
-            cameraEaseTarget = wp;
-          }
-          firePulseWave(handle.localBrainOrigin, spec.accentHex);
-        }
+    // Imperative bridge for Focus Mode & Pearl cycling
+    brainApiRef.current = {
+      enterSpotlight: (
+        pearl: NeuralSpotlightPearl,
+        originLocal?: THREE.Vector3
+      ) => {
+        const accent = SUBJECT_ACCENTS[pearl.subjectId];
+        targetTintColor.set(isDark ? accent.accentHex : accent.lightAccentHex);
+        targetTintStrength = 0.62;
+        controls.autoRotate = false;
+        isStraighteningCamera = true;
+        firePulseWave(originLocal ?? defaultPulseOrigin, accent.accentHex);
       },
-      clearFocus: () => {
+      pulseForPearl: (
+        pearl: NeuralSpotlightPearl,
+        originLocal?: THREE.Vector3
+      ) => {
+        const accent = SUBJECT_ACCENTS[pearl.subjectId];
+        targetTintColor.set(isDark ? accent.accentHex : accent.lightAccentHex);
+        targetTintStrength = 0.62;
+        firePulseWave(originLocal ?? defaultPulseOrigin, accent.accentHex);
+      },
+      exitSpotlight: () => {
         targetTintStrength = 0;
-        cameraEaseTarget = null;
+        isStraighteningCamera = false;
         controls.autoRotate = !reducedMotion;
-      },
-      triggerPulseForFact: (fact: FlashFact, originLocal?: THREE.Vector3) => {
-        const spec = HOTSPOT_BY_ID[fact.subjectId];
-        targetTintColor.set(isDark ? spec.accentHex : spec.lightAccentHex);
-        targetTintStrength = 0.42;
-        const origin =
-          originLocal ??
-          hotspotHandles.find((h) => h.spec.id === fact.subjectId)
-            ?.localBrainOrigin ??
-          new THREE.Vector3(0, 0.1, 1.35);
-        firePulseWave(origin, spec.accentHex);
       },
     };
 
@@ -1088,9 +1068,10 @@ export function HeroPearlGlassCenterpiece({
       lowerFill.color.setHex(dark ? 0x60a5fa : 0xd9e2f0);
       lowerFill.intensity = 0.55;
 
-      if (selectedSubjectRef.current) {
-        const spec = HOTSPOT_BY_ID[selectedSubjectRef.current];
-        targetTintColor.set(dark ? spec.accentHex : spec.lightAccentHex);
+      if (focusPhaseRef.current === "open") {
+        const currentPearl = NEURAL_SPOTLIGHT_PEARLS[pearlIndexRef.current];
+        const accent = SUBJECT_ACCENTS[currentPearl.subjectId];
+        targetTintColor.set(dark ? accent.accentHex : accent.lightAccentHex);
       }
 
       if (brainMesh) {
@@ -1098,84 +1079,9 @@ export function HeroPearlGlassCenterpiece({
       }
     };
 
-    // Attach 4 lightweight glowing 3D glass nodes directly onto cortical surface via raycast
-    const attachHotspotsToBrain = (
-      wrapperGroup: THREE.Group,
-      mesh: THREE.Mesh
-    ) => {
-      wrapperGroup.updateMatrixWorld(true);
-      const raycaster = new THREE.Raycaster();
-      const sharedSphereGeo = new THREE.SphereGeometry(0.052, 16, 16);
-      hotspotGeos.push(sharedSphereGeo);
-
-      const invMeshMatrix = new THREE.Matrix4();
-      mesh.updateMatrixWorld(true);
-      invMeshMatrix.copy(mesh.matrixWorld).invert();
-
-      for (const spec of HOTSPOT_SPECS) {
-        const dir = new THREE.Vector3(...spec.direction).normalize();
-        const rayOrigin = dir.clone().multiplyScalar(3.2);
-        const rayDir = dir.clone().negate();
-        raycaster.set(rayOrigin, rayDir);
-
-        const hits = raycaster.intersectObject(mesh, false);
-        let anchorPos: THREE.Vector3;
-        let localBrainOrigin: THREE.Vector3;
-
-        if (hits.length > 0) {
-          const hitWorld = hits[0].point.clone();
-          localBrainOrigin = hitWorld.clone().applyMatrix4(invMeshMatrix);
-          // Convert world hit into wrapperGroup local space and perch just above cortex
-          anchorPos = wrapperGroup.worldToLocal(hitWorld.clone());
-          anchorPos.addScaledVector(dir, 0.085);
-        } else {
-          anchorPos = dir.clone().multiplyScalar(1.36);
-          localBrainOrigin = anchorPos.clone();
-        }
-
-        const anchor = new THREE.Group();
-        anchor.position.copy(anchorPos);
-
-        const coreMat = new THREE.MeshPhysicalMaterial({
-          color: new THREE.Color("#FFFFFF"),
-          emissive: new THREE.Color(spec.accentHex),
-          emissiveIntensity: 1.55,
-          roughness: 0.08,
-          metalness: 0.1,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.04,
-        });
-        hotspotMats.push(coreMat);
-
-        const coreMesh = new THREE.Mesh(sharedSphereGeo, coreMat);
-        anchor.add(coreMesh);
-
-        const spriteMat = new THREE.SpriteMaterial({
-          map: glowSpriteTex,
-          color: new THREE.Color(spec.accentHex),
-          transparent: true,
-          opacity: 0.72,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        });
-        hotspotMats.push(spriteMat);
-
-        const haloSprite = new THREE.Sprite(spriteMat);
-        haloSprite.scale.set(0.32, 0.32, 1);
-        anchor.add(haloSprite);
-
-        wrapperGroup.add(anchor);
-        hotspotHandles.push({
-          spec,
-          anchor,
-          coreMesh,
-          haloSprite,
-          localBrainOrigin,
-        });
-      }
-    };
-
-    // Clean click-vs-drag detection on canvas for Action Potential neural pulse
+    // Clean click-vs-drag detection on canvas:
+    // Dragging rotates 360° smoothly; tapping directly on the brain opens Focus Mode
+    // (or pulses & advances pearl when already inside Focus Mode).
     const pointerRaycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
     let downX = 0;
@@ -1193,20 +1099,30 @@ export function HeroPearlGlassCenterpiece({
       if (!brainMesh || disposed) return;
       const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
       const dt = performance.now() - downTime;
-      if (dist > 6 || dt > 360) return;
+      if (dist > 7 || dt > 380) return;
 
       const rect = renderer.domElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
       pointerNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointerNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
       pointerRaycaster.setFromCamera(pointerNdc, camera);
       const hits = pointerRaycaster.intersectObject(brainMesh, false);
+
       if (hits.length > 0) {
         const invMat = new THREE.Matrix4()
           .copy(brainMesh.matrixWorld)
           .invert();
         const localHit = hits[0].point.clone().applyMatrix4(invMat);
-        handleCycleFact(localHit);
+
+        if (focusPhaseRef.current === "open") {
+          stepPearl(1, localHit);
+        } else {
+          openSpotlight(localHit);
+        }
+      } else if (focusPhaseRef.current === "open") {
+        // Clicking the transparent corner around the elevated brain dismisses Focus Mode
+        closeSpotlight();
       }
     };
 
@@ -1231,10 +1147,6 @@ export function HeroPearlGlassCenterpiece({
         entranceScale = 0.93;
         floatGroup.scale.setScalar(entranceScale);
         floatGroup.add(built.group);
-
-        if (built.mesh) {
-          attachHotspotsToBrain(built.group, built.mesh);
-        }
         setIsLoading(false);
       },
       undefined,
@@ -1257,13 +1169,13 @@ export function HeroPearlGlassCenterpiece({
       attributeFilter: ["class"],
     });
 
-    let stageWidth = 300;
-    let stageHeight = 300;
     const resize = () => {
       if (disposed) return;
+      // Avoid resizing the WebGL backing buffer while GPU-transform FLIP is active
+      if (focusPhaseRef.current !== "idle") return;
       const rect = container.getBoundingClientRect();
-      stageWidth = Math.max(200, Math.floor(rect.width));
-      stageHeight = Math.max(200, Math.floor(rect.height));
+      const stageWidth = Math.max(200, Math.floor(rect.width));
+      const stageHeight = Math.max(200, Math.floor(rect.height));
       camera.aspect = stageWidth / stageHeight;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -1275,7 +1187,12 @@ export function HeroPearlGlassCenterpiece({
     resizeObserver.observe(container);
 
     const startLoop = () => {
-      if (rafId === null && isVisible && !document.hidden && !disposed) {
+      if (
+        rafId === null &&
+        (isVisible || focusPhaseRef.current !== "idle") &&
+        !document.hidden &&
+        !disposed
+      ) {
         lastFrameTime = performance.now();
         rafId = requestAnimationFrame(animate);
       }
@@ -1295,18 +1212,19 @@ export function HeroPearlGlassCenterpiece({
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
 
-    // Pre-allocated vectors for zero per-frame GC pressure
-    const tmpWorldPos = new THREE.Vector3();
-    const tmpProjected = new THREE.Vector3();
-    const tmpCamDir = new THREE.Vector3();
-    const tmpAnchorDir = new THREE.Vector3();
+    // Pre-allocated helpers for zero per-frame GC pressure
     const tmpRimColor = new THREE.Color();
+    const tmpSpherical = new THREE.Spherical();
 
     const startTime = performance.now();
     let lastFrameTime = startTime;
 
     const animate = (now: number) => {
-      if (disposed || !isVisible || document.hidden) {
+      if (
+        disposed ||
+        (!isVisible && focusPhaseRef.current === "idle") ||
+        document.hidden
+      ) {
         rafId = null;
         return;
       }
@@ -1318,7 +1236,7 @@ export function HeroPearlGlassCenterpiece({
       lightPearlUniforms.uTime.value = t;
       darkBrainUniforms.uTime.value = t;
 
-      // Advance GPU-light Action Potential pulse wave
+      // Advance GPU-light Action Potential neural pulse ripple
       if (pulseElapsed < PULSE_DURATION * 1.45) {
         pulseElapsed += dt;
         const progress = pulseElapsed / PULSE_DURATION;
@@ -1338,22 +1256,39 @@ export function HeroPearlGlassCenterpiece({
       darkBrainUniforms.uTintStrength.value = currentTintStrength;
 
       const baseRim = isDark ? defaultDarkSapphire : defaultLightSapphire;
-      tmpRimColor.copy(baseRim).lerp(currentTintColor, currentTintStrength * 0.85);
+      tmpRimColor
+        .copy(baseRim)
+        .lerp(currentTintColor, currentTintStrength * 0.85);
       rimSapphire.color.copy(tmpRimColor);
       rimOrchid.color
         .copy(defaultOrchid)
         .lerp(currentTintColor, currentTintStrength * 0.65);
 
-      // Smooth spherical camera ease toward selected hotspot
-      if (cameraEaseTarget) {
-        const easeAlpha = 1 - Math.exp(-dt * 5.8);
-        camera.position.lerp(cameraEaseTarget, easeAlpha);
-        camera.position.normalize().multiplyScalar(orbitRadius);
+      // Shortest-path spherical auto-straightening to clean iconic front-3/4 angle
+      if (isStraighteningCamera) {
+        tmpSpherical.setFromVector3(camera.position);
+        const deltaTheta = Math.atan2(
+          Math.sin(SPOTLIGHT_CAM_THETA - tmpSpherical.theta),
+          Math.cos(SPOTLIGHT_CAM_THETA - tmpSpherical.theta)
+        );
+        const deltaPhi = SPOTLIGHT_CAM_PHI - tmpSpherical.phi;
+        const alpha = 1 - Math.exp(-dt * 6.4);
+
+        tmpSpherical.theta += deltaTheta * alpha;
+        tmpSpherical.phi = THREE.MathUtils.clamp(
+          tmpSpherical.phi + deltaPhi * alpha,
+          0.12,
+          Math.PI - 0.12
+        );
+        tmpSpherical.radius = orbitRadius;
+        camera.position.setFromSpherical(tmpSpherical);
         camera.lookAt(0, 0, 0);
-        if (camera.position.distanceTo(cameraEaseTarget) < 0.04) {
-          camera.position.copy(cameraEaseTarget);
+
+        if (Math.abs(deltaTheta) < 0.008 && Math.abs(deltaPhi) < 0.008) {
+          tmpSpherical.set(orbitRadius, SPOTLIGHT_CAM_PHI, SPOTLIGHT_CAM_THETA);
+          camera.position.setFromSpherical(tmpSpherical);
           camera.lookAt(0, 0, 0);
-          cameraEaseTarget = null;
+          isStraighteningCamera = false;
         }
       }
 
@@ -1367,7 +1302,7 @@ export function HeroPearlGlassCenterpiece({
       if (entranceScale < 0.999) {
         entranceScale += (1 - entranceScale) * 0.14;
       }
-      const scaleWithRecoil = entranceScale * (1 - tapRecoil * 0.022);
+      const scaleWithRecoil = entranceScale * (1 - tapRecoil * 0.025);
       floatGroup.scale.setScalar(scaleWithRecoil);
 
       if (!reducedMotion) {
@@ -1381,49 +1316,6 @@ export function HeroPearlGlassCenterpiece({
       }
 
       controls.update();
-
-      // Update 3D hotspot halo breathing & project 2D clickable DOM overlays directly via refs (0 React re-renders)
-      if (hotspotHandles.length > 0) {
-        tmpCamDir.copy(camera.position).normalize();
-        const activeId = selectedSubjectRef.current;
-
-        for (let i = 0; i < hotspotHandles.length; i++) {
-          const h = hotspotHandles[i];
-          const isSelected = activeId === h.spec.id;
-          const pulse = 0.5 + 0.5 * Math.sin(t * 2.6 + i * 1.45);
-          const haloSize = isSelected
-            ? 0.42 + pulse * 0.08
-            : 0.27 + pulse * 0.06;
-          h.haloSprite.scale.set(haloSize, haloSize, 1);
-          h.coreMesh.scale.setScalar(isSelected ? 1.28 : 1.0);
-
-          h.anchor.getWorldPosition(tmpWorldPos);
-          tmpAnchorDir.copy(tmpWorldPos).normalize();
-          const facing = tmpAnchorDir.dot(tmpCamDir);
-
-          tmpProjected.copy(tmpWorldPos).project(camera);
-          const px = (tmpProjected.x * 0.5 + 0.5) * stageWidth;
-          const py = (-tmpProjected.y * 0.5 + 0.5) * stageHeight;
-
-          const btn = hotspotButtonRefs.current[h.spec.id];
-          if (btn) {
-            const frontFactor = THREE.MathUtils.smoothstep(facing, -0.35, 0.25);
-            const opacity = isSelected
-              ? 1
-              : THREE.MathUtils.lerp(0.42, 1.0, frontFactor);
-            const scale = isSelected
-              ? 1.14
-              : THREE.MathUtils.lerp(0.8, 1.0, frontFactor);
-
-            btn.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(
-              1
-            )}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-            btn.style.opacity = opacity.toFixed(3);
-            btn.style.zIndex = facing > 0 ? "14" : "8";
-          }
-        }
-      }
-
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
     };
@@ -1445,9 +1337,6 @@ export function HeroPearlGlassCenterpiece({
       dracoLoader.dispose();
       darkEnvRT.dispose();
       lightHdriTexture?.dispose();
-      glowSpriteTex.dispose();
-      hotspotGeos.forEach((g) => g.dispose());
-      hotspotMats.forEach((m) => m.dispose());
 
       if (brainGroup) {
         brainGroup.traverse((obj) => {
@@ -1463,356 +1352,529 @@ export function HeroPearlGlassCenterpiece({
         container.removeChild(renderer.domElement);
       }
     };
-  }, [handleCycleFact]);
+  }, [openSpotlight, closeSpotlight, stepPearl]);
 
-  // Dynamic background radial aura tinted smoothly when a subject hotspot or flash fact is active
-  const auraLightRgb =
-    activeHotspotSpec?.lightAccentRgb ??
-    activeFactSpec?.lightAccentRgb ??
-    "147, 197, 253";
-  const auraDarkRgb =
-    activeHotspotSpec?.accentRgb ?? activeFactSpec?.accentRgb ?? "96, 165, 250";
+  // Dynamic background aura tinted smoothly with active pearl's discipline when focused
+  const auraLightRgb = isSpotlightVisible
+    ? activeAccent.lightAccentRgb
+    : "147, 197, 253";
+  const auraDarkRgb = isSpotlightVisible ? activeAccent.accentRgb : "96, 165, 250";
+
+  // GPU-composited FLIP style for elevating the live WebGL brain without resizing
+  const elevatedWrapperStyle: React.CSSProperties | undefined =
+    isElevated && spotlightGeo
+      ? {
+          position: "fixed",
+          left: `${spotlightGeo.heroLeft}px`,
+          top: `${spotlightGeo.heroTop}px`,
+          width: `${spotlightGeo.heroSize}px`,
+          height: `${spotlightGeo.heroSize}px`,
+          zIndex: 70,
+          transformOrigin: "center center",
+          transform: elevatedActive
+            ? `translate3d(${spotlightGeo.dx.toFixed(1)}px, ${spotlightGeo.dy.toFixed(1)}px, 0) scale(${spotlightGeo.scale.toFixed(4)})`
+            : "translate3d(0px, 0px, 0) scale(1)",
+          transition: "transform 440ms cubic-bezier(0.22, 1, 0.36, 1)",
+          willChange: "transform",
+        }
+      : undefined;
+
+  const cardTopOffset = spotlightGeo
+    ? spotlightGeo.spotlightTop + spotlightGeo.spotlightSize + 8
+    : 220;
 
   return (
     <div
       data-hero-sculpture="brain"
       className={`flex flex-col items-center ${className}`}
     >
-      {/* Interactive 3D Frosted Pearl-Silver / Smoked Sapphire Brain Stage */}
-      <div className="relative mx-auto aspect-square w-[240px] select-none sm:w-[356px] lg:w-[476px] xl:w-[504px]">
-        {/* Dynamic subtle CSS radial-gradient aura behind canvas */}
+      {/* Fixed-footprint Hero Placeholder (prevents any layout shift when Brain elevates) */}
+      <div
+        ref={placeholderRef}
+        className="relative mx-auto aspect-square w-[240px] select-none sm:w-[356px] lg:w-[476px] xl:w-[504px]"
+      >
+        {/* Live 3D Brain Stage — stays in Hero flow when idle, GPU-elevates above spotlight backdrop when focused */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-12 rounded-full transition-all duration-500 dark:hidden"
-          style={{
-            background: `radial-gradient(circle at 50% 48%, rgba(${auraLightRgb}, ${
-              activeHotspotSpec ? 0.22 : 0.14
-            }) 0%, rgba(196, 181, 253, 0.09) 36%, transparent 66%)`,
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-12 hidden rounded-full transition-all duration-500 dark:block"
-          style={{
-            background: `radial-gradient(circle at 50% 48%, rgba(${auraDarkRgb}, ${
-              activeHotspotSpec ? 0.28 : 0.18
-            }) 0%, rgba(167, 139, 250, 0.11) 38%, transparent 66%)`,
-          }}
-        />
-
-        {/* Soft floating elliptical contact shadow underneath */}
-        <div
-          ref={shadowRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[18%] bottom-1 left-[18%] h-7 rounded-full transition-opacity duration-300"
-          style={{ opacity: isLoading ? 0 : 1 }}
+          style={elevatedWrapperStyle}
+          className={
+            isElevated
+              ? "rounded-full select-none"
+              : "relative h-full w-full select-none"
+          }
         >
+          {/* Dynamic subtle CSS radial-gradient aura behind canvas */}
           <div
-            className="h-full w-full rounded-full dark:hidden"
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-12 rounded-full transition-all duration-500 dark:hidden"
             style={{
-              background:
-                "radial-gradient(ellipse at center, rgba(100, 116, 139, 0.18) 0%, rgba(127, 146, 176, 0.09) 46%, transparent 72%)",
+              background: `radial-gradient(circle at 50% 48%, rgba(${auraLightRgb}, ${
+                isSpotlightVisible ? 0.24 : 0.14
+              }) 0%, rgba(196, 181, 253, 0.09) 36%, transparent 66%)`,
             }}
           />
           <div
-            className="hidden h-full w-full rounded-full dark:block"
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-12 hidden rounded-full transition-all duration-500 dark:block"
             style={{
-              background: `radial-gradient(ellipse at center, rgba(${auraDarkRgb}, 0.20) 0%, rgba(167, 139, 250, 0.08) 48%, transparent 74%)`,
+              background: `radial-gradient(circle at 50% 48%, rgba(${auraDarkRgb}, ${
+                isSpotlightVisible ? 0.30 : 0.18
+              }) 0%, rgba(167, 139, 250, 0.11) 38%, transparent 66%)`,
             }}
           />
-        </div>
 
-        {/* WebGL Canvas Mount */}
-        <div ref={stageRef} className="relative h-full w-full" />
-
-        {/* 4 Orbit-Synced Interactive Glowing Glass Subject Hotspots */}
-        {!isLoading && (
-          <div className="pointer-events-none absolute inset-0 overflow-visible">
-            {HOTSPOT_SPECS.map((spot) => {
-              const isSelected = selectedSubjectId === spot.id;
-              const isHovered = hoveredHotspotId === spot.id;
-              return (
-                <button
-                  key={spot.id}
-                  ref={(el) => {
-                    hotspotButtonRefs.current[spot.id] = el;
-                  }}
-                  type="button"
-                  aria-label={`Inspect ${spot.label} (${spot.regionLabel})`}
-                  aria-pressed={isSelected}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (isSelected) {
-                      handleDismissHotspot();
-                    } else {
-                      handleSelectHotspot(spot.id);
-                    }
-                  }}
-                  onMouseEnter={() => setHoveredHotspotId(spot.id)}
-                  onMouseLeave={() =>
-                    setHoveredHotspotId((prev) =>
-                      prev === spot.id ? null : prev
-                    )
-                  }
-                  style={{
-                    opacity: 0,
-                    transform: "translate3d(0px, 0px, 0)",
-                    willChange: "transform, opacity",
-                  }}
-                  className="pointer-events-auto group absolute top-0 left-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80 sm:h-9 sm:w-9"
-                >
-                  {/* Soft pulsing outer halo ring */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-1 rounded-full transition-transform duration-300 ${
-                      isSelected
-                        ? "scale-125 animate-ping opacity-45"
-                        : "scale-100 opacity-35 group-hover:scale-125 group-hover:opacity-60"
-                    }`}
-                    style={{
-                      backgroundColor: `rgba(${spot.accentRgb}, 0.42)`,
-                    }}
-                  />
-
-                  {/* Sleek Frosted Glass Node Capsule */}
-                  <span
-                    className="relative flex h-4.5 w-4.5 items-center justify-center rounded-full border border-white/85 shadow-sm transition-transform duration-200 group-hover:scale-115 sm:h-5 sm:w-5 dark:border-white/75"
-                    style={{
-                      background: `radial-gradient(circle at 32% 30%, rgba(255,255,255,0.92) 0%, rgba(${spot.accentRgb}, 0.85) 55%, rgba(${spot.lightAccentRgb}, 0.95) 100%)`,
-                      boxShadow: `0 0 14px rgba(${spot.accentRgb}, ${
-                        isSelected ? 0.95 : 0.72
-                      }), inset 0 1px 1px rgba(255,255,255,0.9)`,
-                    }}
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-white/95" />
-                  </span>
-
-                  {/* Desktop Hover Micro-Label */}
-                  {(isHovered || isSelected) && (
-                    <span className="pointer-events-none absolute -top-7 left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/60 bg-white/85 px-2.5 py-0.5 text-[10.5px] font-semibold whitespace-nowrap text-slate-900 shadow-md backdrop-blur-md sm:inline-flex dark:border-white/20 dark:bg-slate-950/85 dark:text-white">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: spot.accentHex }}
-                      />
-                      {spot.label}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Floating Liquid Glass Subject Preview Card (over bottom of stage — zero layout shift) */}
-        <AnimatePresence>
-          {activeSubjectInfo && activeHotspotSpec && (
-            <motion.div
-              key={activeSubjectInfo.meta.id}
-              initial={{ opacity: 0, y: 12, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 440, damping: 32 }}
-              onPointerDown={(e) => e.stopPropagation()}
-              className="liquid-glass-strong absolute right-1/2 bottom-1.5 z-20 w-[min(92vw,296px)] translate-x-1/2 rounded-[22px] p-3 sm:bottom-3 sm:w-[316px] sm:p-3.5"
+          {/* Soft floating elliptical contact shadow underneath (fades softly when elevated) */}
+          <div
+            ref={shadowRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[18%] bottom-1 left-[18%] h-7 rounded-full transition-opacity duration-300"
+            style={{ opacity: isLoading ? 0 : isSpotlightVisible ? 0.35 : 1 }}
+          >
+            <div
+              className="h-full w-full rounded-full dark:hidden"
               style={{
-                boxShadow: `0 16px 38px -10px rgba(${activeHotspotSpec.accentRgb}, 0.32), 0 8px 20px rgba(15, 23, 42, 0.16)`,
+                background:
+                  "radial-gradient(ellipse at center, rgba(100, 116, 139, 0.18) 0%, rgba(127, 146, 176, 0.09) 46%, transparent 72%)",
               }}
+            />
+            <div
+              className="hidden h-full w-full rounded-full dark:block"
+              style={{
+                background: `radial-gradient(ellipse at center, rgba(${auraDarkRgb}, 0.22) 0%, rgba(167, 139, 250, 0.08) 48%, transparent 74%)`,
+              }}
+            />
+          </div>
+
+          {/* WebGL Canvas Mount */}
+          <div
+            ref={stageRef}
+            className={`relative h-full w-full ${
+              isElevated ? "overflow-hidden rounded-full" : ""
+            }`}
+          />
+
+          {/* Non-blocking loading spinner while brain.glb decodes */}
+          {isLoading && (
+            <div
+              aria-live="polite"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{
-                      backgroundColor: activeHotspotSpec.accentHex,
-                      boxShadow: `0 0 10px rgba(${activeHotspotSpec.accentRgb}, 0.85)`,
+              <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-400/25 border-t-sky-500" />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Clean Interactive Hint Pill below the Hero Brain (zero colored hotspot dots) */}
+      <div className="mt-1.5 flex w-full max-w-[360px] justify-center sm:mt-2 sm:max-w-[430px]">
+        <div
+          className={`liquid-pill inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full px-3.5 py-1.5 text-[11px] font-medium text-slate-700 transition-opacity duration-200 sm:text-[11.5px] dark:text-slate-200 ${
+            isSpotlightVisible ? "pointer-events-none opacity-0" : "opacity-100"
+          }`}
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Rotate3d className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+            <span className="tabular-nums">Drag 360°</span>
+          </span>
+          <span aria-hidden="true" className="opacity-35">
+            ·
+          </span>
+          <button
+            type="button"
+            disabled={isLoading}
+            onClick={() => openSpotlight()}
+            className="inline-flex cursor-pointer items-center gap-1 font-semibold text-violet-700 transition-opacity hover:opacity-80 disabled:opacity-50 dark:text-violet-300"
+          >
+            <Sparkles className="h-3 w-3" />
+            <span>Tap brain for Neural Spotlight</span>
+          </button>
+        </div>
+      </div>
+
+      {/* ==================== CINEMATIC NEURAL SPOTLIGHT FOCUS OVERLAY (PORTAL) ==================== */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {isSpotlightVisible && (
+              <motion.div
+                key="neural-spotlight-overlay"
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Neural Spotlight: ${activePearl.title}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                onClick={closeSpotlight}
+                className="fixed inset-0 z-[60] flex flex-col items-center px-3.5 pb-4 sm:px-6 sm:pb-6"
+                style={{
+                  WebkitBackdropFilter: "blur(18px) saturate(165%)",
+                  backdropFilter: "blur(18px) saturate(165%)",
+                }}
+              >
+                {/* Light & Dark Soft Frosted Scrim */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-slate-100/66 dark:hidden"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 hidden bg-[#050914]/76 dark:block"
+                />
+
+                {/* Subtle Spotlight Halo behind the elevated 3D brain */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 left-1/2 h-[340px] w-[520px] -translate-x-1/2 rounded-full transition-colors duration-500 dark:hidden"
+                  style={{
+                    background: `radial-gradient(ellipse at 50% 34%, rgba(${activeAccent.lightAccentRgb}, 0.22) 0%, transparent 70%)`,
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 left-1/2 hidden h-[340px] w-[520px] -translate-x-1/2 rounded-full transition-colors duration-500 dark:block"
+                  style={{
+                    background: `radial-gradient(ellipse at 50% 34%, rgba(${activeAccent.accentRgb}, 0.24) 0%, transparent 70%)`,
+                  }}
+                />
+
+                {/* Spotlight Card Slot positioned cleanly beneath the elevated 3D brain */}
+                <div
+                  className="relative z-[65] flex w-full max-w-[580px] flex-1 flex-col items-center"
+                  style={{
+                    paddingTop: `${cardTopOffset}px`,
+                    minHeight: 0,
+                  }}
+                >
+                  <motion.div
+                    initial={{ opacity: 0, y: 22, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 14, scale: 0.97 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 380,
+                      damping: 32,
+                      delay: 0.06,
                     }}
-                  />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="truncate font-serif text-[20px] leading-none text-slate-950 dark:text-white">
-                        {activeSubjectInfo.meta.name}
-                      </h3>
-                      <span className="rounded-full bg-slate-900/[0.06] px-2 py-0.5 text-[10px] font-semibold tracking-wide text-slate-600 dark:bg-white/[0.09] dark:text-slate-300">
-                        Mod 103
+                    onClick={(e) => e.stopPropagation()}
+                    style={{
+                      maxHeight: `calc(100dvh - ${cardTopOffset + 16}px)`,
+                      boxShadow: `inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 24px 60px -16px rgba(${activeAccent.accentRgb}, 0.28), 0 12px 32px rgba(15, 23, 42, 0.16)`,
+                    }}
+                    className="glass-scroll flex w-full flex-col overflow-y-auto overscroll-contain rounded-[28px] border border-white/65 bg-white/84 p-4 sm:p-5 dark:border-white/14 dark:bg-[#0B1222]/86"
+                  >
+                    {/* Card Header: Subject Pill, Title, Prev/Next & Clean Close X */}
+                    <div className="flex items-start justify-between gap-2.5 border-b border-slate-900/8 pb-3 dark:border-white/10">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider uppercase dark:hidden"
+                            style={{
+                              backgroundColor: `rgba(${activeAccent.lightAccentRgb}, 0.12)`,
+                              color: activeAccent.lightAccentHex,
+                            }}
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{
+                                backgroundColor: activeAccent.lightAccentHex,
+                              }}
+                            />
+                            {activePearl.subjectName}
+                          </span>
+                          <span
+                            className="hidden items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider uppercase dark:inline-flex"
+                            style={{
+                              backgroundColor: `rgba(${activeAccent.accentRgb}, 0.16)`,
+                              color: activeAccent.accentHex,
+                            }}
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{
+                                backgroundColor: activeAccent.accentHex,
+                              }}
+                            />
+                            {activePearl.subjectName}
+                          </span>
+                          <span className="tabular-nums text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                            Pearl {pearlIndex + 1} /{" "}
+                            {NEURAL_SPOTLIGHT_PEARLS.length}
+                          </span>
+                        </div>
+                        <h2 className="mt-1.5 font-serif text-[23px] leading-tight tracking-tight text-slate-950 sm:text-[26px] dark:text-white">
+                          {activePearl.title}
+                        </h2>
+                      </div>
+
+                      {/* Navigation + Close Controls */}
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => stepPearl(-1)}
+                          aria-label="Previous Module 103 pearl"
+                          title="Previous Pearl (←)"
+                          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-900/10 bg-white/80 text-slate-700 transition-colors hover:bg-white hover:text-slate-950 dark:border-white/12 dark:bg-white/[0.07] dark:text-slate-200 dark:hover:bg-white/[0.15] dark:hover:text-white"
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => stepPearl(1)}
+                          aria-label="Next Module 103 pearl"
+                          title="Next Pearl (→)"
+                          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-900/10 bg-white/80 text-slate-700 transition-colors hover:bg-white hover:text-slate-950 dark:border-white/12 dark:bg-white/[0.07] dark:text-slate-200 dark:hover:bg-white/[0.15] dark:hover:text-white"
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={closeSpotlight}
+                          aria-label="Close Neural Spotlight"
+                          title="Close (Esc)"
+                          className="ml-0.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-900/10 bg-slate-900/[0.06] text-slate-600 transition-colors hover:bg-slate-900/12 hover:text-slate-950 dark:border-white/12 dark:bg-white/[0.09] dark:text-slate-300 dark:hover:bg-white/[0.18] dark:hover:text-white"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Animated Pearl + Tricky MCQ Body */}
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activePearl.id}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                        className="mt-3.5 space-y-3.5"
+                      >
+                        {/* 1. High-Yield Pearl Callout */}
+                        <div
+                          className="rounded-2xl border p-3 sm:p-3.5"
+                          style={{
+                            borderColor: `rgba(${activeAccent.accentRgb}, 0.28)`,
+                            backgroundColor: `rgba(${activeAccent.accentRgb}, 0.08)`,
+                          }}
+                        >
+                          <div className="flex items-center gap-1.5">
+                            <Zap
+                              className="h-3.5 w-3.5 shrink-0 dark:hidden"
+                              style={{ color: activeAccent.lightAccentHex }}
+                            />
+                            <Zap
+                              className="hidden h-3.5 w-3.5 shrink-0 dark:block"
+                              style={{ color: activeAccent.accentHex }}
+                            />
+                            <span
+                              className="text-[10.5px] font-bold tracking-wider uppercase dark:hidden"
+                              style={{ color: activeAccent.lightAccentHex }}
+                            >
+                              High-Yield Pearl
+                            </span>
+                            <span
+                              className="hidden text-[10.5px] font-bold tracking-wider uppercase dark:inline"
+                              style={{ color: activeAccent.accentHex }}
+                            >
+                              High-Yield Pearl
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-[13px] leading-relaxed font-medium text-slate-800 sm:text-[13.5px] dark:text-slate-100">
+                            {activePearl.pearl}
+                          </p>
+                        </div>
+
+                        {/* 2. Tricky 2nd-Order Clinical Twist MCQ */}
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/12 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-rose-700 uppercase dark:text-rose-300">
+                                <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+                                Tricky Clinical Twist
+                              </span>
+                              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                                {activePearl.twistLabel}
+                              </span>
+                            </div>
+
+                            {hasAnswered && (
+                              <button
+                                type="button"
+                                onClick={handleResetCurrentMcq}
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-900/10 bg-white/75 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 transition-colors hover:text-slate-950 dark:border-white/12 dark:bg-white/[0.08] dark:text-slate-300 dark:hover:text-white"
+                              >
+                                <RotateCcw className="h-3 w-3" />
+                                Retry
+                              </button>
+                            )}
+                          </div>
+
+                          <p className="mt-2 text-[13.5px] leading-relaxed font-semibold text-slate-950 sm:text-[14px] dark:text-white">
+                            {activePearl.mcq.stem}
+                          </p>
+
+                          {/* 4 Interactive Options (A-D) — zero nested backdrop-filter */}
+                          <div className="mt-2.5 space-y-1.5">
+                            {activePearl.mcq.options.map((option, idx) => {
+                              const letter = String.fromCharCode(65 + idx);
+                              const isSelectedOpt = selectedOption === idx;
+                              const isCorrectOpt =
+                                idx === activePearl.mcq.correctIndex;
+
+                              let optionClass =
+                                "border-slate-900/10 bg-white/78 text-slate-800 hover:border-slate-900/22 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-white/22 dark:hover:bg-white/[0.10]";
+
+                              if (hasAnswered) {
+                                if (isCorrectOpt) {
+                                  optionClass =
+                                    "border-emerald-500/50 bg-emerald-500/14 text-emerald-950 dark:border-emerald-400/50 dark:bg-emerald-500/16 dark:text-emerald-100";
+                                } else if (isSelectedOpt && !isCorrectOpt) {
+                                  optionClass =
+                                    "border-rose-500/50 bg-rose-500/14 text-rose-950 dark:border-rose-400/50 dark:bg-rose-500/16 dark:text-rose-100";
+                                } else {
+                                  optionClass =
+                                    "border-slate-900/6 bg-white/45 text-slate-500 opacity-65 dark:border-white/6 dark:bg-white/[0.025] dark:text-slate-400";
+                                }
+                              }
+
+                              return (
+                                <button
+                                  key={idx}
+                                  type="button"
+                                  onClick={() => handleSelectOption(idx)}
+                                  className={`flex min-h-[44px] w-full cursor-pointer items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[12.5px] leading-snug transition-colors sm:text-[13px] ${optionClass}`}
+                                >
+                                  <span
+                                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[10.5px] font-bold ${
+                                      hasAnswered && isCorrectOpt
+                                        ? "bg-emerald-500 text-white"
+                                        : hasAnswered &&
+                                            isSelectedOpt &&
+                                            !isCorrectOpt
+                                          ? "bg-rose-500 text-white"
+                                          : "bg-slate-900/8 text-slate-700 dark:bg-white/10 dark:text-slate-200"
+                                    }`}
+                                  >
+                                    {letter}
+                                  </span>
+                                  <span className="flex-1">{option}</span>
+                                  {hasAnswered && isCorrectOpt && (
+                                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                                  )}
+                                  {hasAnswered &&
+                                    isSelectedOpt &&
+                                    !isCorrectOpt && (
+                                      <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
+                                    )}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {/* Instant 2-Line Twist Explanation */}
+                          <AnimatePresence initial={false}>
+                            {hasAnswered && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: "auto" }}
+                                exit={{ opacity: 0, height: 0 }}
+                                transition={{ duration: 0.2 }}
+                                className="overflow-hidden"
+                              >
+                                <div
+                                  className={`mt-3 rounded-xl border p-3 text-[12px] leading-relaxed ${
+                                    isCorrect
+                                      ? "border-emerald-500/30 bg-emerald-500/[0.09] text-slate-800 dark:border-emerald-400/25 dark:bg-emerald-500/[0.11] dark:text-slate-100"
+                                      : "border-rose-500/30 bg-rose-500/[0.08] text-slate-800 dark:border-rose-400/25 dark:bg-rose-500/[0.10] dark:text-slate-100"
+                                  }`}
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span
+                                      className={`text-[11px] font-bold tracking-wide uppercase ${
+                                        isCorrect
+                                          ? "text-emerald-700 dark:text-emerald-300"
+                                          : "text-rose-700 dark:text-rose-300"
+                                      }`}
+                                    >
+                                      {isCorrect
+                                        ? "Twist Mastered · Key "
+                                        : "Caught by the Twist · Key "}
+                                      {String.fromCharCode(
+                                        65 + activePearl.mcq.correctIndex
+                                      )}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => stepPearl(1)}
+                                      className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-sky-700 hover:underline dark:text-sky-300"
+                                    >
+                                      <span>Next Pearl</span>
+                                      <ChevronRight className="h-3.5 w-3.5" />
+                                    </button>
+                                  </div>
+                                  <p className="mt-1">
+                                    {activePearl.mcq.explanation}
+                                  </p>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+
+                    {/* Footer: 12 Pearl Progress Dots + Keyboard Hint */}
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-900/8 pt-3 dark:border-white/10">
+                      <div
+                        aria-label="Select pearl"
+                        className="flex flex-wrap items-center gap-1.5"
+                      >
+                        {NEURAL_SPOTLIGHT_PEARLS.map((item, idx) => {
+                          const accent = SUBJECT_ACCENTS[item.subjectId];
+                          const isCurrent = idx === pearlIndex;
+                          const answeredIdx = answersByPearlId[item.id];
+                          const solvedCorrect =
+                            answeredIdx === item.mcq.correctIndex;
+                          const solvedWrong =
+                            answeredIdx !== undefined && !solvedCorrect;
+
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => jumpToPearl(idx)}
+                              aria-label={`Pearl ${idx + 1}: ${item.title}`}
+                              aria-current={isCurrent ? "true" : undefined}
+                              title={`${idx + 1}. ${item.subjectName} — ${item.title}`}
+                              className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
+                                isCurrent
+                                  ? "w-5"
+                                  : "w-2 opacity-60 hover:opacity-100"
+                              }`}
+                              style={{
+                                backgroundColor: isCurrent
+                                  ? accent.accentHex
+                                  : solvedCorrect
+                                    ? "#10B981"
+                                    : solvedWrong
+                                      ? "#F43F5E"
+                                      : "rgba(148, 163, 184, 0.55)",
+                              }}
+                            />
+                          );
+                        })}
+                      </div>
+
+                      <span className="hidden text-[10.5px] font-medium text-slate-400 sm:inline dark:text-slate-500">
+                        ← → navigate · ESC close
                       </span>
                     </div>
-                    <p className="tabular-nums mt-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                      {activeSubjectInfo.lectureCount}{" "}
-                      {activeSubjectInfo.lectureCount === 1
-                        ? "Lecture"
-                        : "Lectures"}{" "}
-                      · {activeSubjectInfo.mcqCount} Verified MCQs
-                    </p>
-                  </div>
+                  </motion.div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={handleDismissHotspot}
-                  aria-label="Dismiss subject preview"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-900/10 bg-white/70 text-slate-500 transition-colors hover:bg-white hover:text-slate-900 dark:border-white/12 dark:bg-white/10 dark:text-slate-300 dark:hover:bg-white/20 dark:hover:text-white"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </div>
-
-              <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-slate-900/8 pt-2.5 dark:border-white/10">
-                <span className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                  {activeSubjectInfo.meta.examWeight}
-                </span>
-                <Link
-                  href={`/module-103/${activeSubjectInfo.meta.id}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
-                  style={{
-                    background: `linear-gradient(135deg, ${activeHotspotSpec.lightAccentHex} 0%, ${activeHotspotSpec.accentHex} 100%)`,
-                    boxShadow: `0 6px 16px -4px rgba(${activeHotspotSpec.accentRgb}, 0.55)`,
-                  }}
-                >
-                  <span>Open Subject</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Non-blocking loading spinner while brain.glb decodes */}
-        {isLoading && (
-          <div
-            aria-live="polite"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          >
-            <span className="h-8 w-8 animate-spin rounded-full border-2 border-slate-400/25 border-t-sky-500" />
-          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </div>
-
-      {/* Below-Brain Area: Compact High-Yield Flash Fact Toast OR Interactive Hint Pill */}
-      <div className="mt-1.5 flex w-full max-w-[360px] justify-center sm:mt-2 sm:max-w-[430px]">
-        <AnimatePresence mode="wait">
-          {activeFact && activeFactSpec ? (
-            <motion.div
-              key={activeFact.id}
-              initial={{ opacity: 0, y: 6, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -4, scale: 0.97 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="liquid-glass w-full rounded-[20px] px-3.5 py-2.5 sm:px-4 sm:py-3"
-              style={{
-                boxShadow: `0 12px 30px -10px rgba(${activeFactSpec.accentRgb}, 0.24)`,
-              }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-1.5">
-                  <span
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                    style={{
-                      backgroundColor: `rgba(${activeFactSpec.accentRgb}, 0.16)`,
-                      color: activeFactSpec.accentHex,
-                    }}
-                  >
-                    <Zap className="h-3 w-3" />
-                  </span>
-                  <span
-                    className="text-[10.5px] font-bold tracking-wider uppercase dark:hidden"
-                    style={{ color: activeFactSpec.lightAccentHex }}
-                  >
-                    {activeFact.subjectName}
-                  </span>
-                  <span
-                    className="hidden text-[10.5px] font-bold tracking-wider uppercase dark:inline"
-                    style={{ color: activeFactSpec.accentHex }}
-                  >
-                    {activeFact.subjectName}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-slate-400/60"
-                  >
-                    ·
-                  </span>
-                  <span className="truncate text-[11px] font-semibold text-slate-800 dark:text-slate-100">
-                    {activeFact.title}
-                  </span>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-1">
-                  <span className="tabular-nums text-[10px] font-semibold text-slate-400 dark:text-slate-400">
-                    {(activeFactIndex ?? 0) + 1}/{MODULE_103_FLASH_FACTS.length}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleCycleFact()}
-                    aria-label="Next high-yield flash fact"
-                    title="Next Flash Fact"
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-600 transition-colors hover:bg-slate-900/12 hover:text-slate-950 dark:bg-white/[0.08] dark:text-slate-300 dark:hover:bg-white/16 dark:hover:text-white"
-                  >
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleDismissFact}
-                    aria-label="Dismiss flash fact"
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-900/[0.06] text-slate-500 transition-colors hover:bg-slate-900/12 hover:text-slate-950 dark:bg-white/[0.08] dark:text-slate-300 dark:hover:bg-white/16 dark:hover:text-white"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                </div>
-              </div>
-
-              <p className="mt-1.5 text-[11.5px] leading-snug text-slate-700 sm:text-[12px] dark:text-slate-200/90">
-                {activeFact.fact}
-              </p>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="brain-hint-pill"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18 }}
-              className="liquid-pill inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full px-3.5 py-1.5 text-[11px] font-medium text-slate-700 sm:text-[11.5px] dark:text-slate-200"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Rotate3d className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
-                <span className="tabular-nums">Drag 360°</span>
-              </span>
-              <span aria-hidden="true" className="opacity-35">
-                ·
-              </span>
-              <button
-                type="button"
-                onClick={() => handleCycleFact()}
-                className="inline-flex items-center gap-1 font-semibold text-violet-700 transition-opacity hover:opacity-80 dark:text-violet-300"
-              >
-                <Sparkles className="h-3 w-3" />
-                <span>Tap brain for pearl</span>
-              </button>
-              <span aria-hidden="true" className="hidden opacity-35 sm:inline">
-                ·
-              </span>
-              <span className="hidden items-center gap-1 sm:inline-flex">
-                {HOTSPOT_SPECS.map((spot) => (
-                  <button
-                    key={spot.id}
-                    type="button"
-                    onClick={() => handleSelectHotspot(spot.id)}
-                    aria-label={`Focus ${spot.label}`}
-                    title={spot.label}
-                    className={`h-2.5 w-2.5 rounded-full transition-transform hover:scale-125 ${
-                      selectedSubjectId === spot.id
-                        ? "scale-125 ring-2 ring-slate-900/25 dark:ring-white/60"
-                        : "opacity-85"
-                    }`}
-                    style={{ backgroundColor: spot.accentHex }}
-                  />
-                ))}
-              </span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
     </div>
   );
 }
