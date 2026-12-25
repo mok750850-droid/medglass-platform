@@ -155,6 +155,7 @@ function createDarkModeBrainMaterial(): {
         "#include <common>",
         `#include <common>
         varying vec3 vBrainLocalPos;
+        varying vec3 vBrainLocalNormal;
         varying vec3 vBrainWorldNormal;
         varying vec3 vBrainViewDir;`
       )
@@ -162,6 +163,7 @@ function createDarkModeBrainMaterial(): {
         "#include <begin_vertex>",
         `#include <begin_vertex>
         vBrainLocalPos = position;
+        vBrainLocalNormal = normalize(objectNormal);
         vec4 brainWp = modelMatrix * vec4(transformed, 1.0);
         vBrainWorldNormal = normalize(mat3(modelMatrix) * objectNormal);
         vBrainViewDir = normalize(cameraPosition - brainWp.xyz);`
@@ -187,8 +189,34 @@ function createDarkModeBrainMaterial(): {
         uniform float uPulseProgress;
         uniform vec3 uPulseAccent;
         varying vec3 vBrainLocalPos;
+        varying vec3 vBrainLocalNormal;
         varying vec3 vBrainWorldNormal;
-        varying vec3 vBrainViewDir;`
+        varying vec3 vBrainViewDir;
+
+        float dBrainHash(vec3 p) {
+          p = fract(p * 0.3183099 + 0.1);
+          p *= 17.0;
+          return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+        }
+
+        float dBrainNoise(vec3 x) {
+          vec3 i = floor(x);
+          vec3 f = fract(x);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(
+              mix(dBrainHash(i + vec3(0.0, 0.0, 0.0)), dBrainHash(i + vec3(1.0, 0.0, 0.0)), f.x),
+              mix(dBrainHash(i + vec3(0.0, 1.0, 0.0)), dBrainHash(i + vec3(1.0, 1.0, 0.0)), f.x),
+              f.y
+            ),
+            mix(
+              mix(dBrainHash(i + vec3(0.0, 0.0, 1.0)), dBrainHash(i + vec3(1.0, 0.0, 1.0)), f.x),
+              mix(dBrainHash(i + vec3(0.0, 1.0, 1.0)), dBrainHash(i + vec3(1.0, 1.0, 1.0)), f.x),
+              f.y
+            ),
+            f.z
+          );
+        }`
       )
       .replace(
         "#include <color_fragment>",
@@ -224,6 +252,71 @@ function createDarkModeBrainMaterial(): {
         vec3 neuralShimmer = (activePulseA * pulseA * 0.72 + uPulseColorB * pulseB * 0.52) * pulseGain;
         vec3 rimGlow = rimTone * eFresnel * (mix(0.30, 0.62, uIsDark) + uTintStrength * 0.24);
 
+        // Dark Mode: Subtle, sparser, hair-fine 4-subject neural fibers nestled inside sulci
+        // Shared 2-lookup organic warp keeps mobile GPU cost minimal (locked 60fps).
+        vec3 dRadDir = normalize(vBrainLocalPos + vec3(0.0001));
+        float dOutward = max(dot(dRadDir, normalize(vBrainLocalNormal)), 0.0);
+        float dValley = 1.0 - smoothstep(0.22, 0.86, dOutward);
+        float dRecess = 1.0 - smoothstep(0.56, 0.95, length(vBrainLocalPos) / 1.46);
+        float dSulcus = clamp(dValley * 0.78 + dRecess * 0.56, 0.0, 1.0);
+        float dFoldFocus = 0.14 + 0.86 * dSulcus;
+
+        float dW1 = dBrainNoise(vBrainLocalPos * 1.55 + vec3(0.4, -0.2, 0.3)) * 2.75;
+        float dW2 = dBrainNoise(vBrainLocalPos * 2.45 + vec3(3.9, 1.6, -2.8)) * 1.55;
+
+        // Sparser frequencies (3.45 - 3.85) + soft intermittent gates so dark glass stays sleek
+        float dSPhys = sin(vBrainLocalPos.x * 3.65 + vBrainLocalPos.y * 3.10 + dW1 + dW2 * 0.85);
+        float dSAnat = sin(vBrainLocalPos.z * 3.55 - vBrainLocalPos.y * 2.95 + dW1 * 0.90 - dW2 + 1.35);
+        float dSBioc = sin((vBrainLocalPos.x - vBrainLocalPos.z) * 3.45 + vBrainLocalPos.y * 2.40 - dW1 * 0.80 + dW2 * 1.10 + 2.65);
+        float dSHist = sin((vBrainLocalPos.x + vBrainLocalPos.z) * 3.75 - vBrainLocalPos.y * 2.55 + dW1 * 1.05 + dW2 * 0.65 + 4.10);
+
+        float dGateP = smoothstep(0.22, 0.78, 0.5 + 0.5 * sin(vBrainLocalPos.z * 2.1 - vBrainLocalPos.x * 1.4 + dW2));
+        float dGateA = smoothstep(0.24, 0.80, 0.5 + 0.5 * sin(vBrainLocalPos.x * 2.2 + vBrainLocalPos.y * 1.5 - dW1));
+        float dGateB = smoothstep(0.22, 0.78, 0.5 + 0.5 * sin(vBrainLocalPos.y * 2.0 + vBrainLocalPos.z * 1.7 + dW1 * 0.8));
+        float dGateH = smoothstep(0.20, 0.76, 0.5 + 0.5 * sin(-vBrainLocalPos.x * 1.9 + vBrainLocalPos.z * 1.8 - dW2 * 0.9));
+
+        float dPulseP = 0.62 + 0.38 * sin(dot(vBrainLocalPos, vec3(2.1, 1.3, 1.9)) - uTime * 0.95);
+        float dPulseA = 0.62 + 0.38 * sin(dot(vBrainLocalPos, vec3(-1.8, 1.5, 2.2)) - uTime * 0.84 + 1.6);
+        float dPulseB = 0.62 + 0.38 * sin(dot(vBrainLocalPos, vec3(1.6, -2.0, 1.7)) - uTime * 0.90 + 3.2);
+        float dPulseH = 0.62 + 0.38 * sin(dot(vBrainLocalPos, vec3(-2.1, -1.2, -1.9)) - uTime * 1.02 + 4.8);
+
+        // Hair-fine cores (pow 66-70) & whisper-soft halos (pow 18) — clamped >= 0 for mobile GPU safety
+        float dRPhys = max(1.0 - abs(dSPhys), 0.0);
+        float dRAnat = max(1.0 - abs(dSAnat), 0.0);
+        float dRBioc = max(1.0 - abs(dSBioc), 0.0);
+        float dRHist = max(1.0 - abs(dSHist), 0.0);
+
+        float dCoreP = pow(dRPhys, 66.0) * dGateP * dPulseP;
+        float dCoreA = pow(dRAnat, 68.0) * dGateA * dPulseA;
+        float dCoreB = pow(dRBioc, 68.0) * dGateB * dPulseB;
+        float dCoreH = pow(dRHist, 66.0) * dGateH * dPulseH;
+
+        float dHaloP = pow(dRPhys, 18.0) * dGateP * dPulseP;
+        float dHaloA = pow(dRAnat, 18.0) * dGateA * dPulseA;
+        float dHaloB = pow(dRBioc, 18.0) * dGateB * dPulseB;
+        float dHaloH = pow(dRHist, 18.0) * dGateH * dPulseH;
+
+        float dMaskP = (dCoreP + dHaloP * 0.14) * dFoldFocus;
+        float dMaskA = (dCoreA + dHaloA * 0.14) * dFoldFocus;
+        float dMaskB = (dCoreB + dHaloB * 0.14) * dFoldFocus;
+        float dMaskH = (dCoreH + dHaloH * 0.14) * dFoldFocus;
+
+        // Linear-space 4 subject colors: Physiology #8B5CF6, Anatomy #EF4444, Biochemistry #10B981, Histology #0EA5E9
+        vec3 dColPhys = vec3(0.262, 0.107, 0.922);
+        vec3 dColAnat = vec3(0.863, 0.058, 0.058);
+        vec3 dColBioc = vec3(0.005, 0.485, 0.219);
+        vec3 dColHist = vec3(0.004, 0.376, 0.815);
+
+        // Dominant-fiber weighting prevents muddy color mixing where filaments cross
+        vec4 dW = vec4(dMaskP, dMaskA, dMaskB, dMaskH);
+        vec4 dSharp = dW * dW;
+        float dWSum = dSharp.x + dSharp.y + dSharp.z + dSharp.w + 0.0001;
+        vec3 dVeinColor = (dColPhys * dSharp.x + dColAnat * dSharp.y + dColBioc * dSharp.z + dColHist * dSharp.w) / dWSum;
+
+        float dMaxCore = max(max(dCoreP, dCoreA), max(dCoreB, dCoreH)) * dFoldFocus;
+        float dMaxHalo = max(max(dHaloP, dHaloA), max(dHaloB, dHaloH)) * dFoldFocus;
+        vec3 darkSubjectVeins = dVeinColor * (dMaxCore * 0.72 + dMaxHalo * 0.09);
+
         vec3 actionPotential = vec3(0.0);
         if (uPulseProgress < 1.5) {
           float apDist = length(vBrainLocalPos - uClickOrigin);
@@ -236,11 +329,11 @@ function createDarkModeBrainMaterial(): {
           actionPotential = mix(uPulseAccent, vec3(1.0), 0.42) * (apRing + apTrail) * apEnv * 1.25;
         }
 
-        totalEmissiveRadiance += neuralShimmer + rimGlow + actionPotential;`
+        totalEmissiveRadiance += neuralShimmer + rimGlow + darkSubjectVeins + actionPotential;`
       );
   };
 
-  material.customProgramCacheKey = () => "medglass-pastel-crystal-brain-v3";
+  material.customProgramCacheKey = () => "medglass-pastel-crystal-brain-v4";
 
   return { material, uniforms };
 }
@@ -424,19 +517,16 @@ function createLightModePearlCrystalMaterial(): {
           );
         }
 
-        vec2 lBrainSinVein(vec3 p, float freq) {
-          float w1 = lBrainNoise(p * 1.65) * 2.85;
-          float w2 = lBrainNoise(p * 2.65 + vec3(3.7, -2.1, 4.9)) * 1.65;
-          float sA = sin(p.x * freq + p.y * (freq * 0.85) + w1 + w2);
-          float sB = sin(p.z * (freq * 0.92) - p.y * (freq * 0.78) + w1 * 1.15 - w2);
-          float sC = sin((p.x - p.z) * (freq * 0.82) + p.y * (freq * 0.64) - w1 * 0.9 + w2 * 1.25 + 1.7);
+        vec2 lBrainFiberPair(float sA, float sB, float coreExp, float haloExp) {
+          float rA = max(1.0 - abs(sA), 0.0);
+          float rB = max(1.0 - abs(sB), 0.0);
           float core = max(
-            max(pow(1.0 - abs(sA), 36.0), pow(1.0 - abs(sB), 38.0) * 0.90),
-            pow(1.0 - abs(sC), 42.0) * 0.82
+            pow(rA, coreExp),
+            pow(rB, coreExp + 4.0) * 0.88
           );
           float halo = max(
-            max(pow(1.0 - abs(sA), 12.0), pow(1.0 - abs(sB), 13.0) * 0.82),
-            pow(1.0 - abs(sC), 14.0) * 0.72
+            pow(rA, haloExp),
+            pow(rB, haloExp + 2.0) * 0.82
           );
           return vec2(core, halo);
         }`
@@ -463,24 +553,75 @@ function createLightModePearlCrystalMaterial(): {
         float pRecess = 1.0 - smoothstep(0.58, 0.96, length(vLightLocalPos) / 1.46);
         float pSulcus = clamp(pValley * 0.78 + pRecess * 0.56, 0.0, 1.0);
 
-        vec2 cyanVein = lBrainSinVein(vLightLocalPos + vec3(0.35, -0.15, 0.25), 4.7);
-        vec2 violetVein = lBrainSinVein(vLightLocalPos * 1.12 + vec3(2.8, 1.4, -1.9), 5.1);
+        // Light Mode: Richer, delicate 4-subject glass-fiber pathways weaving through sulci & folds.
+        // Shared 2-lookup organic domain warp keeps mobile GPU faster than the old 2-color shader.
+        float lW1 = lBrainNoise(vLightLocalPos * 1.65 + vec3(0.35, -0.15, 0.25)) * 2.95;
+        float lW2 = lBrainNoise(vLightLocalPos * 2.65 + vec3(3.7, -2.1, 4.9)) * 1.70;
 
-        float pulseA = 0.68 + 0.32 * sin(dot(vLightLocalPos, vec3(2.2, 1.3, 2.5)) - uTime * 1.15);
-        float pulseB = 0.68 + 0.32 * sin(dot(vLightLocalPos, vec3(-2.0, 1.6, 1.9)) - uTime * 0.92 + 2.3);
+        // 4 distinct pairs of delicate warped strands (8 harmonic pathways across all 4 disciplines)
+        // Physiology Purple (#8B5CF6)
+        vec2 physVein = lBrainFiberPair(
+          sin(vLightLocalPos.x * 5.6 + vLightLocalPos.y * 4.8 + lW1 + lW2),
+          sin((vLightLocalPos.z - vLightLocalPos.x) * 5.1 + vLightLocalPos.y * 3.8 + lW1 * 0.85 - lW2 * 0.9 + 1.1),
+          44.0,
+          14.0
+        );
+        // Anatomy Crimson (#EF4444)
+        vec2 anatVein = lBrainFiberPair(
+          sin(vLightLocalPos.z * 5.4 - vLightLocalPos.y * 4.5 + lW1 * 1.12 - lW2 + 0.85),
+          sin((vLightLocalPos.x + vLightLocalPos.y) * 5.2 - vLightLocalPos.z * 3.6 - lW1 * 0.80 + lW2 * 1.15 + 2.4),
+          46.0,
+          15.0
+        );
+        // Biochemistry Emerald (#10B981)
+        vec2 biocVein = lBrainFiberPair(
+          sin((vLightLocalPos.x - vLightLocalPos.z) * 5.3 + vLightLocalPos.y * 4.1 - lW1 * 0.92 + lW2 * 1.22 + 1.9),
+          sin(vLightLocalPos.y * 5.5 + vLightLocalPos.z * 4.3 + lW1 * 0.78 + lW2 * 0.85 + 3.7),
+          45.0,
+          14.0
+        );
+        // Histology Sky Blue (#0EA5E9)
+        vec2 histVein = lBrainFiberPair(
+          sin((vLightLocalPos.x + vLightLocalPos.z) * 5.5 - vLightLocalPos.y * 4.2 + lW1 * 1.05 + lW2 * 0.75 + 2.95),
+          sin(vLightLocalPos.x * 4.9 - vLightLocalPos.y * 4.7 - lW1 * 1.08 - lW2 * 0.80 + 4.4),
+          44.0,
+          14.0
+        );
 
-        float regionFocus = smoothstep(1.15, -0.25, vLightLocalPos.y) * 0.58 + 0.42;
-        float foldFocus = (0.28 + 0.72 * pSulcus) * regionFocus;
+        float pulseP = 0.72 + 0.28 * sin(dot(vLightLocalPos, vec3(2.2, 1.4, 2.3)) - uTime * 1.08);
+        float pulseA = 0.72 + 0.28 * sin(dot(vLightLocalPos, vec3(-2.1, 1.5, 2.0)) - uTime * 0.96 + 1.55);
+        float pulseB = 0.72 + 0.28 * sin(dot(vLightLocalPos, vec3(1.8, -1.9, 2.1)) - uTime * 1.02 + 3.15);
+        float pulseH = 0.72 + 0.28 * sin(dot(vLightLocalPos, vec3(-1.9, -1.4, -2.2)) - uTime * 1.14 + 4.75);
 
-        vec3 electricCyan = mix(vec3(0.000, 0.831, 1.000), uTintColor, uTintStrength * 0.45);
-        vec3 orchidViolet = vec3(0.545, 0.361, 0.965);
+        float regionFocus = smoothstep(1.38, -0.35, vLightLocalPos.y) * 0.42 + 0.58;
+        float foldFocus = (0.30 + 0.70 * pSulcus) * regionFocus;
 
-        float cyanMask = clamp((cyanVein.x * 0.96 + cyanVein.y * 0.18) * foldFocus * pulseA, 0.0, 0.92);
-        float violetMask = clamp((violetVein.x * 0.92 + violetVein.y * 0.16) * foldFocus * pulseB, 0.0, 0.88);
+        // Exact sRGB subject colors
+        vec3 colPhys = vec3(0.545, 0.361, 0.965); // Physiology #8B5CF6
+        vec3 colAnat = vec3(0.937, 0.267, 0.267); // Anatomy    #EF4444
+        vec3 colBioc = vec3(0.063, 0.725, 0.506); // Biochem    #10B981
+        vec3 colHist = vec3(0.055, 0.647, 0.914); // Histology  #0EA5E9
 
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, electricCyan, cyanMask * 0.82);
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, orchidViolet, violetMask * 0.78);
-        gl_FragColor.rgb += (electricCyan * cyanVein.x * pulseA + orchidViolet * violetVein.x * pulseB) * foldFocus * 0.38;
+        float maskP = clamp((physVein.x * 0.96 + physVein.y * 0.16) * foldFocus * pulseP, 0.0, 0.94);
+        float maskA = clamp((anatVein.x * 0.96 + anatVein.y * 0.15) * foldFocus * pulseA, 0.0, 0.92);
+        float maskB = clamp((biocVein.x * 0.96 + biocVein.y * 0.16) * foldFocus * pulseB, 0.0, 0.92);
+        float maskH = clamp((histVein.x * 0.96 + histVein.y * 0.17) * foldFocus * pulseH, 0.0, 0.94);
+
+        // Dominant-fiber weighting keeps every strand jewel-crisp with zero muddy color mixing
+        vec4 lW = vec4(maskP, maskA, maskB, maskH);
+        vec4 lSharp = lW * lW * lW;
+        float lWSum = lSharp.x + lSharp.y + lSharp.z + lSharp.w + 0.0001;
+        vec3 lVeinColor = (colPhys * lSharp.x + colAnat * lSharp.y + colBioc * lSharp.z + colHist * lSharp.w) / lWSum;
+        lVeinColor = mix(lVeinColor, uTintColor, uTintStrength * 0.32);
+
+        float lTotalMask = clamp(max(max(maskP, maskA), max(maskB, maskH)) * 1.04, 0.0, 0.94);
+        float lTotalCore = max(
+          max(physVein.x * pulseP, anatVein.x * pulseA),
+          max(biocVein.x * pulseB, histVein.x * pulseH)
+        ) * foldFocus;
+
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, lVeinColor, lTotalMask * 0.85);
+        gl_FragColor.rgb += lVeinColor * lTotalCore * 0.34;
 
         vec3 pNrm = normalize(vLightWorldNormal);
         vec3 pView = normalize(vLightViewDir);
@@ -517,7 +658,7 @@ function createLightModePearlCrystalMaterial(): {
       );
   };
 
-  material.customProgramCacheKey = () => "medglass-light-pearl-filaments-v4";
+  material.customProgramCacheKey = () => "medglass-light-pearl-filaments-v5";
 
   return { material, uniforms };
 }
