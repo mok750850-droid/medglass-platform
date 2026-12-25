@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import type { SubjectMeta } from "@/types/curriculum";
 
 interface IconProps {
@@ -6,39 +7,39 @@ interface IconProps {
   strokeWidth?: number;
 }
 
-export function BrandMark({ className = "h-6 w-6" }: IconProps) {
+interface BrandMarkProps {
+  className?: string;
+  priority?: boolean;
+}
+
+export function BrandMark({
+  className = "h-8 w-8 rounded-[9px]",
+  priority = false,
+}: BrandMarkProps) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+    <span
+      className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden shadow-[0_2px_8px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/10 dark:shadow-[0_2px_10px_rgba(0,0,0,0.48)] dark:ring-white/15 ${className}`}
       aria-hidden="true"
     >
-      <rect
-        x="2.5"
-        y="2.5"
-        width="27"
-        height="27"
-        rx="9"
-        className="fill-sky-500/15 stroke-current"
-        strokeWidth="1.5"
+      <Image
+        src="/images/medglass-logo-light.jpg"
+        alt=""
+        width={144}
+        height={144}
+        quality={100}
+        priority={priority}
+        className="h-full w-full object-cover scale-[1.28] select-none dark:hidden"
       />
-      <path
-        d="M16 8.5V23.5M8.5 16H23.5"
-        stroke="currentColor"
-        strokeWidth="2.1"
-        strokeLinecap="round"
+      <Image
+        src="/images/medglass-logo-dark.jpg"
+        alt=""
+        width={144}
+        height={144}
+        quality={100}
+        priority={priority}
+        className="hidden h-full w-full object-cover scale-[1.28] select-none dark:block"
       />
-      <circle
-        cx="16"
-        cy="16"
-        r="3.25"
-        className="fill-white dark:fill-[#03060E]"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-    </svg>
+    </span>
   );
 }
 

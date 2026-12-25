@@ -165,10 +165,8 @@ export function StudentAuthForm({ initialMode }: StudentAuthFormProps) {
 
         <div className="relative">
           {/* Header */}
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-500/25 bg-violet-500/12 text-violet-700 dark:border-violet-400/30 dark:bg-violet-400/15 dark:text-violet-300">
-              <BrandMark className="h-6 w-6" />
-            </span>
+          <div className="flex items-center gap-3.5">
+            <BrandMark className="h-12 w-12 rounded-xl" priority />
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider text-emerald-700 uppercase dark:text-emerald-300">
                 <Sparkles className="h-3 w-3" />

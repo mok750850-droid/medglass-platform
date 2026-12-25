@@ -16,10 +16,8 @@ export function Footer() {
           {/* Brand Column */}
           <div className="col-span-2 space-y-3 lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 dark:bg-white/10 dark:text-white">
-                <BrandMark className="h-5 w-5" />
-              </span>
-              <span className="font-serif text-2xl text-slate-950 dark:text-white">
+              <BrandMark className="h-8 w-8 rounded-[9px] sm:h-9 sm:w-9 sm:rounded-[10px]" />
+              <span className="font-serif text-2xl leading-none tracking-tight text-slate-950 dark:text-white">
                 {BRAND_NAME}
               </span>
             </Link>

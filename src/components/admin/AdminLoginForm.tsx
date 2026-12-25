@@ -119,10 +119,8 @@ export function AdminLoginForm() {
         />
 
         <div className="relative">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-500/25 bg-violet-500/12 text-violet-700 dark:border-violet-400/30 dark:bg-violet-400/15 dark:text-violet-300">
-              <BrandMark className="h-6 w-6" />
-            </span>
+          <div className="flex items-center gap-3.5">
+            <BrandMark className="h-12 w-12 rounded-xl" priority />
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white/75 px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider text-slate-600 uppercase dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-300">
                 <ShieldCheck className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />

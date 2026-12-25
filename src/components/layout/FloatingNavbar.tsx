@@ -202,11 +202,12 @@ export function FloatingNavbar() {
               prefetch={true}
               onPointerDown={() => setOptimisticId("home")}
               onClick={() => setOptimisticId("home")}
-              className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-full py-1 pr-2.5 pl-1.5 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-3"
+              className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-full py-1 pr-2.5 pl-1 transition-opacity hover:opacity-90 sm:gap-2.5 sm:pr-3"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 dark:bg-white/10 dark:text-white">
-                <BrandMark className="h-5 w-5" />
-              </span>
+              <BrandMark
+                className="h-8 w-8 rounded-[9px] sm:h-[34px] sm:w-[34px]"
+                priority
+              />
               <span className="font-serif text-[21px] leading-none tracking-tight text-slate-900 dark:text-white">
                 {BRAND_NAME}
               </span>

@@ -601,12 +601,12 @@ function createLightModePearlCrystalMaterial(): {
           46.0,
           15.0
         );
-        // Biochemistry Emerald (#059669 / #10B981) — boosted contrast & slight prominence against bright pearl glass
+        // Biochemistry Emerald (#059669 / #10B981) — balanced in equal harmony with purple, crimson, and sky-blue
         vec2 biocVein = lBrainFiberPair(
           sin((vLightLocalPos.x - vLightLocalPos.z) * 5.65 + vLightLocalPos.y * 4.35 - lW1 * 0.92 + lW2 * 1.22 + 1.9),
           sin(vLightLocalPos.y * 5.75 + vLightLocalPos.z * 4.55 + lW1 * 0.78 + lW2 * 0.85 + 3.7),
-          35.0,
-          11.0
+          42.0,
+          14.0
         );
         // Histology Sky Blue (#0EA5E9)
         vec2 histVein = lBrainFiberPair(
@@ -618,22 +618,22 @@ function createLightModePearlCrystalMaterial(): {
 
         float pulseP = 0.72 + 0.28 * sin(dot(vLightLocalPos, vec3(2.2, 1.4, 2.3)) - uTime * 1.08);
         float pulseA = 0.72 + 0.28 * sin(dot(vLightLocalPos, vec3(-2.1, 1.5, 2.0)) - uTime * 0.96 + 1.55);
-        float pulseB = 0.80 + 0.20 * sin(dot(vLightLocalPos, vec3(1.8, -1.9, 2.1)) - uTime * 1.02 + 3.15);
+        float pulseB = 0.72 + 0.28 * sin(dot(vLightLocalPos, vec3(1.8, -1.9, 2.1)) - uTime * 1.02 + 3.15);
         float pulseH = 0.72 + 0.28 * sin(dot(vLightLocalPos, vec3(-1.9, -1.4, -2.2)) - uTime * 1.14 + 4.75);
 
         float regionFocus = smoothstep(1.38, -0.35, vLightLocalPos.y) * 0.42 + 0.58;
         float foldFocus = (0.30 + 0.70 * pSulcus) * regionFocus;
-        float biocFoldFocus = (0.42 + 0.58 * pSulcus) * (smoothstep(1.38, -0.35, vLightLocalPos.y) * 0.30 + 0.70);
+        float biocFoldFocus = (0.31 + 0.69 * pSulcus) * regionFocus;
 
-        // Jewel-saturated sRGB subject colors (deeper #059669 -> #10B981 emerald for crisp contrast on white pearl glass)
+        // Jewel-saturated sRGB subject colors balanced across all 4 disciplines on bright pearl glass
         vec3 colPhys = vec3(0.545, 0.361, 0.965); // Physiology #8B5CF6
         vec3 colAnat = vec3(0.937, 0.267, 0.267); // Anatomy    #EF4444
-        vec3 colBioc = vec3(0.014, 0.615, 0.405); // Biochem    #059669 / #10B981 deep emerald
+        vec3 colBioc = vec3(0.032, 0.635, 0.435); // Biochem    #059669 / #10B981 balanced emerald
         vec3 colHist = vec3(0.055, 0.647, 0.914); // Histology  #0EA5E9
 
         float maskP = clamp((physVein.x * 0.96 + physVein.y * 0.16) * foldFocus * pulseP, 0.0, 0.94);
         float maskA = clamp((anatVein.x * 0.96 + anatVein.y * 0.15) * foldFocus * pulseA, 0.0, 0.92);
-        float maskB = clamp((biocVein.x * 1.18 + biocVein.y * 0.28) * biocFoldFocus * pulseB, 0.0, 0.98);
+        float maskB = clamp((biocVein.x * 0.92 + biocVein.y * 0.15) * biocFoldFocus * pulseB, 0.0, 0.88);
         float maskH = clamp((histVein.x * 0.96 + histVein.y * 0.17) * foldFocus * pulseH, 0.0, 0.94);
 
         // Dominant-fiber weighting keeps every strand jewel-crisp with zero muddy color mixing
@@ -650,9 +650,9 @@ function createLightModePearlCrystalMaterial(): {
           max(biocVein.x * pulseB * biocFoldFocus, histVein.x * pulseH * foldFocus)
         );
 
-        // Higher opacity & restrained additive lift on emerald prevents pastel washout on white glass
-        float veinOpacity = mix(0.85, 0.95, biocDom);
-        float veinGlowBoost = mix(0.34, 0.14, biocDom);
+        // Toned-down opacity & restrained glow on emerald keeps all 4 subject veins in equal visual balance
+        float veinOpacity = mix(0.85, 0.78, biocDom);
+        float veinGlowBoost = mix(0.34, 0.16, biocDom);
         gl_FragColor.rgb = mix(gl_FragColor.rgb, lVeinColor, lTotalMask * veinOpacity);
         gl_FragColor.rgb += lVeinColor * lTotalCore * veinGlowBoost;
 
@@ -691,7 +691,7 @@ function createLightModePearlCrystalMaterial(): {
       );
   };
 
-  material.customProgramCacheKey = () => "medglass-light-pearl-filaments-v6";
+  material.customProgramCacheKey = () => "medglass-light-pearl-filaments-v7";
 
   return { material, uniforms };
 }
