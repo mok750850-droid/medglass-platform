@@ -63,26 +63,8 @@ export function SubjectHubView({
       <section>
         <LiquidCard
           accentRgb={subject.accentRgb}
-          accentRim
-          className="relative overflow-hidden rounded-[32px] p-6 sm:p-9"
+          className={`subject-hero-card subject-hero-card-${subject.id} relative overflow-hidden rounded-[32px] p-6 sm:p-9`}
         >
-          {/* Light Mode: Rich signature subject wash behind glass */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 dark:hidden"
-            style={{
-              background: `radial-gradient(64% 68% at 95% 8%, rgba(${subject.lightAccentRgb}, 0.22) 0%, rgba(${subject.lightAccentRgb}, 0.08) 46%, transparent 78%), radial-gradient(48% 52% at 6% 94%, rgba(${subject.lightAccentRgb}, 0.11) 0%, transparent 72%)`,
-            }}
-          />
-          {/* Dark Mode: Restrained corner wash */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden dark:block"
-            style={{
-              background: `radial-gradient(50% 60% at 95% 8%, rgba(${subject.accentRgb}, 0.18) 0%, rgba(${subject.accentRgb}, 0.04) 50%, transparent 78%)`,
-            }}
-          />
-
           <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <div className="flex items-center gap-4 sm:gap-5">
@@ -115,15 +97,26 @@ export function SubjectHubView({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className="tabular-nums rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase"
+                      className="tabular-nums rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase dark:hidden"
                       style={{
-                        backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                        backgroundColor: `rgba(${subject.lightAccentRgb}, 0.13)`,
+                        borderColor: `rgba(${subject.lightAccentRgb}, 0.24)`,
+                        color: subject.lightAccentHex,
+                      }}
+                    >
+                      Module 103
+                    </span>
+                    <span
+                      className="tabular-nums hidden rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase dark:inline-flex"
+                      style={{
+                        backgroundColor: `rgba(${subject.accentRgb}, 0.18)`,
+                        borderColor: `rgba(${subject.accentRgb}, 0.30)`,
                         color: subject.accentHex,
                       }}
                     >
                       Module 103
                     </span>
-                    <span className="rounded-full border border-slate-900/10 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                    <span className="rounded-full border border-slate-900/10 bg-white/85 px-3 py-1 text-[11.5px] font-semibold text-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:border-white/12 dark:bg-slate-950/45 dark:text-slate-200 dark:shadow-none">
                       {subject.examWeight}
                     </span>
                   </div>
@@ -135,24 +128,36 @@ export function SubjectHubView({
               </div>
 
               <p
-                className="mt-4 text-base font-medium"
+                className="mt-4 text-base font-semibold dark:hidden"
+                style={{ color: subject.lightAccentHex }}
+              >
+                {subject.subtitle}
+              </p>
+              <p
+                className="mt-4 hidden text-base font-medium dark:block"
                 style={{ color: subject.accentHex }}
               >
                 {subject.subtitle}
               </p>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300/90">
+              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200/90">
                 {subject.description}
               </p>
             </div>
 
             {/* Progress Summary Pill Card (zero nested backdrop-filter) */}
-            <div className="w-full shrink-0 rounded-2xl border border-slate-900/8 bg-white/75 p-4 lg:w-72 dark:border-white/10 dark:bg-white/[0.05]">
+            <div className="w-full shrink-0 rounded-2xl border border-slate-900/10 bg-white/82 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] lg:w-72 dark:border-white/12 dark:bg-slate-950/45 dark:shadow-none">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                   Local Study Progress
                 </span>
                 <span
-                  className="tabular-nums text-xs font-bold"
+                  className="tabular-nums text-xs font-bold dark:hidden"
+                  style={{ color: subject.lightAccentHex }}
+                >
+                  {watchedCount}/{module103Lectures.length} Watched
+                </span>
+                <span
+                  className="tabular-nums hidden text-xs font-bold dark:inline"
                   style={{ color: subject.accentHex }}
                 >
                   {watchedCount}/{module103Lectures.length} Watched
@@ -173,7 +178,7 @@ export function SubjectHubView({
                   }}
                 />
               </div>
-              <div className="tabular-nums mt-3 flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <div className="tabular-nums mt-3 flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300">
                 <span>{subject.mcqPoolCount} Verified MCQs</span>
                 <span>Light &amp; Dark PDFs</span>
               </div>
@@ -497,11 +502,6 @@ export function SubjectHubView({
                         {/* Full Subject-Colored Translucent Apple Liquid Glass "Start Watching" Pill */}
                         <Link
                           href={`/watch/${lecture.id}`}
-                          style={
-                            {
-                              "--subj-watch-rgb": subject.accentRgb,
-                            } as React.CSSProperties
-                          }
                           className={`subject-watch-capsule subject-liquid-cta-${subject.id} group/cta inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold tracking-tight text-white lg:w-auto`}
                         >
                           <Play className="h-3.5 w-3.5 shrink-0 fill-current text-white transition-transform duration-200 group-hover/cta:scale-110" />

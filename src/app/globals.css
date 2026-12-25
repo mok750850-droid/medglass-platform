@@ -242,11 +242,12 @@ body {
   color: transparent;
 }
 
+/* Dark Mode: Luminous Blue-to-Violet Gradient harmonizing with the 3D glass brain */
 .dark .hero-accent-gradient {
-  background-image: none;
-  -webkit-background-clip: border-box;
-  background-clip: border-box;
-  color: #e2e8f0;
+  background-image: linear-gradient(120deg, #38bdf8 0%, #60a5fa 46%, #a78bfa 78%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Primary Crystal Liquid Glass CTA Button (Light Mode: Sleek Obsidian Black Apple Pill) */
@@ -534,7 +535,7 @@ body {
 .subject-liquid-cta-physiology {
   --subj-rgb: 124, 58, 237;
   --subj-dark-rgb: 139, 92, 246;
-  --subj-watch-rgb: 167, 139, 250;
+  --subj-watch-rgb: 139, 55, 255;
   --subj-light-text: #5b21b6;
   --subj-dark-text: #ede9fe;
 }
@@ -542,7 +543,7 @@ body {
 .subject-liquid-cta-anatomy {
   --subj-rgb: 220, 38, 38;
   --subj-dark-rgb: 239, 68, 68;
-  --subj-watch-rgb: 255, 77, 109;
+  --subj-watch-rgb: 239, 35, 60;
   --subj-light-text: #991b1b;
   --subj-dark-text: #fee2e2;
 }
@@ -558,42 +559,116 @@ body {
 .subject-liquid-cta-histology {
   --subj-rgb: 2, 132, 199;
   --subj-dark-rgb: 14, 165, 233;
-  --subj-watch-rgb: 56, 189, 248;
+  --subj-watch-rgb: 14, 165, 233;
   --subj-light-text: #075985;
   --subj-dark-text: #e0f2fe;
 }
 
 /* =====================================================================
-   FULL SUBJECT-COLORED APPLE LIQUID GLASS "START WATCHING" PILL
-   Exact hue/shade match to each subject's accent text color token
-   (subject.accentHex / subject.accentRgb):
-   - Physiology:   #A78BFA (167, 139, 250)
-   - Anatomy:      #FF4D6D (255, 77, 109)
-   - Biochemistry: #10B981 (16, 185, 129)
-   - Histology:    #38BDF8 (56, 189, 248)
-   Preserves the exact translucent Liquid Glass blur(14px) saturate(190%),
-   luminous translucent glass border, top-edge refraction highlight,
-   soft colored ambient glow shadow, and crisp white text & play icon.
+   SOFT TINTED FROSTED-GLASS SUBJECT HERO BANNER CARD
+   Matches the refined soft tinted frosted-glass wash and delicate
+   tinted border of the active case card inside Mini Clinical Cases:
+   - Light Mode: ~0.12 -> 0.05 subject tint wash + 0.28 tinted border
+   - Dark Mode:  ~0.20 subject tint -> rgba(8,12,24,0.62) smoked glass
+   ===================================================================== */
+.subject-hero-card-physiology {
+  --hero-light-rgb: 124, 58, 237;
+  --hero-dark-rgb: 139, 92, 246;
+}
+
+.subject-hero-card-anatomy {
+  --hero-light-rgb: 225, 29, 72;
+  --hero-dark-rgb: 244, 63, 94;
+}
+
+.subject-hero-card-biochemistry {
+  --hero-light-rgb: 5, 150, 105;
+  --hero-dark-rgb: 16, 185, 129;
+}
+
+.subject-hero-card-histology {
+  --hero-light-rgb: 2, 132, 199;
+  --hero-dark-rgb: 14, 165, 233;
+}
+
+.subject-hero-card {
+  background-color: rgba(255, 255, 255, 0.52);
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--hero-light-rgb, 124, 58, 237), 0.12) 0%,
+    rgba(var(--hero-light-rgb, 124, 58, 237), 0.05) 100%
+  );
+  border: 1px solid rgba(var(--hero-light-rgb, 124, 58, 237), 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    0 14px 36px -8px rgba(var(--hero-light-rgb, 124, 58, 237), 0.14),
+    0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.subject-hero-card:hover {
+  border-color: rgba(var(--hero-light-rgb, 124, 58, 237), 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    inset 1px 0 0 rgba(255, 255, 255, 0.62),
+    0 18px 42px -8px rgba(var(--hero-light-rgb, 124, 58, 237), 0.18),
+    0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.dark .subject-hero-card {
+  background-color: transparent;
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--hero-dark-rgb, 139, 92, 246), 0.20) 0%,
+    rgba(8, 12, 24, 0.62) 100%
+  );
+  border: 1px solid rgba(var(--hero-dark-rgb, 139, 92, 246), 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 20px 48px -10px rgba(0, 0, 0, 0.68),
+    0 6px 24px -8px rgba(var(--hero-dark-rgb, 139, 92, 246), 0.22);
+}
+
+.dark .subject-hero-card:hover {
+  border-color: rgba(var(--hero-dark-rgb, 139, 92, 246), 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 24px 54px -10px rgba(0, 0, 0, 0.74),
+    0 8px 28px -8px rgba(var(--hero-dark-rgb, 139, 92, 246), 0.28);
+}
+
+/* =====================================================================
+   VIVID TRANSLUCENT APPLE LIQUID GLASS "START WATCHING" PILL
+   Jewel-toned ~0.72 translucent glass fill deepening on hover:
+   - Physiology:   rgba(139, 55, 255, 0.72)  vivid violet
+   - Anatomy:      rgba(239, 35, 60, 0.72)   vivid crimson
+   - Biochemistry: rgba(16, 185, 129, 0.72)  vivid emerald
+   - Histology:    rgba(14, 165, 233, 0.72)  vivid sky-blue
+   Preserves translucent Liquid Glass blur(14px) saturate(220%), crisp
+   luminous translucent border, top specular edge refraction, soft
+   colored ambient glow, and crisp white text & play icon.
    ===================================================================== */
 .subject-watch-capsule {
   position: relative;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.24);
-  background-color: rgba(var(--subj-watch-rgb, 167, 139, 250), 0.62);
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.28);
+  background-color: rgba(var(--subj-watch-rgb, 139, 55, 255), 0.72);
   background-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.05) 52%,
-    rgba(0, 0, 0, 0.08) 100%
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 52%,
+    rgba(0, 0, 0, 0.10) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.45);
-  -webkit-backdrop-filter: blur(14px) saturate(190%);
-  backdrop-filter: blur(14px) saturate(190%);
+  -webkit-backdrop-filter: blur(14px) saturate(220%);
+  backdrop-filter: blur(14px) saturate(220%);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.60),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.10),
-    0 10px 26px -6px rgba(var(--subj-watch-rgb, 167, 139, 250), 0.48),
-    0 3px 10px -2px rgba(var(--subj-watch-rgb, 167, 139, 250), 0.30);
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.12),
+    0 10px 26px -6px rgba(var(--subj-watch-rgb, 139, 55, 255), 0.54),
+    0 3px 10px -2px rgba(var(--subj-watch-rgb, 139, 55, 255), 0.34);
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -604,13 +679,13 @@ body {
 .subject-watch-capsule:hover {
   transform: translateY(-2px);
   color: #ffffff;
-  background-color: rgba(var(--subj-watch-rgb, 167, 139, 250), 0.78);
+  background-color: rgba(var(--subj-watch-rgb, 139, 55, 255), 0.86);
   border-color: rgba(255, 255, 255, 0.62);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.76),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.14),
-    0 14px 32px -6px rgba(var(--subj-watch-rgb, 167, 139, 250), 0.64),
-    0 4px 14px -2px rgba(var(--subj-watch-rgb, 167, 139, 250), 0.40);
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.16),
+    0 14px 32px -6px rgba(var(--subj-watch-rgb, 139, 55, 255), 0.68),
+    0 4px 14px -2px rgba(var(--subj-watch-rgb, 139, 55, 255), 0.44);
 }
 
 .subject-watch-capsule:active {
@@ -619,22 +694,22 @@ body {
 
 .dark .subject-watch-capsule {
   color: #ffffff;
-  background-color: rgba(var(--subj-watch-rgb, 167, 139, 250), 0.56);
+  background-color: rgba(var(--subj-watch-rgb, 139, 55, 255), 0.72);
   border-color: rgba(255, 255, 255, 0.45);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.60),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.20),
-    0 12px 30px -6px rgba(var(--subj-watch-rgb, 167, 139, 250), 0.54),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.22),
+    0 12px 30px -6px rgba(var(--subj-watch-rgb, 139, 55, 255), 0.60),
     0 4px 14px rgba(0, 0, 0, 0.42);
 }
 
 .dark .subject-watch-capsule:hover {
   color: #ffffff;
-  background-color: rgba(var(--subj-watch-rgb, 167, 139, 250), 0.74);
+  background-color: rgba(var(--subj-watch-rgb, 139, 55, 255), 0.86);
   border-color: rgba(255, 255, 255, 0.64);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.78),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.22),
-    0 16px 36px -6px rgba(var(--subj-watch-rgb, 167, 139, 250), 0.68),
+    inset 0 1px 1px rgba(255, 255, 255, 0.80),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.24),
+    0 16px 36px -6px rgba(var(--subj-watch-rgb, 139, 55, 255), 0.74),
     0 6px 18px rgba(0, 0, 0, 0.50);
 }

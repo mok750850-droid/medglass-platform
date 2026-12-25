@@ -155,7 +155,7 @@ export function HomeView({
 
               <h1 className="font-serif text-[34px] leading-[1.04] tracking-[-0.02em] text-slate-950 sm:text-6xl xl:text-[64px] dark:text-white">
                 Preclinical medicine,{" "}
-                <span className="hero-accent-gradient italic">
+                <span className="hero-accent-gradient inline-block px-1.5 -mx-1.5 py-0.5 -my-0.5 italic">
                   distilled to glass-clear mastery.
                 </span>
               </h1>
