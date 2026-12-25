@@ -494,14 +494,12 @@ export function SubjectHubView({
                           </div>
                         </div>
 
-                        {/* Sleek Apple Liquid Glass Capsule with Jewel Subject-Colored Play Emblem */}
+                        {/* Full Subject-Colored Translucent Apple Liquid Glass "Start Watching" Pill */}
                         <Link
                           href={`/watch/${lecture.id}`}
-                          className={`subject-watch-capsule subject-liquid-cta-${subject.id} inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2.5 rounded-full py-1.5 pr-4.5 pl-1.5 text-[13px] font-semibold tracking-tight lg:w-auto`}
+                          className={`subject-watch-capsule subject-liquid-cta-${subject.id} group/cta inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold tracking-tight text-white lg:w-auto`}
                         >
-                          <span className="subject-play-emblem flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
-                            <Play className="ml-0.5 h-3 w-3 fill-current" />
-                          </span>
+                          <Play className="h-3.5 w-3.5 shrink-0 fill-current text-white transition-transform duration-200 group-hover/cta:scale-110" />
                           <span>
                             {isWatched ? "Rewatch Lecture" : "Start Watching"}
                           </span>

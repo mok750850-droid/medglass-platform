@@ -145,6 +145,8 @@ export interface LectureProgress {
   lastPositionSeconds: number;
   updatedAt: string;
   quizAnswers: Record<string, number>;
+  bookmarkedQuestionIds?: string[];
+  mistakeQuestionIds?: string[];
 }
 
 export interface UserProgressStore {

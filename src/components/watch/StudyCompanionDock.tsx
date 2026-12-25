@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Bookmark,
   CheckCircle2,
   Download,
   ExternalLink,
@@ -216,8 +217,14 @@ export function StudyCompanionDock({
     Record<string, boolean>
   >({});
 
-  const { getLectureProgress, recordQuizAnswer, resetLectureQuiz, hydrated } =
-    useProgress();
+  const {
+    getLectureProgress,
+    recordQuizAnswer,
+    toggleBookmark,
+    isBookmarked,
+    resetLectureQuiz,
+    hydrated,
+  } = useProgress();
 
   const progress = hydrated ? getLectureProgress(lecture.id) : undefined;
   const quizAnswers = progress?.quizAnswers ?? {};
@@ -494,20 +501,56 @@ export function StudyCompanionDock({
                             </span>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => toggleExplanation(question.id)}
-                            aria-expanded={isDrawerOpen}
-                            aria-label={`Toggle explanation for question ${qIndex + 1}`}
-                            title="Toggle clinical explanation"
-                            className={`flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold transition-colors sm:h-7 sm:w-7 ${
-                              isDrawerOpen
-                                ? "border-sky-500/40 bg-sky-500/18 text-sky-700 dark:text-sky-300"
-                                : "border-slate-900/12 bg-white/85 text-slate-600 hover:border-slate-900/25 hover:text-slate-950 dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/14 dark:hover:text-white"
-                            }`}
-                          >
-                            ?
-                          </button>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                toggleBookmark(lecture.id, question.id)
+                              }
+                              aria-pressed={
+                                hydrated && isBookmarked(lecture.id, question.id)
+                              }
+                              aria-label={
+                                hydrated && isBookmarked(lecture.id, question.id)
+                                  ? `Remove bookmark for question ${qIndex + 1}`
+                                  : `Bookmark question ${qIndex + 1} for review`
+                              }
+                              title={
+                                hydrated && isBookmarked(lecture.id, question.id)
+                                  ? "Saved to Mistakes & Saved Review"
+                                  : "Save to Mistakes & Saved Review"
+                              }
+                              className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors sm:h-7 sm:w-7 ${
+                                hydrated && isBookmarked(lecture.id, question.id)
+                                  ? "border-rose-500/40 bg-rose-500/15 text-rose-600 dark:text-rose-300"
+                                  : "border-slate-900/12 bg-white/85 text-slate-500 hover:border-slate-900/25 hover:text-slate-950 dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/14 dark:hover:text-white"
+                              }`}
+                            >
+                              <Bookmark
+                                className={`h-3.5 w-3.5 ${
+                                  hydrated &&
+                                  isBookmarked(lecture.id, question.id)
+                                    ? "fill-current"
+                                    : ""
+                                }`}
+                              />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => toggleExplanation(question.id)}
+                              aria-expanded={isDrawerOpen}
+                              aria-label={`Toggle explanation for question ${qIndex + 1}`}
+                              title="Toggle clinical explanation"
+                              className={`flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold transition-colors sm:h-7 sm:w-7 ${
+                                isDrawerOpen
+                                  ? "border-sky-500/40 bg-sky-500/18 text-sky-700 dark:text-sky-300"
+                                  : "border-slate-900/12 bg-white/85 text-slate-600 hover:border-slate-900/25 hover:text-slate-950 dark:border-white/14 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/14 dark:hover:text-white"
+                              }`}
+                            >
+                              ?
+                            </button>
+                          </div>
                         </div>
 
                         {/* Stem */}
@@ -547,7 +590,8 @@ export function StudyCompanionDock({
                                   recordQuizAnswer(
                                     lecture.id,
                                     question.id,
-                                    optIdx
+                                    optIdx,
+                                    optIdx === question.correctIndex
                                   );
                                 }}
                                 className={`tabular-nums flex min-h-[46px] w-full items-start gap-2.5 rounded-xl border px-3 py-3 text-left text-[13px] leading-snug transition-colors sm:min-h-0 sm:py-2.5 sm:text-[12.5px] ${optionClass}`}

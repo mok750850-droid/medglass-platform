@@ -23,9 +23,10 @@
 
   /* Frosted Translucent Glass Cards (Light Mode) */
   --card-surface: transparent;
-  --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.28) 100%);
+  --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.24) 100%);
   --card-surface-strong: rgba(255, 255, 255, 0.78);
-  --card-top-specular: rgba(255, 255, 255, 0.85);
+  --card-top-specular: rgba(255, 255, 255, 0.90);
+  --card-left-specular: rgba(255, 255, 255, 0.68);
   --pill-surface: rgba(255, 255, 255, 0.3);
   --nav-surface: rgba(255, 255, 255, 0.22);
   --nav-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 55%, transparent 100%);
@@ -34,7 +35,7 @@
   --card-sheen-core: rgba(255, 255, 255, 0.54);
   --card-rim-core: rgba(255, 255, 255, 0.98);
   --glass-card-border-width: 1.5px;
-  --glass-card-border: rgba(255, 255, 255, 0.56);
+  --glass-card-border: rgba(255, 255, 255, 0.62);
 
   /* Clean floating drop shadows */
   --float-shadow: 0 14px 36px rgba(15, 23, 42, 0.09), 0 3px 10px rgba(15, 23, 42, 0.04);
@@ -57,17 +58,18 @@
 
   /* Frosted dark smoked translucent glass cards sitting over #090d18 canvas */
   --card-surface: transparent;
-  --card-gradient: linear-gradient(135deg, rgba(2, 4, 10, 0.56) 0%, rgba(2, 4, 10, 0.40) 100%);
-  --card-surface-strong: rgba(5, 7, 14, 0.8);
-  --card-top-specular: rgba(255, 255, 255, 0.18);
+  --card-gradient: linear-gradient(135deg, rgba(6, 10, 20, 0.52) 0%, rgba(6, 10, 20, 0.38) 100%);
+  --card-surface-strong: rgba(5, 7, 14, 0.82);
+  --card-top-specular: rgba(255, 255, 255, 0.26);
+  --card-left-specular: rgba(255, 255, 255, 0.16);
   --pill-surface: rgba(8, 12, 22, 0.36);
   --nav-surface: rgba(14, 18, 30, 0.22);
   --nav-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.015) 55%, transparent 100%);
   --nav-rim: rgba(255, 255, 255, 0.16);
   --nav-top-specular: rgba(255, 255, 255, 0.24);
-  --card-sheen-core: rgba(255, 255, 255, 0.16);
-  --card-rim-core: rgba(255, 255, 255, 0.78);
-  --glass-card-border: rgba(226, 232, 240, 0.14);
+  --card-sheen-core: rgba(255, 255, 255, 0.18);
+  --card-rim-core: rgba(255, 255, 255, 0.82);
+  --glass-card-border: rgba(226, 232, 240, 0.16);
 
   /* Clean deeper floating elevation shadows for smoked Dark Mode cards */
   --float-shadow: 0 18px 44px rgba(0, 0, 0, 0.64), 0 4px 14px rgba(0, 0, 0, 0.42);
@@ -304,10 +306,13 @@ body {
 }
 
 /* =====================================================================
-   1B. TRULY SHEER TRANSLUCENT GLASS CARDS + 60FPS SCROLL PERFORMANCE
-   Light Mode: sheer diagonal white glass gradient + crisp white rim + top specular
-   Dark Mode: sheer dark smoked-glass gradient darker than #090d18 + top rim highlight
-   Desktop gets light GPU-friendly blur(4px); mobile skips expensive per-card blur for 60fps
+   1B. GENUINE APPLE LIQUID GLASS CARDS + 60FPS SCROLL PERFORMANCE
+   Light Mode: translucent diagonal glass sheen (0.42 -> 0.24) + crisp
+               white top/left specular rim highlights
+   Dark Mode:  dark smoked translucent glass (0.52 -> 0.38) + crisp
+               white top/left specular rim highlights
+   Desktop: real backdrop-filter blur(10px) saturate(160%)
+   Mobile:  lightweight blur(6px) saturate(145%) for 60fps smoothness
    ===================================================================== */
 .liquid-card,
 .liquid-glass {
@@ -317,21 +322,24 @@ body {
   --sheen-opacity: 0;
   background-color: var(--card-surface);
   background-image: var(--card-gradient);
+  -webkit-backdrop-filter: blur(6px) saturate(145%);
+  backdrop-filter: blur(6px) saturate(145%);
   box-shadow:
     inset 0 0 0 var(--glass-card-border-width) var(--glass-card-border),
     inset 0 1px 0 var(--card-top-specular),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.14),
+    inset 1px 0 0 var(--card-left-specular),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.16),
     var(--float-shadow);
   transition:
     transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (min-width: 768px) and (hover: hover) {
+@media (min-width: 768px) {
   .liquid-card,
   .liquid-glass {
-    -webkit-backdrop-filter: blur(4px) saturate(135%);
-    backdrop-filter: blur(4px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    backdrop-filter: blur(10px) saturate(160%);
   }
 }
 
@@ -409,20 +417,22 @@ body {
   z-index: 3;
 }
 
-/* Subject-Tinted Variant B Rim layered cleanly with sheer translucent glass + crisp top specular */
+/* Subject-Tinted Variant B Rim layered cleanly with genuine translucent glass + crisp top/left specular */
 .liquid-card-accent {
   box-shadow:
     inset 0 0 0 var(--glass-card-border-width) rgba(var(--accent-rgb, 56, 189, 248), 0.42),
     inset 0 1px 0 var(--card-top-specular),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.14),
+    inset 1px 0 0 var(--card-left-specular),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.16),
     var(--float-shadow);
 }
 
 .liquid-card-accent:hover {
   box-shadow:
-    inset 0 0 0 var(--glass-card-border-width) rgba(var(--accent-rgb, 56, 189, 248), 0.56),
+    inset 0 0 0 var(--glass-card-border-width) rgba(var(--accent-rgb, 56, 189, 248), 0.58),
     inset 0 1px 0 var(--card-top-specular),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.2),
+    inset 1px 0 0 var(--card-left-specular),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.22),
     var(--float-shadow-hover);
 }
 
@@ -550,81 +560,76 @@ body {
 }
 
 /* =====================================================================
-   APPLE LIQUID GLASS "START WATCHING" CAPSULE + JEWEL PLAY EMBLEM
-   Light Mode: Luminous frosted white glass pill (0.85) + crisp white
-               specular rim + floating shadow + obsidian text
-   Dark Mode:  Smoked Liquid Glass pill (18,24,40,0.75) + crisp top
-               glass highlight + white text
-   Play Emblem: Vibrant circular subject-colored jewel (w-7 h-7) with
-                white play triangle & soft colored hover glow
+   FULL SUBJECT-COLORED APPLE LIQUID GLASS "START WATCHING" PILL
+   Rich semi-translucent jewel-toned glass tinted in each subject's color:
+   - Physiology:   rgba(124, 58, 237, 0.52)
+   - Anatomy:      rgba(220, 38, 38, 0.52)
+   - Biochemistry: rgba(5, 150, 105, 0.52)
+   - Histology:    rgba(2, 132, 199, 0.52)
+   Deepens smoothly on hover, with blur(14px) saturate(190%), luminous
+   translucent glass border, top-edge refraction highlight, soft colored
+   ambient glow shadow, and crisp white text & play icon.
    ===================================================================== */
 .subject-watch-capsule {
   position: relative;
-  color: #0f172a;
-  background-color: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  backdrop-filter: blur(12px) saturate(160%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.20);
+  background-color: rgba(var(--subj-rgb, 124, 58, 237), 0.52);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 52%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  backdrop-filter: blur(14px) saturate(190%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 0 0 1px rgba(15, 23, 42, 0.06),
-    0 6px 18px rgba(15, 23, 42, 0.08);
+    inset 0 1px 1px rgba(255, 255, 255, 0.60),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.10),
+    0 10px 26px -6px rgba(var(--subj-rgb, 124, 58, 237), 0.46),
+    0 3px 10px -2px rgba(var(--subj-rgb, 124, 58, 237), 0.28);
   transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
     box-shadow 220ms ease;
 }
 
 .subject-watch-capsule:hover {
   transform: translateY(-2px);
-  background-color: rgba(255, 255, 255, 0.95);
+  color: #ffffff;
+  background-color: rgba(var(--subj-rgb, 124, 58, 237), 0.68);
+  border-color: rgba(255, 255, 255, 0.62);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 0 0 1px rgba(var(--subj-rgb, 124, 58, 237), 0.22),
-    0 10px 24px -4px rgba(15, 23, 42, 0.11),
-    0 6px 20px -6px rgba(var(--subj-rgb, 124, 58, 237), 0.28);
+    inset 0 1px 1px rgba(255, 255, 255, 0.76),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.14),
+    0 14px 32px -6px rgba(var(--subj-rgb, 124, 58, 237), 0.62),
+    0 4px 14px -2px rgba(var(--subj-rgb, 124, 58, 237), 0.38);
+}
+
+.subject-watch-capsule:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .dark .subject-watch-capsule {
   color: #ffffff;
-  background-color: rgba(18, 24, 40, 0.75);
-  border-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(var(--subj-rgb, 124, 58, 237), 0.52);
+  border-color: rgba(255, 255, 255, 0.45);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 10px 26px -6px rgba(0, 0, 0, 0.56),
-    0 2px 8px rgba(0, 0, 0, 0.34);
+    inset 0 1px 1px rgba(255, 255, 255, 0.60),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.20),
+    0 12px 30px -6px rgba(var(--subj-rgb, 124, 58, 237), 0.54),
+    0 4px 14px rgba(0, 0, 0, 0.42);
 }
 
 .dark .subject-watch-capsule:hover {
-  background-color: rgba(24, 32, 54, 0.86);
-  border-color: rgba(var(--subj-rgb, 124, 58, 237), 0.42);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 14px 30px -6px rgba(0, 0, 0, 0.64),
-    0 6px 22px -6px rgba(var(--subj-rgb, 124, 58, 237), 0.42);
-}
-
-.subject-play-emblem {
-  background-color: rgb(var(--subj-rgb, 124, 58, 237));
-  background-image: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0) 56%,
-    rgba(0, 0, 0, 0.14) 100%
-  );
   color: #ffffff;
+  background-color: rgba(var(--subj-rgb, 124, 58, 237), 0.70);
+  border-color: rgba(255, 255, 255, 0.64);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 4px 12px -2px rgba(var(--subj-rgb, 124, 58, 237), 0.50);
-  transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease;
-}
-
-.subject-watch-capsule:hover .subject-play-emblem {
-  transform: scale(1.07);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 0 18px 1px rgba(var(--subj-rgb, 124, 58, 237), 0.62),
-    0 4px 14px -2px rgba(var(--subj-rgb, 124, 58, 237), 0.55);
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.22),
+    0 16px 36px -6px rgba(var(--subj-rgb, 124, 58, 237), 0.68),
+    0 6px 18px rgba(0, 0, 0, 0.50);
 }

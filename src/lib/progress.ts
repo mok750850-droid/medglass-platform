@@ -24,6 +24,8 @@ export const DEFAULT_LECTURE_PROGRESS: LectureProgress = {
   lastPositionSeconds: 0,
   updatedAt: "",
   quizAnswers: {},
+  bookmarkedQuestionIds: [],
+  mistakeQuestionIds: [],
 };
 
 class LocalStorageProgressRepository implements ProgressRepository {
@@ -42,9 +44,32 @@ class LocalStorageProgressRepository implements ProgressRepository {
       if (!parsed || typeof parsed !== "object" || !parsed.lectures) {
         return EMPTY_STORE;
       }
+      const normalizedLectures: Record<string, LectureProgress> = {};
+      for (const [id, entry] of Object.entries(parsed.lectures)) {
+        if (!entry || typeof entry !== "object") continue;
+        normalizedLectures[id] = {
+          watched: Boolean(entry.watched),
+          lastPositionSeconds: Number(entry.lastPositionSeconds) || 0,
+          updatedAt: typeof entry.updatedAt === "string" ? entry.updatedAt : "",
+          quizAnswers:
+            entry.quizAnswers && typeof entry.quizAnswers === "object"
+              ? entry.quizAnswers
+              : {},
+          bookmarkedQuestionIds: Array.isArray(entry.bookmarkedQuestionIds)
+            ? entry.bookmarkedQuestionIds.filter(
+                (q): q is string => typeof q === "string"
+              )
+            : [],
+          mistakeQuestionIds: Array.isArray(entry.mistakeQuestionIds)
+            ? entry.mistakeQuestionIds.filter(
+                (q): q is string => typeof q === "string"
+              )
+            : [],
+        };
+      }
       return {
         version: parsed.version ?? 1,
-        lectures: parsed.lectures,
+        lectures: normalizedLectures,
       };
     } catch {
       return EMPTY_STORE;

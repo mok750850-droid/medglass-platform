@@ -27,7 +27,7 @@ import { HeroPearlGlassCenterpiece } from "@/components/home/HeroPearlGlassCente
 import { HeroInteractiveQuizWidget } from "@/components/home/HeroInteractiveQuizWidget";
 import { LectureCoverThumbnail } from "@/components/home/LectureThumbnails";
 import { SmartMcqShowcase } from "@/components/home/SmartMcqShowcase";
-import { CapabilitiesBentoStrip } from "@/components/home/CapabilitiesBentoStrip";
+import { StudyToolkitBento } from "@/components/toolkit/StudyToolkitBento";
 
 interface HomeViewProps {
   subjects?: SubjectMeta[];
@@ -715,8 +715,12 @@ export function HomeView({
         {/* ==================== 5. INTERACTIVE 5-TIER SMART MCQ SYSTEM ==================== */}
         <SmartMcqShowcase />
 
-        {/* ==================== 6. PLATFORM CAPABILITIES BENTO STRIP ==================== */}
-        <CapabilitiesBentoStrip />
+        {/* ==================== 6. INTERACTIVE STUDY TOOLKIT BENTO ==================== */}
+        <StudyToolkitBento
+          lectures={lectures}
+          subjects={subjects}
+          subjectMap={subjectMap}
+        />
       </div>
     </>
   );
