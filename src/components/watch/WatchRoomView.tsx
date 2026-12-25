@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { getLecturesBySubject } from "@/data/curriculum";
 import type { Lecture, SubjectMeta } from "@/types/curriculum";
+import { SUBJECT_VISUALS } from "@/lib/subject-visuals";
 import { SubjectIcon } from "@/components/icons/MedicalIcons";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { LiquidCard } from "@/components/ui/LiquidCard";
@@ -47,6 +48,7 @@ export function WatchRoomView({
 
   const progress = hydrated ? getLectureProgress(lecture.id) : undefined;
   const isWatched = Boolean(progress?.watched);
+  const visual = SUBJECT_VISUALS[subject.id];
 
   const siblingLectures = useMemo(
     () =>
@@ -190,13 +192,17 @@ export function WatchRoomView({
                       }`}
                     >
                       <span
-                        className="tabular-nums mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-bold"
-                        style={{
-                          backgroundColor: isActive
-                            ? subject.accentHex
-                            : `rgba(${subject.accentRgb}, 0.14)`,
-                          color: isActive ? "#050914" : subject.accentHex,
-                        }}
+                        className={`tabular-nums mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-bold ${
+                          isActive ? visual.activeChapterClassName : ""
+                        }`}
+                        style={
+                          isActive
+                            ? undefined
+                            : {
+                                backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                                color: subject.accentHex,
+                              }
+                        }
                       >
                         <Play className="h-2.5 w-2.5 fill-current" />
                         {chapter.timestampLabel}

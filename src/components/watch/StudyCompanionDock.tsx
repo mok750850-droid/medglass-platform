@@ -19,8 +19,10 @@ import type {
   Lecture,
   PdfAsset,
   QuizTier,
+  SubjectId,
   SubjectMeta,
 } from "@/types/curriculum";
+import { SUBJECT_VISUALS } from "@/lib/subject-visuals";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { LiquidCard } from "@/components/ui/LiquidCard";
 
@@ -74,11 +76,14 @@ function PdfVariantCards({
   asset,
   kindLabel,
   accentHex,
+  subjectId,
 }: {
   asset: PdfAsset;
   kindLabel: string;
   accentHex: string;
+  subjectId: SubjectId;
 }) {
+  const visual = SUBJECT_VISUALS[subjectId];
   return (
     <div className="space-y-3">
       {/* Light Edition PDF Card (zero nested backdrop-filter) */}
@@ -114,7 +119,7 @@ function PdfVariantCards({
             href={asset.lightUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-slate-950"
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold ${visual.ctaClassName}`}
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Open Light {kindLabel}</span>
@@ -177,7 +182,7 @@ function PdfVariantCards({
             href={asset.darkUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/14 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/22"
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold ${visual.ctaClassName}`}
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Open Dark {kindLabel}</span>
@@ -342,6 +347,7 @@ export function StudyCompanionDock({
                   asset={lecture.notesPdf}
                   kindLabel="Notes"
                   accentHex={subject.accentHex}
+                  subjectId={subject.id}
                 />
 
                 <div className="rounded-2xl border border-slate-900/8 bg-white/65 p-4 dark:border-white/10 dark:bg-white/[0.035]">
@@ -386,6 +392,7 @@ export function StudyCompanionDock({
                   asset={lecture.mcqPdf}
                   kindLabel="MCQ Pack"
                   accentHex={subject.accentHex}
+                  subjectId={subject.id}
                 />
 
                 <div className="rounded-2xl border border-slate-900/8 bg-white/65 p-4 dark:border-white/10 dark:bg-white/[0.035]">

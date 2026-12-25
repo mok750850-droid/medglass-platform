@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -10,6 +11,7 @@ import {
   Clock,
   FileText,
   HelpCircle,
+  ListVideo,
   Moon,
   Play,
   Sparkles,
@@ -17,7 +19,7 @@ import {
 } from "lucide-react";
 import { getLecturesBySubject, MODULES } from "@/data/curriculum";
 import type { Lecture, ModuleId, SubjectMeta } from "@/types/curriculum";
-import { SubjectIcon } from "@/components/icons/MedicalIcons";
+import { SUBJECT_VISUALS } from "@/lib/subject-visuals";
 import { useProgress } from "@/components/providers/ProgressProvider";
 import { LiquidCard } from "@/components/ui/LiquidCard";
 
@@ -54,6 +56,7 @@ export function SubjectHubView({
     : 0;
 
   const activeModuleMeta = MODULES.find((m) => m.id === activeModule);
+  const visual = SUBJECT_VISUALS[subject.id];
 
   return (
     <div>
@@ -83,44 +86,57 @@ export function SubjectHubView({
 
           <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <div className="flex flex-wrap items-center gap-3">
-                <span
-                  className="flex h-13 w-13 items-center justify-center rounded-2xl border"
-                  style={{
-                    backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
-                    borderColor: `rgba(${subject.accentRgb}, 0.32)`,
-                    color: subject.accentHex,
-                  }}
+              <div className="flex items-center gap-4 sm:gap-5">
+                {/* Framed Frosted-Glass Subject Artwork Emblem */}
+                <div
+                  className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl border md:h-24 md:w-24 ${visual.emblemBorderClassName}`}
+                  style={{ background: visual.fallbackGradient }}
                 >
-                  <SubjectIcon iconKey={subject.iconKey} className="h-7 w-7" />
-                </span>
+                  <Image
+                    src={visual.imageSrc}
+                    alt={visual.imageAlt}
+                    fill
+                    priority
+                    quality={85}
+                    sizes="(max-width: 768px) 80px, 96px"
+                    className="object-cover object-center dark:brightness-[0.86] dark:contrast-[1.06] dark:saturate-[1.08]"
+                  />
+                  {/* Subtle glass specular sheen for seamless Light/Dark adaptation */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-slate-950/10 dark:from-white/10 dark:via-transparent dark:to-slate-950/35"
+                  />
+                </div>
 
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className="tabular-nums rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase"
-                    style={{
-                      backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
-                      color: subject.accentHex,
-                    }}
-                  >
-                    Module 103
-                  </span>
-                  <span className="rounded-full border border-slate-900/10 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
-                    {subject.examWeight}
-                  </span>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className="tabular-nums rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase"
+                      style={{
+                        backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
+                        color: subject.accentHex,
+                      }}
+                    >
+                      Module 103
+                    </span>
+                    <span className="rounded-full border border-slate-900/10 bg-white/75 px-3 py-1 text-[11.5px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                      {subject.examWeight}
+                    </span>
+                  </div>
+
+                  <h1 className="mt-2.5 font-serif text-4xl leading-none tracking-tight text-slate-950 sm:text-5xl md:text-[54px] dark:text-white">
+                    {subject.name}
+                  </h1>
                 </div>
               </div>
 
-              <h1 className="mt-5 font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl md:text-[56px] dark:text-white">
-                {subject.name}
-              </h1>
               <p
-                className="mt-1.5 text-base font-medium"
+                className="mt-4 text-base font-medium"
                 style={{ color: subject.accentHex }}
               >
                 {subject.subtitle}
               </p>
-              <p className="mt-3 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300/90">
+              <p className="mt-2.5 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300/90">
                 {subject.description}
               </p>
             </div>
@@ -245,7 +261,7 @@ export function SubjectHubView({
               <button
                 type="button"
                 onClick={() => setActiveModule("module-103")}
-                className="crystal-cta mt-6 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold"
+                className={`mt-6 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold ${visual.ctaClassName}`}
               >
                 <span>Return to Module 103</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -258,7 +274,7 @@ export function SubjectHubView({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
-              className="space-y-5"
+              className="grid grid-cols-1 gap-6 md:grid-cols-2"
             >
               {lectures.map((lecture) => {
                 const progress = hydrated
@@ -275,18 +291,19 @@ export function SubjectHubView({
                   : 0;
 
                 return (
-                  <article key={lecture.id}>
+                  <article key={lecture.id} className="h-full">
                     <LiquidCard
                       accentRgb={subject.accentRgb}
-                      className="group relative overflow-hidden rounded-[28px] p-5 sm:p-7"
+                      accentRim
+                      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] p-5 hover:-translate-y-1 sm:p-6"
                     >
-                      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-                        {/* Left Content */}
-                        <div className="min-w-0 flex-1">
-                          {/* Meta Row */}
-                          <div className="flex flex-wrap items-center gap-2">
+                      {/* Top Content: Metadata + Title + Description + Chapters Note */}
+                      <div>
+                        {/* Top Metadata Row */}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span
-                              className="tabular-nums rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase"
+                              className="tabular-nums rounded-full px-2.5 py-1 text-[10.5px] font-bold tracking-wider uppercase"
                               style={{
                                 backgroundColor: `rgba(${subject.accentRgb}, 0.14)`,
                                 color: subject.accentHex,
@@ -296,105 +313,112 @@ export function SubjectHubView({
                               {String(lecture.lectureNumber).padStart(2, "0")}
                             </span>
 
-                            <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-slate-900/8 bg-white/75 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                            <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-slate-900/8 bg-white/75 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
                               <Clock className="h-3 w-3" />
                               {lecture.durationLabel}
                             </span>
 
-                            <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-slate-900/8 bg-white/75 px-2.5 py-1 text-[11.5px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                            <span className="tabular-nums inline-flex items-center gap-1 rounded-full border border-slate-900/8 bg-white/75 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
                               <HelpCircle className="h-3 w-3" />
                               {answeredCount > 0
-                                ? `Quiz: ${correctCount}/${lecture.quickQuiz.length} Correct`
+                                ? `${correctCount}/${lecture.quickQuiz.length} Correct`
                                 : `${lecture.quickQuiz.length} Quick MCQs`}
                             </span>
-
-                            <button
-                              type="button"
-                              onClick={() => toggleWatched(lecture.id)}
-                              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
-                                isWatched
-                                  ? "border-emerald-500/30 bg-emerald-500/14 text-emerald-700 dark:text-emerald-300"
-                                  : "border-slate-900/8 bg-white/70 text-slate-500 hover:border-slate-900/18 hover:text-slate-800 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-400 dark:hover:text-white"
-                              }`}
-                            >
-                              {isWatched ? (
-                                <CheckCircle2 className="h-3.5 w-3.5" />
-                              ) : (
-                                <Circle className="h-3.5 w-3.5" />
-                              )}
-                              <span>
-                                {isWatched ? "Watched" : "Mark Watched"}
-                              </span>
-                            </button>
                           </div>
 
-                          {/* Title & Subtitle */}
-                          <h2 className="mt-3.5 font-serif text-2xl leading-tight tracking-tight text-slate-950 sm:text-[30px] dark:text-white">
-                            <Link
-                              href={`/watch/${lecture.id}`}
-                              className="transition-colors hover:opacity-80"
-                            >
-                              {lecture.title}
-                            </Link>
-                          </h2>
-                          <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-slate-600 dark:text-slate-300/85">
-                            {lecture.subtitle}
-                          </p>
-
-                          {/* Direct Light/Dark Notes PDF & MCQ PDF Badges */}
-                          <div className="mt-4 flex flex-wrap items-center gap-2">
-                            <a
-                              href={lecture.notesPdf.lightUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.09] px-3 py-1.5 text-[11.5px] font-semibold text-amber-800 transition-colors hover:bg-amber-500/[0.16] dark:text-amber-200"
-                            >
-                              <Sun className="h-3.5 w-3.5" />
-                              <span>Notes PDF · Light</span>
-                            </a>
-
-                            <a
-                              href={lecture.notesPdf.darkUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-900/12 bg-slate-900/[0.06] px-3 py-1.5 text-[11.5px] font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.12] dark:border-white/14 dark:bg-white/[0.07] dark:text-slate-200 dark:hover:bg-white/[0.13]"
-                            >
-                              <Moon className="h-3.5 w-3.5" />
-                              <span>Notes PDF · Dark</span>
-                            </a>
-
-                            <span className="hidden h-4 w-px bg-slate-900/10 sm:inline-block dark:bg-white/12" />
-
-                            <a
-                              href={lecture.mcqPdf.lightUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-500/25 bg-sky-500/[0.09] px-3 py-1.5 text-[11.5px] font-semibold text-sky-800 transition-colors hover:bg-sky-500/[0.16] dark:text-sky-200"
-                            >
-                              <FileText className="h-3.5 w-3.5" />
-                              <span>MCQ PDF · Light</span>
-                            </a>
-
-                            <a
-                              href={lecture.mcqPdf.darkUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/25 bg-violet-500/[0.09] px-3 py-1.5 text-[11.5px] font-semibold text-violet-800 transition-colors hover:bg-violet-500/[0.16] dark:text-violet-200"
-                            >
-                              <FileText className="h-3.5 w-3.5" />
-                              <span>MCQ PDF · Dark</span>
-                            </a>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={() => toggleWatched(lecture.id)}
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                              isWatched
+                                ? "border-emerald-500/30 bg-emerald-500/14 text-emerald-700 dark:text-emerald-300"
+                                : "border-slate-900/8 bg-white/70 text-slate-500 hover:border-slate-900/18 hover:text-slate-800 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-400 dark:hover:text-white"
+                            }`}
+                          >
+                            {isWatched ? (
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                            ) : (
+                              <Circle className="h-3.5 w-3.5" />
+                            )}
+                            <span>{isWatched ? "Watched" : "Mark Watched"}</span>
+                          </button>
                         </div>
 
-                        {/* Right Primary Action */}
-                        <div className="flex shrink-0 flex-col items-stretch justify-between gap-3 border-t border-slate-900/8 pt-4 sm:flex-row sm:items-center lg:flex-col lg:items-end lg:border-t-0 lg:pt-0 dark:border-white/8">
-                          <span className="tabular-nums text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
-                            {lecture.chapters.length} Chapters Indexed
-                          </span>
+                        {/* Crisp Serif Title, Concise Description & Chapters Indexed Note */}
+                        <h2 className="mt-4 font-serif text-[26px] leading-snug tracking-tight text-slate-950 sm:text-[28px] dark:text-white">
                           <Link
                             href={`/watch/${lecture.id}`}
-                            className="crystal-cta inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[13.5px] font-semibold sm:w-auto"
+                            className="transition-opacity hover:opacity-80"
+                          >
+                            {lecture.title}
+                          </Link>
+                        </h2>
+
+                        <p className="mt-2 line-clamp-3 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300/85">
+                          {lecture.subtitle}
+                        </p>
+
+                        <p className="tabular-nums mt-3 inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+                          <ListVideo
+                            className="h-3.5 w-3.5"
+                            style={{ color: subject.accentHex }}
+                          />
+                          <span>
+                            {lecture.chapters.length} Chapters Indexed
+                          </span>
+                        </p>
+                      </div>
+
+                      {/* Bottom Grouped Study Resource Pills + Anchored Full-Width Subject CTA */}
+                      <div className="mt-5">
+                        {/* Neatly Grouped 2x2 Study Resource Pills */}
+                        <div className="grid grid-cols-2 gap-2">
+                          <a
+                            href={lecture.notesPdf.lightUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-500/25 bg-amber-500/[0.09] px-2.5 py-2 text-[11.5px] font-semibold text-amber-800 transition-colors hover:bg-amber-500/[0.16] dark:text-amber-200"
+                          >
+                            <Sun className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">Notes PDF · Light</span>
+                          </a>
+
+                          <a
+                            href={lecture.notesPdf.darkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-900/12 bg-slate-900/[0.06] px-2.5 py-2 text-[11.5px] font-semibold text-slate-700 transition-colors hover:bg-slate-900/[0.12] dark:border-white/14 dark:bg-white/[0.07] dark:text-slate-200 dark:hover:bg-white/[0.13]"
+                          >
+                            <Moon className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">Notes PDF · Dark</span>
+                          </a>
+
+                          <a
+                            href={lecture.mcqPdf.lightUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-sky-500/25 bg-sky-500/[0.09] px-2.5 py-2 text-[11.5px] font-semibold text-sky-800 transition-colors hover:bg-sky-500/[0.16] dark:text-sky-200"
+                          >
+                            <FileText className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">MCQ PDF · Light</span>
+                          </a>
+
+                          <a
+                            href={lecture.mcqPdf.darkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-violet-500/25 bg-violet-500/[0.09] px-2.5 py-2 text-[11.5px] font-semibold text-violet-800 transition-colors hover:bg-violet-500/[0.16] dark:text-violet-200"
+                          >
+                            <FileText className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">MCQ PDF · Dark</span>
+                          </a>
+                        </div>
+
+                        {/* Anchored Full-Width Subject-Colored Primary CTA */}
+                        <div className="mt-4 border-t border-slate-900/8 pt-4 dark:border-white/8">
+                          <Link
+                            href={`/watch/${lecture.id}`}
+                            className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[13.5px] font-semibold ${visual.ctaClassName}`}
                           >
                             <Play className="h-3.5 w-3.5 fill-current" />
                             <span>
