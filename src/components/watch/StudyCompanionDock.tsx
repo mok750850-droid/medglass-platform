@@ -182,7 +182,7 @@ function PdfVariantCards({
             href={asset.darkUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold ${visual.ctaClassName}`}
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold ${visual.ctaClassName} subject-liquid-cta-on-dark`}
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Open Dark {kindLabel}</span>
