@@ -65,7 +65,7 @@ export default function RootLayout({
             <ProgressProvider>
               <AmbientBackground />
               <FloatingNavbar />
-              <main className="relative min-h-[calc(100vh-140px)] pt-24">
+              <main className="relative min-h-[calc(100vh-140px)] overflow-x-clip pt-24">
                 {children}
               </main>
               <Footer />

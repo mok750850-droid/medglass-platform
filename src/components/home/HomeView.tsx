@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -41,6 +41,60 @@ export function HomeView({
   lectures = STATIC_LECTURES,
 }: HomeViewProps) {
   const { store, hydrated } = useProgress();
+  const subjectsRailRef = useRef<HTMLDivElement>(null);
+  const lecturesRailRef = useRef<HTMLDivElement>(null);
+  const subjectsRafRef = useRef<number | null>(null);
+  const lecturesRafRef = useRef<number | null>(null);
+  const [activeSubjectSlide, setActiveSubjectSlide] = useState(0);
+  const [activeLectureSlide, setActiveLectureSlide] = useState(0);
+
+  useEffect(() => {
+    return () => {
+      if (subjectsRafRef.current !== null) cancelAnimationFrame(subjectsRafRef.current);
+      if (lecturesRafRef.current !== null) cancelAnimationFrame(lecturesRafRef.current);
+    };
+  }, []);
+
+  const syncRailIndex = useCallback(
+    (
+      rail: HTMLDivElement | null,
+      rafRef: React.MutableRefObject<number | null>,
+      setter: React.Dispatch<React.SetStateAction<number>>
+    ) => {
+      if (!rail) return;
+      if (rafRef.current !== null) return;
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        const children = Array.from(rail.children) as HTMLElement[];
+        if (children.length === 0) return;
+        const center = rail.scrollLeft + rail.clientWidth / 2;
+        let closestIdx = 0;
+        let closestDist = Number.POSITIVE_INFINITY;
+        children.forEach((child, idx) => {
+          const childCenter = child.offsetLeft + child.offsetWidth / 2;
+          const dist = Math.abs(childCenter - center);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestIdx = idx;
+          }
+        });
+        setter((prev) => (prev === closestIdx ? prev : closestIdx));
+      });
+    },
+    []
+  );
+
+  const scrollRailTo = useCallback(
+    (rail: HTMLDivElement | null, index: number) => {
+      if (!rail) return;
+      const target = rail.children[index] as HTMLElement | undefined;
+      if (!target) return;
+      const targetLeft =
+        target.offsetLeft - (rail.clientWidth - target.offsetWidth) / 2;
+      rail.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+    },
+    []
+  );
 
   const module103Lectures = lectures.filter((l) => l.moduleId === "module-103");
   const totalModuleLectures = module103Lectures.length;
@@ -109,7 +163,7 @@ export function HomeView({
               </p>
 
               {/* Sleek Black / Crystal Pill CTAs */}
-              <div className="mt-3.5 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <a
                   href="#subjects-grid"
                   className="crystal-cta inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] font-semibold whitespace-nowrap sm:min-h-[48px] sm:w-auto sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[14px]"
@@ -277,194 +331,240 @@ export function HomeView({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {subjects.map((subject) => {
-              const subjectLectures = module103Lectures.filter(
-                (l) => l.subjectId === subject.id
-              );
-              const watchedCount = hydrated
-                ? subjectLectures.filter((l) => store.lectures[l.id]?.watched)
-                    .length
-                : 0;
-              const lectureOne = subjectLectures[0];
-              const progressPct =
-                subjectLectures.length > 0
-                  ? Math.round((watchedCount / subjectLectures.length) * 100)
+          {/* Mobile: Apple App Store-style horizontal snap carousel | Desktop (md+): 2-col Bento grid */}
+          <div className="-mx-4 sm:-mx-6 md:mx-0">
+            <div
+              ref={subjectsRailRef}
+              onScroll={() =>
+                syncRailIndex(
+                  subjectsRailRef.current,
+                  subjectsRafRef,
+                  setActiveSubjectSlide
+                )
+              }
+              className="no-scrollbar touch-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-6 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+            >
+              {subjects.map((subject) => {
+                const subjectLectures = module103Lectures.filter(
+                  (l) => l.subjectId === subject.id
+                );
+                const watchedCount = hydrated
+                  ? subjectLectures.filter((l) => store.lectures[l.id]?.watched)
+                      .length
                   : 0;
+                const lectureOne = subjectLectures[0];
+                const progressPct =
+                  subjectLectures.length > 0
+                    ? Math.round((watchedCount / subjectLectures.length) * 100)
+                    : 0;
 
-              return (
-                <LiquidCard
-                  key={subject.id}
-                  accentRgb={subject.accentRgb}
-                  accentRim
-                  className="group flex h-full flex-col justify-between overflow-hidden rounded-[30px] p-6 hover:-translate-y-1 sm:p-7"
-                >
-                  {/* Light Mode: Rich signature subject wash behind the glass */}
+                return (
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
-                    style={{
-                      background: `radial-gradient(70% 62% at 96% 4%, rgba(${subject.lightAccentRgb}, 0.22) 0%, rgba(${subject.lightAccentRgb}, 0.08) 46%, transparent 78%), radial-gradient(52% 48% at 6% 96%, rgba(${subject.lightAccentRgb}, 0.12) 0%, transparent 72%)`,
-                    }}
-                  />
-                  {/* Dark Mode: Restrained corner tint */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 hidden opacity-65 transition-opacity duration-300 group-hover:opacity-100 dark:block"
-                    style={{
-                      background: `radial-gradient(56% 48% at 96% 4%, rgba(${subject.accentRgb}, 0.16) 0%, rgba(${subject.accentRgb}, 0.04) 48%, transparent 78%)`,
-                    }}
-                  />
-
-                  <div>
-                    {/* Card Top Row */}
-                    <div className="flex items-start justify-between gap-4">
-                      {/* Light Mode Vibrant Tinted Icon Medallion */}
+                    key={subject.id}
+                    className="w-[82vw] max-w-[330px] shrink-0 snap-center md:w-auto md:max-w-none"
+                  >
+                    <LiquidCard
+                      accentRgb={subject.accentRgb}
+                      accentRim
+                      className="group flex h-full flex-col justify-between overflow-hidden rounded-[28px] p-5 hover:-translate-y-1 sm:rounded-[30px] sm:p-7"
+                    >
+                      {/* Light Mode: Rich signature subject wash behind the glass */}
                       <div
-                        className="flex h-13 w-13 items-center justify-center rounded-2xl border shadow-xs transition-transform duration-200 group-hover:scale-105 dark:hidden"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-90 transition-opacity duration-300 group-hover:opacity-100 dark:hidden"
                         style={{
-                          backgroundColor: `rgba(${subject.lightAccentRgb}, 0.15)`,
-                          borderColor: `rgba(${subject.lightAccentRgb}, 0.34)`,
-                          color: subject.lightAccentHex,
+                          background: `radial-gradient(70% 62% at 96% 4%, rgba(${subject.lightAccentRgb}, 0.22) 0%, rgba(${subject.lightAccentRgb}, 0.08) 46%, transparent 78%), radial-gradient(52% 48% at 6% 96%, rgba(${subject.lightAccentRgb}, 0.12) 0%, transparent 72%)`,
                         }}
-                      >
-                        <SubjectIcon
-                          iconKey={subject.iconKey}
-                          className="h-6.5 w-6.5"
-                        />
-                      </div>
-                      {/* Dark Mode Icon Medallion */}
+                      />
+                      {/* Dark Mode: Restrained corner tint */}
                       <div
-                        className="hidden h-13 w-13 items-center justify-center rounded-2xl border transition-transform duration-200 group-hover:scale-105 dark:flex"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 hidden opacity-65 transition-opacity duration-300 group-hover:opacity-100 dark:block"
                         style={{
-                          backgroundColor: `rgba(${subject.accentRgb}, 0.13)`,
-                          borderColor: `rgba(${subject.accentRgb}, 0.28)`,
-                          color: subject.accentHex,
+                          background: `radial-gradient(56% 48% at 96% 4%, rgba(${subject.accentRgb}, 0.16) 0%, rgba(${subject.accentRgb}, 0.04) 48%, transparent 78%)`,
                         }}
-                      >
-                        <SubjectIcon
-                          iconKey={subject.iconKey}
-                          className="h-6.5 w-6.5"
-                        />
-                      </div>
+                      />
 
-                      <div className="flex items-center gap-2">
-                        <span className="tabular-nums rounded-full border border-slate-900/10 bg-white/82 px-3 py-1 text-[11.5px] font-semibold text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
-                          {subjectLectures.length} Lectures
-                        </span>
-                        <span
-                          className="tabular-nums rounded-full border px-3 py-1 text-[11.5px] font-bold dark:hidden"
-                          style={{
-                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.13)`,
-                            borderColor: `rgba(${subject.lightAccentRgb}, 0.26)`,
-                            color: subject.lightAccentHex,
-                          }}
-                        >
-                          {subject.mcqPoolCount} MCQs
-                        </span>
-                        <span
-                          className="tabular-nums hidden rounded-full px-3 py-1 text-[11.5px] font-semibold dark:inline-flex"
-                          style={{
-                            backgroundColor: `rgba(${subject.accentRgb}, 0.12)`,
-                            color: subject.accentHex,
-                          }}
-                        >
-                          {subject.mcqPoolCount} MCQs
-                        </span>
-                      </div>
-                    </div>
+                      <div>
+                        {/* Card Top Row */}
+                        <div className="flex items-start justify-between gap-3 sm:gap-4">
+                          {/* Light Mode Vibrant Tinted Icon Medallion */}
+                          <div
+                            className="flex h-12 w-12 items-center justify-center rounded-2xl border shadow-xs transition-transform duration-200 group-hover:scale-105 sm:h-13 sm:w-13 dark:hidden"
+                            style={{
+                              backgroundColor: `rgba(${subject.lightAccentRgb}, 0.15)`,
+                              borderColor: `rgba(${subject.lightAccentRgb}, 0.34)`,
+                              color: subject.lightAccentHex,
+                            }}
+                          >
+                            <SubjectIcon
+                              iconKey={subject.iconKey}
+                              className="h-6 w-6 sm:h-6.5 sm:w-6.5"
+                            />
+                          </div>
+                          {/* Dark Mode Icon Medallion */}
+                          <div
+                            className="hidden h-12 w-12 items-center justify-center rounded-2xl border transition-transform duration-200 group-hover:scale-105 sm:h-13 sm:w-13 dark:flex"
+                            style={{
+                              backgroundColor: `rgba(${subject.accentRgb}, 0.13)`,
+                              borderColor: `rgba(${subject.accentRgb}, 0.28)`,
+                              color: subject.accentHex,
+                            }}
+                          >
+                            <SubjectIcon
+                              iconKey={subject.iconKey}
+                              className="h-6 w-6 sm:h-6.5 sm:w-6.5"
+                            />
+                          </div>
 
-                    {/* Title & Description */}
-                    <div className="mt-6">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-serif text-3xl tracking-tight text-slate-950 sm:text-[34px] dark:text-white">
-                          {subject.name}
-                        </h3>
-                        <span className="text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
-                          {subject.examWeight}
-                        </span>
-                      </div>
-                      <p
-                        className="mt-1 text-sm font-semibold dark:hidden"
-                        style={{ color: subject.lightAccentHex }}
-                      >
-                        {subject.subtitle}
-                      </p>
-                      <p
-                        className="mt-1 hidden text-sm font-medium dark:block"
-                        style={{ color: subject.accentHex }}
-                      >
-                        {subject.subtitle}
-                      </p>
-                      <p className="mt-2.5 text-[14px] leading-relaxed text-slate-800 dark:text-slate-300/85">
-                        {subject.description}
-                      </p>
-                    </div>
+                          <div className="flex items-center gap-1.5 sm:gap-2">
+                            <span className="tabular-nums rounded-full border border-slate-900/10 bg-white/82 px-2.5 py-1 text-[11px] font-semibold text-slate-700 sm:px-3 sm:text-[11.5px] dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300">
+                              {subjectLectures.length} Lectures
+                            </span>
+                            <span
+                              className="tabular-nums rounded-full border px-2.5 py-1 text-[11px] font-bold sm:px-3 sm:text-[11.5px] dark:hidden"
+                              style={{
+                                backgroundColor: `rgba(${subject.lightAccentRgb}, 0.13)`,
+                                borderColor: `rgba(${subject.lightAccentRgb}, 0.26)`,
+                                color: subject.lightAccentHex,
+                              }}
+                            >
+                              {subject.mcqPoolCount} MCQs
+                            </span>
+                            <span
+                              className="tabular-nums hidden rounded-full px-2.5 py-1 text-[11px] font-semibold sm:px-3 sm:text-[11.5px] dark:inline-flex"
+                              style={{
+                                backgroundColor: `rgba(${subject.accentRgb}, 0.12)`,
+                                color: subject.accentHex,
+                              }}
+                            >
+                              {subject.mcqPoolCount} MCQs
+                            </span>
+                          </div>
+                        </div>
 
-                    {/* Featured Lecture 1 Quick Pill */}
-                    {lectureOne && (
-                      <Link
-                        href={`/watch/${lectureOne.id}`}
-                        className="mt-5 flex items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-white/74 px-4 py-3 transition-colors hover:border-slate-900/18 hover:bg-white/95 dark:border-white/8 dark:bg-white/[0.045] dark:hover:border-white/16 dark:hover:bg-white/[0.08]"
-                      >
-                        <div className="min-w-0">
-                          <span className="tabular-nums text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                            Lecture 01 · {lectureOne.durationLabel}
-                          </span>
-                          <p className="truncate text-[13.5px] font-semibold text-slate-900 dark:text-slate-100">
-                            {lectureOne.title}
+                        {/* Title & Description */}
+                        <div className="mt-5 sm:mt-6">
+                          <div className="flex items-baseline justify-between gap-2">
+                            <h3 className="font-serif text-[28px] tracking-tight text-slate-950 sm:text-[34px] dark:text-white">
+                              {subject.name}
+                            </h3>
+                            <span className="text-[11px] font-semibold text-slate-500 sm:text-[11.5px] dark:text-slate-400">
+                              {subject.examWeight}
+                            </span>
+                          </div>
+                          <p
+                            className="mt-1 text-[13.5px] font-semibold sm:text-sm dark:hidden"
+                            style={{ color: subject.lightAccentHex }}
+                          >
+                            {subject.subtitle}
+                          </p>
+                          <p
+                            className="mt-1 hidden text-[13.5px] font-medium sm:text-sm dark:block"
+                            style={{ color: subject.accentHex }}
+                          >
+                            {subject.subtitle}
+                          </p>
+                          <p className="mt-2 line-clamp-3 text-[13.5px] leading-relaxed text-slate-800 sm:mt-2.5 sm:line-clamp-none sm:text-[14px] dark:text-slate-300/85">
+                            {subject.description}
                           </p>
                         </div>
-                        <span
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full dark:hidden"
-                          style={{
-                            backgroundColor: `rgba(${subject.lightAccentRgb}, 0.16)`,
-                            color: subject.lightAccentHex,
-                          }}
-                        >
-                          <Play className="h-3.5 w-3.5 fill-current" />
-                        </span>
-                        <span
-                          className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full dark:flex"
-                          style={{
-                            backgroundColor: `rgba(${subject.accentRgb}, 0.15)`,
-                            color: subject.accentHex,
-                          }}
-                        >
-                          <Play className="h-3.5 w-3.5 fill-current" />
-                        </span>
-                      </Link>
-                    )}
-                  </div>
 
-                  {/* Card Footer: Progress & Open Hub CTA */}
-                  <div className="mt-6 flex items-center justify-between gap-4 border-t border-slate-900/8 pt-4 dark:border-white/8">
-                    <div className="flex flex-1 items-center gap-3">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
-                        <div
-                          className="h-full rounded-full transition-all duration-300"
-                          style={{
-                            width: `${progressPct}%`,
-                            backgroundColor: subject.lightAccentHex,
-                          }}
-                        />
+                        {/* Featured Lecture 1 Quick Pill */}
+                        {lectureOne && (
+                          <Link
+                            href={`/watch/${lectureOne.id}`}
+                            className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-white/74 px-3.5 py-2.5 transition-colors hover:border-slate-900/18 hover:bg-white/95 sm:mt-5 sm:px-4 sm:py-3 dark:border-white/8 dark:bg-white/[0.045] dark:hover:border-white/16 dark:hover:bg-white/[0.08]"
+                          >
+                            <div className="min-w-0">
+                              <span className="tabular-nums text-[10.5px] font-semibold tracking-wider text-slate-500 uppercase sm:text-[11px] dark:text-slate-400">
+                                Lecture 01 · {lectureOne.durationLabel}
+                              </span>
+                              <p className="truncate text-[13px] font-semibold text-slate-900 sm:text-[13.5px] dark:text-slate-100">
+                                {lectureOne.title}
+                              </p>
+                            </div>
+                            <span
+                              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full dark:hidden"
+                              style={{
+                                backgroundColor: `rgba(${subject.lightAccentRgb}, 0.16)`,
+                                color: subject.lightAccentHex,
+                              }}
+                            >
+                              <Play className="h-3.5 w-3.5 fill-current" />
+                            </span>
+                            <span
+                              className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full dark:flex"
+                              style={{
+                                backgroundColor: `rgba(${subject.accentRgb}, 0.15)`,
+                                color: subject.accentHex,
+                              }}
+                            >
+                              <Play className="h-3.5 w-3.5 fill-current" />
+                            </span>
+                          </Link>
+                        )}
                       </div>
-                      <span className="tabular-nums shrink-0 text-[11.5px] font-semibold text-slate-600 dark:text-slate-400">
-                        {watchedCount}/{subjectLectures.length} done
-                      </span>
-                    </div>
 
-                    <Link
-                      href={`/module-103/${subject.id}`}
-                      className="liquid-chip inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-slate-900 hover:scale-[1.02] sm:min-h-0 dark:text-white"
-                    >
-                      <span>Open Hub</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
+                      {/* Card Footer: Progress & Open Hub CTA */}
+                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-900/8 pt-3.5 sm:mt-6 sm:gap-4 sm:pt-4 dark:border-white/8">
+                        <div className="flex flex-1 items-center gap-2.5 sm:gap-3">
+                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
+                            <div
+                              className="h-full rounded-full transition-all duration-300"
+                              style={{
+                                width: `${progressPct}%`,
+                                backgroundColor: subject.lightAccentHex,
+                              }}
+                            />
+                          </div>
+                          <span className="tabular-nums shrink-0 text-[11px] font-semibold text-slate-600 sm:text-[11.5px] dark:text-slate-400">
+                            {watchedCount}/{subjectLectures.length} done
+                          </span>
+                        </div>
+
+                        <Link
+                          href={`/module-103/${subject.id}`}
+                          className="liquid-chip inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-slate-900 hover:scale-[1.02] sm:min-h-0 sm:px-4 dark:text-white"
+                        >
+                          <span>Open Hub</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    </LiquidCard>
                   </div>
-                </LiquidCard>
-              );
-            })}
+                );
+              })}
+            </div>
+
+            {/* Mobile Carousel Pagination Dots */}
+            <div
+              aria-label="Subject carousel pagination"
+              className="mt-1 flex items-center justify-center gap-2 md:hidden"
+            >
+              {subjects.map((subject, idx) => {
+                const isCurrent = activeSubjectSlide === idx;
+                return (
+                  <button
+                    key={subject.id}
+                    type="button"
+                    aria-label={`View ${subject.name}`}
+                    aria-current={isCurrent ? "true" : undefined}
+                    onClick={() => scrollRailTo(subjectsRailRef.current, idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      isCurrent
+                        ? "w-6"
+                        : "w-1.5 bg-slate-900/20 dark:bg-white/25"
+                    }`}
+                    style={
+                      isCurrent
+                        ? { backgroundColor: subject.accentHex }
+                        : undefined
+                    }
+                  />
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -487,82 +587,128 @@ export function HomeView({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {featuredLectures.map((lecture) => {
-              const subject = subjectMap[lecture.subjectId];
-              return (
-                <article key={lecture.id}>
-                  <LiquidCard
-                    accentRgb={subject.accentRgb}
-                    accentRim
-                    className="group flex h-full flex-col justify-between overflow-hidden rounded-[28px] p-4 hover:-translate-y-1 sm:p-5"
+          {/* Mobile: Apple App Store-style horizontal snap carousel | Desktop (md+): 2-col grid */}
+          <div className="-mx-4 sm:-mx-6 md:mx-0">
+            <div
+              ref={lecturesRailRef}
+              onScroll={() =>
+                syncRailIndex(
+                  lecturesRailRef.current,
+                  lecturesRafRef,
+                  setActiveLectureSlide
+                )
+              }
+              className="no-scrollbar touch-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-6 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+            >
+              {featuredLectures.map((lecture) => {
+                const subject = subjectMap[lecture.subjectId];
+                return (
+                  <article
+                    key={lecture.id}
+                    className="w-[82vw] max-w-[330px] shrink-0 snap-center md:w-auto md:max-w-none"
                   >
-                    <div>
-                      <Link
-                        href={`/watch/${lecture.id}`}
-                        className="block"
-                      >
-                        <LectureCoverThumbnail
-                          subjectId={lecture.subjectId}
-                          lectureNumber={lecture.lectureNumber}
-                          durationLabel={lecture.durationLabel}
-                          mcqCountLabel={
-                            lecture.mcqPdf.itemCountLabel ??
-                            `${lecture.quickQuiz.length} MCQs`
-                          }
-                          thumbnailUrl={lecture.thumbnailUrl}
-                        />
-                      </Link>
+                    <LiquidCard
+                      accentRgb={subject.accentRgb}
+                      accentRim
+                      className="group flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-3.5 hover:-translate-y-1 sm:rounded-[28px] sm:p-5"
+                    >
+                      <div>
+                        <Link
+                          href={`/watch/${lecture.id}`}
+                          className="block"
+                        >
+                          <LectureCoverThumbnail
+                            subjectId={lecture.subjectId}
+                            lectureNumber={lecture.lectureNumber}
+                            durationLabel={lecture.durationLabel}
+                            mcqCountLabel={
+                              lecture.mcqPdf.itemCountLabel ??
+                              `${lecture.quickQuiz.length} MCQs`
+                            }
+                            thumbnailUrl={lecture.thumbnailUrl}
+                          />
+                        </Link>
 
-                      <div className="mt-4 px-1">
-                        <h3 className="font-serif text-[27px] leading-snug tracking-tight text-slate-950 dark:text-white">
-                          <Link
-                            href={`/watch/${lecture.id}`}
-                            className="transition-opacity hover:opacity-80"
-                          >
-                            {lecture.title}
-                          </Link>
-                        </h3>
-                        <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300/85">
-                          {lecture.subtitle}
-                        </p>
+                        <div className="mt-3.5 px-1 sm:mt-4">
+                          <h3 className="font-serif text-[23px] leading-snug tracking-tight text-slate-950 sm:text-[27px] dark:text-white">
+                            <Link
+                              href={`/watch/${lecture.id}`}
+                              className="transition-opacity hover:opacity-80"
+                            >
+                              {lecture.title}
+                            </Link>
+                          </h3>
+                          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-slate-600 sm:text-[13.5px] dark:text-slate-300/85">
+                            {lecture.subtitle}
+                          </p>
+                        </div>
                       </div>
-                    </div>
 
-                    {/* Quick Action Links */}
-                    <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-900/7 pt-4 dark:border-white/8">
-                      <Link
-                        href={`/watch/${lecture.id}`}
-                        className="crystal-cta inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold sm:min-h-0 sm:flex-none sm:py-2"
-                      >
-                        <Play className="h-3 w-3 fill-current" />
-                        <span>Watch Lecture</span>
-                      </Link>
+                      {/* Quick Action Links */}
+                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-900/7 pt-3.5 sm:mt-5 sm:flex sm:flex-wrap sm:items-center sm:pt-4 dark:border-white/8">
+                        <Link
+                          href={`/watch/${lecture.id}`}
+                          className="crystal-cta col-span-2 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold sm:col-span-1 sm:min-h-0 sm:flex-none"
+                        >
+                          <Play className="h-3 w-3 fill-current" />
+                          <span>Watch Lecture</span>
+                        </Link>
 
-                      <a
-                        href={lecture.notesPdf.lightUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="liquid-chip inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-semibold text-slate-800 hover:-translate-y-0.5 sm:min-h-0 sm:py-2 dark:text-slate-100"
-                      >
-                        <FileText className="h-3.5 w-3.5 text-sky-500" />
-                        <span>Notes PDF</span>
-                      </a>
+                        <a
+                          href={lecture.notesPdf.lightUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="liquid-chip inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-slate-800 hover:-translate-y-0.5 sm:min-h-0 sm:px-3.5 dark:text-slate-100"
+                        >
+                          <FileText className="h-3.5 w-3.5 text-sky-500" />
+                          <span>Notes PDF</span>
+                        </a>
 
-                      <a
-                        href={lecture.mcqPdf.lightUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="liquid-chip inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs font-semibold text-slate-800 hover:-translate-y-0.5 sm:min-h-0 sm:py-2 dark:text-slate-100"
-                      >
-                        <Target className="h-3.5 w-3.5 text-emerald-500" />
-                        <span>MCQ Bank</span>
-                      </a>
-                    </div>
-                  </LiquidCard>
-                </article>
-              );
-            })}
+                        <a
+                          href={lecture.mcqPdf.lightUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="liquid-chip inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-slate-800 hover:-translate-y-0.5 sm:min-h-0 sm:px-3.5 dark:text-slate-100"
+                        >
+                          <Target className="h-3.5 w-3.5 text-emerald-500" />
+                          <span>MCQ Bank</span>
+                        </a>
+                      </div>
+                    </LiquidCard>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Mobile Carousel Pagination Dots */}
+            <div
+              aria-label="Latest lectures carousel pagination"
+              className="mt-1 flex items-center justify-center gap-2 md:hidden"
+            >
+              {featuredLectures.map((lecture, idx) => {
+                const subject = subjectMap[lecture.subjectId];
+                const isCurrent = activeLectureSlide === idx;
+                return (
+                  <button
+                    key={lecture.id}
+                    type="button"
+                    aria-label={`View ${lecture.title}`}
+                    aria-current={isCurrent ? "true" : undefined}
+                    onClick={() => scrollRailTo(lecturesRailRef.current, idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      isCurrent
+                        ? "w-6"
+                        : "w-1.5 bg-slate-900/20 dark:bg-white/25"
+                    }`}
+                    style={
+                      isCurrent
+                        ? { backgroundColor: subject.accentHex }
+                        : undefined
+                    }
+                  />
+                );
+              })}
+            </div>
           </div>
         </section>
 

@@ -108,6 +108,12 @@ body {
   display: none;
 }
 
+/* Native touch momentum scrolling for mobile horizontal snap carousels */
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
 /* =====================================================================
    1A. STRONG CRYSTAL LIQUID GLASS (.liquid-pill & .liquid-nav-shell)
    Higher 3D elevation + crisp negative-spread bevels + true frosted blur

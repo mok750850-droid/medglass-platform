@@ -11,10 +11,10 @@ export function Footer() {
   return (
     <footer className="mt-24 bg-transparent px-4 pb-10 sm:px-6">
       {/* Outer footer owns the backdrop-filter; inner channel pills use zero-blur .liquid-chip */}
-      <div className="liquid-glass mx-auto max-w-6xl rounded-[30px] px-6 py-9 sm:px-9">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
+      <div className="liquid-glass mx-auto max-w-6xl rounded-[26px] px-5 py-7 sm:rounded-[30px] sm:px-9 sm:py-9">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-8 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="space-y-3 lg:col-span-5">
+          <div className="col-span-2 space-y-3 lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/5 text-slate-900 dark:bg-white/10 dark:text-white">
                 <BrandMark className="h-5 w-5" />
@@ -35,16 +35,16 @@ export function Footer() {
           </div>
 
           {/* Modules Column */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h3 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
               Modules
             </h3>
-            <ul className="mt-3 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-2.5 text-[13px] sm:text-sm">
               {MODULES.map((mod) => (
                 <li key={mod.id}>
                   <Link
                     href="/module-103/physiology"
-                    className="tabular-nums inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                    className="tabular-nums inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-slate-950 sm:gap-2 dark:text-slate-300 dark:hover:text-white"
                   >
                     <span>{mod.label}</span>
                     {mod.status === "active" ? (
@@ -63,23 +63,25 @@ export function Footer() {
           </div>
 
           {/* 4 Subjects Column */}
-          <div className="lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <h3 className="tabular-nums text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
               Module 103 Subjects
             </h3>
-            <ul className="mt-3 space-y-2.5 text-sm">
+            <ul className="mt-3 space-y-2.5 text-[13px] sm:text-sm">
               {SUBJECT_LIST.map((subject) => (
                 <li key={subject.id}>
                   <Link
                     href={`/module-103/${subject.id}`}
-                    className="inline-flex items-center gap-2 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+                    className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-slate-600 transition-colors hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                   >
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: subject.accentHex }}
-                    />
-                    <span>{subject.name}</span>
-                    <span className="tabular-nums text-[11.5px] font-medium text-slate-400">
+                    <span className="inline-flex items-center gap-1.5 sm:gap-2">
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: subject.accentHex }}
+                      />
+                      <span>{subject.name}</span>
+                    </span>
+                    <span className="tabular-nums hidden text-[11.5px] font-medium text-slate-400 sm:inline">
                       ({subject.mcqPoolCount} MCQs)
                     </span>
                   </Link>
@@ -89,11 +91,11 @@ export function Footer() {
           </div>
 
           {/* Channels Column */}
-          <div className="lg:col-span-2">
+          <div className="col-span-2 lg:col-span-2">
             <h3 className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
               Channels
             </h3>
-            <div className="mt-3 flex flex-col gap-2">
+            <div className="mt-3 grid grid-cols-2 gap-2 lg:flex lg:flex-col">
               <a
                 href={SITE_CONFIG.channels.youtubeUrl}
                 target="_blank"
