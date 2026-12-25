@@ -497,6 +497,11 @@ export function SubjectHubView({
                         {/* Full Subject-Colored Translucent Apple Liquid Glass "Start Watching" Pill */}
                         <Link
                           href={`/watch/${lecture.id}`}
+                          style={
+                            {
+                              "--subj-watch-rgb": subject.accentRgb,
+                            } as React.CSSProperties
+                          }
                           className={`subject-watch-capsule subject-liquid-cta-${subject.id} group/cta inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-semibold tracking-tight text-white lg:w-auto`}
                         >
                           <Play className="h-3.5 w-3.5 shrink-0 fill-current text-white transition-transform duration-200 group-hover/cta:scale-110" />
