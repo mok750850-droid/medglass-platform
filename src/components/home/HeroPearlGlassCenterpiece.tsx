@@ -117,100 +117,100 @@ function bakeSingleFrameStudioEnv(
   };
 
   if (dark) {
-    // Sleek Smoked Obsidian Crystal Studio Rig
+    // Sleek Smoked Obsidian Crystal Dark-Field Studio Rig (high contrast: dark void + crisp light strips)
     addPanel(
       new THREE.BoxGeometry(30, 30, 30),
-      new THREE.Color(0x050a16),
+      new THREE.Color(0x030610),
       [0, 0, 0],
       false,
       true
     );
-    // Overhead silver-white Apple softbox
+    // Crisp overhead silver-white Apple softbox
     addPanel(
-      new THREE.PlaneGeometry(16, 10),
+      new THREE.PlaneGeometry(11, 6.5),
       new THREE.Color(2.4, 2.55, 2.85),
-      [0, 11.4, 2.0]
+      [0, 12.0, 2.4]
     );
-    // Crisp front-right specular strip
+    // Razor-sharp front-right vertical specular strip
     addPanel(
-      new THREE.PlaneGeometry(2.8, 13.5),
-      new THREE.Color(3.1, 3.2, 3.45),
-      [8.2, 3.6, 7.2]
-    );
-    // Crisp front-left specular strip
-    addPanel(
-      new THREE.PlaneGeometry(2.2, 10.5),
-      new THREE.Color(2.4, 2.55, 2.85),
-      [-8.0, 5.0, 5.4]
-    );
-    // Luminous sapphire side fill
-    addPanel(
-      new THREE.PlaneGeometry(8.2, 10.8),
-      new THREE.Color(0x60a5fa).multiplyScalar(1.45),
-      [-10.0, 0.8, 3.2]
-    );
-    // Luminous violet back-right rim card
-    addPanel(
-      new THREE.PlaneGeometry(8.2, 10.4),
-      new THREE.Color(0xa78bfa).multiplyScalar(1.35),
-      [9.2, -0.8, -5.6]
-    );
-    // Deep cobalt lower studio bounce
-    addPanel(
-      new THREE.PlaneGeometry(15, 13),
-      new THREE.Color(0.24, 0.38, 0.68),
-      [0, -11.2, 2.6]
-    );
-  } else {
-    // Luminous Frosted Pearl Crystal Studio Rig
-    addPanel(
-      new THREE.BoxGeometry(30, 30, 30),
-      new THREE.Color(0xcbd8eb),
-      [0, 0, 0],
-      false,
-      true
-    );
-    // Wide overhead Apple-studio softbox for crystal crown sheen
-    addPanel(
-      new THREE.PlaneGeometry(18, 12),
-      new THREE.Color(2.25, 2.35, 2.55),
-      [0, 11.4, 2.2]
-    );
-    // Crisp front-right vertical specular strip
-    addPanel(
-      new THREE.PlaneGeometry(3.2, 13.5),
-      new THREE.Color(2.9, 3.05, 3.25),
-      [8.2, 3.8, 7.0]
+      new THREE.PlaneGeometry(2.1, 11.5),
+      new THREE.Color(3.2, 3.35, 3.65),
+      [8.8, 3.6, 7.2]
     );
     // Secondary front-left specular strip
     addPanel(
-      new THREE.PlaneGeometry(2.6, 11.0),
-      new THREE.Color(2.35, 2.48, 2.72),
-      [-8.0, 4.8, 5.6]
+      new THREE.PlaneGeometry(1.7, 9.0),
+      new THREE.Color(2.2, 2.35, 2.7),
+      [-8.6, 4.8, 5.4]
     );
-    // Cool sky-ice studio bounce on left
+    // Restrained sapphire side accent card
     addPanel(
-      new THREE.PlaneGeometry(9.0, 10.5),
-      new THREE.Color(0xbae6fd).multiplyScalar(1.22),
-      [-10.2, 0.8, 2.8]
+      new THREE.PlaneGeometry(5.5, 8.5),
+      new THREE.Color(0x60a5fa).multiplyScalar(0.95),
+      [-10.5, 0.8, 3.2]
     );
-    // Pearlescent lavender bounce on back-right
+    // Restrained violet back-right rim card
     addPanel(
-      new THREE.PlaneGeometry(9.0, 10.5),
-      new THREE.Color(0xddd6fe).multiplyScalar(1.16),
-      [9.4, -0.6, -5.2]
+      new THREE.PlaneGeometry(5.5, 8.0),
+      new THREE.Color(0xa78bfa).multiplyScalar(0.9),
+      [9.8, -0.8, -5.6]
     );
-    // Cool-slate horizon contrast band for razor-sharp glass refraction inside sulci
+    // Subtle deep cobalt lower bounce
     addPanel(
-      new THREE.PlaneGeometry(15.0, 4.2),
-      new THREE.Color(0x647896),
+      new THREE.PlaneGeometry(12, 10),
+      new THREE.Color(0.08, 0.15, 0.34),
+      [0, -11.5, 2.6]
+    );
+  } else {
+    // Luminous Frosted Pearl Crystal Studio Rig (balanced mid-silver cyclorama + crisp bright strips + slate contrast band)
+    addPanel(
+      new THREE.BoxGeometry(30, 30, 30),
+      new THREE.Color(0xaec0d8),
+      [0, 0, 0],
+      false,
+      true
+    );
+    // Overhead Apple-studio softbox for glassy crown sheen
+    addPanel(
+      new THREE.PlaneGeometry(14, 9),
+      new THREE.Color(1.95, 2.02, 2.15),
+      [0, 11.6, 2.2]
+    );
+    // Crisp front-right vertical specular strip
+    addPanel(
+      new THREE.PlaneGeometry(2.6, 12.0),
+      new THREE.Color(2.6, 2.7, 2.88),
+      [8.4, 3.8, 7.0]
+    );
+    // Secondary front-left specular strip
+    addPanel(
+      new THREE.PlaneGeometry(2.1, 10.0),
+      new THREE.Color(2.05, 2.15, 2.35),
+      [-8.2, 4.8, 5.6]
+    );
+    // Soft cool-sky studio bounce on left
+    addPanel(
+      new THREE.PlaneGeometry(7.5, 9.5),
+      new THREE.Color(0x93c5fd).multiplyScalar(0.92),
+      [-10.4, 0.8, 2.8]
+    );
+    // Soft pearlescent lavender bounce on back-right
+    addPanel(
+      new THREE.PlaneGeometry(7.5, 9.5),
+      new THREE.Color(0xc4b5fd).multiplyScalar(0.88),
+      [9.6, -0.6, -5.2]
+    );
+    // Cool-slate horizon contrast band so curved pearl gyri show sculpted glass depth
+    addPanel(
+      new THREE.PlaneGeometry(16.0, 5.2),
+      new THREE.Color(0x475a78),
       [0, -1.6, -10.8]
     );
-    // Luminous silver-white lower bounce card
+    // Soft silver-pearl lower bounce card
     addPanel(
-      new THREE.PlaneGeometry(16, 14),
-      new THREE.Color(1.25, 1.36, 1.52),
-      [0, -11.2, 2.6]
+      new THREE.PlaneGeometry(14, 12),
+      new THREE.Color(0.75, 0.84, 0.96),
+      [0, -11.4, 2.6]
     );
   }
 
@@ -295,7 +295,7 @@ function createSinglePassLiquidGlassMaterial(
     varying vec3 vWorldNormal;
     varying vec3 vWorldPos;
 
-    // Fast transcendental-free fiber sharpening (replaces expensive pow(x, 48) SFU stalls on mobile GPUs)
+    // Fast transcendental-free fiber sharpening (crisp delicate strands on mobile & desktop, zero pow() SFU stalls)
     vec2 fastFiberPair(float sA, float sB) {
       float rA = max(1.0 - abs(sA), 0.0);
       float rB = max(1.0 - abs(sB), 0.0);
@@ -304,16 +304,16 @@ function createSinglePassLiquidGlassMaterial(
       float a4 = a2 * a2;
       float a8 = a4 * a4;
       float a16 = a8 * a8;
-      float a48 = a16 * a16 * a16;
+      float a32 = a16 * a16;
 
       float b2 = rB * rB;
       float b4 = b2 * b2;
       float b8 = b4 * b4;
       float b16 = b8 * b8;
-      float b48 = b16 * b16 * b16 * b4;
+      float b36 = b16 * b16 * b4;
 
-      float core = max(a48, b48 * 0.84);
-      float halo = max(a16, b16 * b2 * 0.78);
+      float core = max(a32, b36 * 0.86);
+      float halo = max(a8 * a4, b16 * 0.80);
       return vec2(core, halo);
     }
 
@@ -340,9 +340,10 @@ function createSinglePassLiquidGlassMaterial(
       vec3 localN = normalize(vLocalNormal);
 
       float NdotV = max(dot(N, V), 0.0);
-      float fresnel = pow(1.0 - NdotV, 2.85);
-      float fresnelSharp = pow(1.0 - NdotV, 4.4);
-      float fresnelSoft = pow(1.0 - NdotV, 1.55);
+      float oneMinusNdotV = max(1.0 - NdotV, 0.0001);
+      float fresnel = pow(oneMinusNdotV, 2.85);
+      float fresnelSharp = pow(oneMinusNdotV, 4.4);
+      float fresnelSoft = pow(oneMinusNdotV, 1.55);
 
       // Sculpted sulcus & gyrus curvature cues (keeps cortical folds razor-sharp)
       vec3 radDir = normalize(vLocalPos + vec3(0.0001));
@@ -372,13 +373,15 @@ function createSinglePassLiquidGlassMaterial(
 
       float NdotL1 = max(dot(N, L1), 0.0);
       float NdotL2 = max(dot(N, L2), 0.0);
-      float wrapSubsurface = pow(clamp(dot(N, L1) * 0.5 + 0.5, 0.0, 1.0), 1.45) * 0.65
-                           + pow(clamp(dot(N, L3) * 0.5 + 0.5, 0.0, 1.0), 2.0) * 0.45;
+      float NdotH1 = max(dot(N, H1), 0.0001);
+      float NdotH2 = max(dot(N, H2), 0.0001);
+      float wrapSubsurface = pow(max(dot(N, L1) * 0.5 + 0.5, 0.0001), 1.45) * 0.65
+                           + pow(max(dot(N, L3) * 0.5 + 0.5, 0.0001), 2.0) * 0.45;
 
-      float specTight1 = pow(max(dot(N, H1), 0.0), 132.0);
-      float specSatin1 = pow(max(dot(N, H1), 0.0), 20.0);
-      float specTight2 = pow(max(dot(N, H2), 0.0), 88.0);
-      float specSatin2 = pow(max(dot(N, H2), 0.0), 16.0);
+      float specTight1 = pow(NdotH1, 132.0);
+      float specSatin1 = pow(NdotH1, 20.0);
+      float specTight2 = pow(NdotH2, 88.0);
+      float specSatin2 = pow(NdotH2, 16.0);
 
       // Thin-film crystal spectral iridescence along Fresnel rims & sulcus lips (linear-space)
       float filmPhase = fract(0.5 + 0.5 * sin(dot(vLocalPos, vec3(2.0, 2.5, 1.7)) + fresnel * 2.6));
@@ -390,64 +393,62 @@ function createSinglePassLiquidGlassMaterial(
       prismColor = mix(prismColor, uTintColor, uTintStrength * 0.76);
 
       // ==================== LIGHT MODE: LUMINOUS FROSTED PEARL CRYSTAL ====================
-      vec3 lightPearlBase = mix(vec3(0.84, 0.90, 0.985), vec3(0.20, 0.28, 0.44), sulcusMask * 0.74);
-      vec3 lightSubsurface = mix(vec3(0.72, 0.82, 0.95), vec3(1.0, 1.0, 1.0), crownMask) * wrapSubsurface;
-      vec3 lightRefractTint = envRefract * mix(vec3(0.68, 0.78, 0.92), vec3(0.95, 0.98, 1.0), crownMask);
+      // Calibrated linear radiance so crowns stay glossy pearl, sulci hold sculpted cool-slate depth,
+      // and specular softboxes + prismatic Fresnel rims pop cleanly without blowing out to flat white.
+      vec3 lightPearlBase = mix(vec3(0.68, 0.74, 0.84), vec3(0.16, 0.23, 0.36), sulcusMask * 0.82);
+      vec3 lightSubsurface = mix(vec3(0.54, 0.64, 0.78), vec3(0.92, 0.96, 1.0), crownMask) * wrapSubsurface;
+      vec3 lightRefractTint = envRefract * mix(vec3(0.50, 0.60, 0.76), vec3(0.86, 0.91, 0.98), crownMask);
 
-      vec3 lightGlass = lightPearlBase * (0.36 + 0.44 * envAmbient + 0.34 * NdotL1 + 0.14 * NdotL2);
+      vec3 lightGlass = lightPearlBase * (0.28 + 0.36 * envAmbient + 0.32 * NdotL1 + 0.12 * NdotL2);
       // Subtle translucent internal depth + frosted satin sheen
-      lightGlass = mix(lightGlass, lightRefractTint * 0.84 + lightSubsurface * 0.36, 0.36 + 0.24 * fresnelSoft);
+      lightGlass = mix(lightGlass, lightRefractTint * 0.62 + lightSubsurface * 0.30, 0.30 + 0.18 * fresnelSoft);
       // Studio frosted & crisp clearcoat specular reflections
-      lightGlass += envFrosted * (0.28 + 0.30 * crownMask) * (0.32 + 0.68 * fresnelSoft);
-      lightGlass += envClearcoat * (0.14 + 0.62 * fresnel) * (0.45 + 0.55 * crownMask);
-      lightGlass += vec3(0.98, 0.99, 1.0) * (specTight1 * 1.25 + specTight2 * 0.62) * (0.45 + 0.55 * crownMask);
-      lightGlass += vec3(0.84, 0.92, 1.0) * (specSatin1 * 0.34 + specSatin2 * 0.20);
-      // High-contrast Fresnel crystal rim iridescence
-      float lightPrismStrength = clamp(fresnel * (0.54 + 0.26 * valleyMask + uTintStrength * 0.18), 0.0, 0.82);
-      lightGlass = mix(lightGlass, prismColor * 1.22, lightPrismStrength * 0.46);
-      lightGlass += prismColor * fresnelSharp * (0.42 + uTintStrength * 0.26);
-      lightGlass += vec3(1.0) * fresnelSharp * 0.30;
+      lightGlass += envFrosted * (0.14 + 0.16 * crownMask) * (0.24 + 0.62 * fresnelSoft);
+      lightGlass += envClearcoat * (0.10 + 0.44 * fresnel) * (0.40 + 0.60 * crownMask);
+      lightGlass += vec3(1.0, 1.0, 1.0) * (specTight1 * 1.35 + specTight2 * 0.65) * (0.45 + 0.55 * crownMask);
+      lightGlass += vec3(0.84, 0.90, 0.98) * (specSatin1 * 0.20 + specSatin2 * 0.12);
 
       // ==================== DARK MODE: SLEEK SMOKED OBSIDIAN CRYSTAL ====================
+      // Deep smoked sapphire-obsidian interior with razor-sharp studio highlights and luminous crystal rims
       float gradMix = clamp((vLocalPos.y * 0.65 + vLocalPos.x * 0.34 + vLocalPos.z * 0.20 + 1.25) / 2.5, 0.0, 1.0);
-      vec3 darkBodyGrad = mix(vec3(0.012, 0.028, 0.075), vec3(0.022, 0.048, 0.125), smoothstep(0.0, 0.55, gradMix));
-      darkBodyGrad = mix(darkBodyGrad, vec3(0.036, 0.072, 0.178), smoothstep(0.45, 1.0, gradMix));
-      darkBodyGrad = mix(darkBodyGrad, vec3(0.005, 0.012, 0.036), sulcusMask * 0.64);
+      vec3 darkBodyGrad = mix(vec3(0.010, 0.024, 0.068), vec3(0.018, 0.042, 0.115), smoothstep(0.0, 0.55, gradMix));
+      darkBodyGrad = mix(darkBodyGrad, vec3(0.030, 0.064, 0.165), smoothstep(0.45, 1.0, gradMix));
+      darkBodyGrad = mix(darkBodyGrad, vec3(0.004, 0.010, 0.030), sulcusMask * 0.72);
 
-      vec3 darkRefractTint = envRefract * vec3(0.14, 0.26, 0.56) * (0.45 + 0.55 * crownMask);
-      vec3 darkSubsurface = vec3(0.07, 0.16, 0.42) * wrapSubsurface * (0.45 + 0.55 * fresnelSoft);
+      vec3 darkRefractTint = envRefract * vec3(0.09, 0.19, 0.46) * (0.40 + 0.60 * crownMask);
+      vec3 darkSubsurface = vec3(0.04, 0.11, 0.32) * wrapSubsurface * (0.40 + 0.60 * fresnelSoft);
 
-      vec3 darkGlass = darkBodyGrad * (0.50 + 0.58 * envAmbient + 0.45 * NdotL1 + 0.20 * NdotL2);
-      // Smoked translucent obsidian depth + soft subsurface glow
-      darkGlass += darkRefractTint * (0.34 + 0.36 * fresnelSoft) + darkSubsurface * 0.52;
-      // Sleek studio specular reflections (obsidian mirror sheen)
-      darkGlass += envFrosted * (0.24 + 0.26 * crownMask) * (0.28 + 0.72 * fresnelSoft);
-      darkGlass += envClearcoat * (0.18 + 0.74 * fresnel) * (0.40 + 0.60 * crownMask);
-      darkGlass += vec3(0.92, 0.96, 1.0) * (specTight1 * 1.48 + specTight2 * 0.80) * (0.45 + 0.55 * crownMask);
-      darkGlass += vec3(0.32, 0.56, 0.98) * (specSatin1 * 0.30 + specSatin2 * 0.22);
+      vec3 darkGlass = darkBodyGrad * (0.42 + 0.38 * envAmbient + 0.42 * NdotL1 + 0.16 * NdotL2);
+      // Smoked translucent obsidian depth + subtle internal glow
+      darkGlass += darkRefractTint * (0.22 + 0.24 * fresnelSoft) + darkSubsurface * 0.34;
+      // Sleek studio specular reflections (high-contrast obsidian mirror sheen)
+      darkGlass += envFrosted * (0.10 + 0.12 * crownMask) * (0.20 + 0.60 * fresnelSoft);
+      darkGlass += envClearcoat * (0.12 + 0.48 * fresnel) * (0.35 + 0.65 * crownMask);
+      darkGlass += vec3(0.92, 0.96, 1.0) * (specTight1 * 1.55 + specTight2 * 0.82) * (0.45 + 0.55 * crownMask);
+      darkGlass += vec3(0.24, 0.46, 0.92) * (specSatin1 * 0.20 + specSatin2 * 0.14);
 
       // Dark Mode Fresnel sapphire-to-violet rim glow + gentle ambient neural shimmer (linear-space)
       float rimBlend = clamp((vLocalPos.y + 1.1) / 2.2, 0.0, 1.0);
       vec3 darkRimTone = mix(vec3(0.391, 0.262, 0.956), vec3(0.117, 0.376, 0.956), rimBlend);
-      darkRimTone = mix(darkRimTone, prismColor, 0.26);
+      darkRimTone = mix(darkRimTone, prismColor, 0.22);
       darkRimTone = mix(darkRimTone, uTintColor, uTintStrength * 0.82);
 
       float sweepA = dot(vLocalPos, vec3(0.52, 0.36, 0.77)) * 2.1 - uTime * 0.68;
       float sA = 0.5 + 0.5 * sin(sweepA);
       float sA2 = sA * sA;
       float sA4 = sA2 * sA2;
-      float pulseA = sA4 * sA4 * sA4;
+      float shimmerPulseA = sA4 * sA4 * sA4;
 
       float sweepB = dot(vLocalPos, vec3(-0.64, 0.56, 0.50)) * 2.4 - uTime * 0.52 + 2.4;
       float sB = 0.5 + 0.5 * sin(sweepB);
       float sB2 = sB * sB;
       float sB4 = sB2 * sB2;
-      float pulseB = sB4 * sB4 * sB4 * sB4;
+      float shimmerPulseB = sB4 * sB4 * sB4 * sB4;
 
       vec3 activePulseA = mix(vec3(0.292, 0.558, 0.982), uTintColor, uTintStrength * 0.55);
-      vec3 darkShimmer = (activePulseA * pulseA * 0.68 + vec3(0.552, 0.462, 0.982) * pulseB * 0.48) * 0.28;
-      vec3 darkRimGlow = darkRimTone * fresnel * (0.78 + uTintStrength * 0.36)
-                       + mix(darkRimTone, vec3(1.0), 0.40) * fresnelSharp * 0.45;
+      vec3 darkShimmer = (activePulseA * shimmerPulseA * 0.56 + vec3(0.552, 0.462, 0.982) * shimmerPulseB * 0.42) * 0.24;
+      vec3 darkRimGlow = darkRimTone * fresnel * (0.58 + uTintStrength * 0.34)
+                       + mix(darkRimTone, vec3(1.0), 0.32) * fresnelSharp * 0.34;
 
       darkGlass += darkShimmer + darkRimGlow;
 
@@ -456,8 +457,8 @@ function createSinglePassLiquidGlassMaterial(
       float w1 = warp.x;
       float w2 = warp.y;
 
-      float veinFreq = mix(5.45, 4.50, uIsDark);
-      float veinSecFreq = mix(5.05, 4.20, uIsDark);
+      float veinFreq = mix(5.35, 4.45, uIsDark);
+      float veinSecFreq = mix(4.95, 4.15, uIsDark);
 
       // Physiology Violet (#8B5CF6)
       vec2 veinP = fastFiberPair(
@@ -481,34 +482,34 @@ function createSinglePassLiquidGlassMaterial(
       );
 
       // Gentle traveling synaptic pulses along each discipline's pathways
-      float pulseP = 0.70 + 0.30 * sin(dot(vLocalPos, vec3(2.15, 1.35, 2.10)) - uTime * 1.02);
-      float pulseA = 0.70 + 0.30 * sin(dot(vLocalPos, vec3(-1.95, 1.50, 2.10)) - uTime * 0.90 + 1.58);
-      float pulseB = 0.70 + 0.30 * sin(dot(vLocalPos, vec3(1.70, -1.95, 1.90)) - uTime * 0.96 + 3.18);
-      float pulseH = 0.70 + 0.30 * sin(dot(vLocalPos, vec3(-2.00, -1.30, -2.05)) - uTime * 1.08 + 4.78);
+      float veinPulseP = 0.74 + 0.26 * sin(dot(vLocalPos, vec3(2.15, 1.35, 2.10)) - uTime * 1.02);
+      float veinPulseA = 0.74 + 0.26 * sin(dot(vLocalPos, vec3(-1.95, 1.50, 2.10)) - uTime * 0.90 + 1.58);
+      float veinPulseB = 0.74 + 0.26 * sin(dot(vLocalPos, vec3(1.70, -1.95, 1.90)) - uTime * 0.96 + 3.18);
+      float veinPulseH = 0.74 + 0.26 * sin(dot(vLocalPos, vec3(-2.00, -1.30, -2.05)) - uTime * 1.08 + 4.78);
 
       // Spatial gating in Dark Mode keeps pathways refined & balanced across lobes
-      float gateP = mix(1.0, 0.42 + 0.58 * smoothstep(0.14, 0.78, 0.5 + 0.5 * sin(vLocalPos.z * 2.1 - vLocalPos.x * 1.4 + w2)), uIsDark);
-      float gateA = mix(1.0, 0.42 + 0.58 * smoothstep(0.14, 0.78, 0.5 + 0.5 * sin(vLocalPos.x * 2.2 + vLocalPos.y * 1.5 - w1)), uIsDark);
-      float gateB = mix(1.0, 0.45 + 0.55 * smoothstep(0.12, 0.76, 0.5 + 0.5 * sin(vLocalPos.y * 2.0 + vLocalPos.z * 1.7 + w1 * 0.8)), uIsDark);
-      float gateH = mix(1.0, 0.42 + 0.58 * smoothstep(0.14, 0.78, 0.5 + 0.5 * sin(-vLocalPos.x * 1.9 + vLocalPos.z * 1.8 - w2 * 0.9)), uIsDark);
+      float gateP = mix(1.0, 0.44 + 0.56 * smoothstep(0.14, 0.78, 0.5 + 0.5 * sin(vLocalPos.z * 2.1 - vLocalPos.x * 1.4 + w2)), uIsDark);
+      float gateA = mix(1.0, 0.44 + 0.56 * smoothstep(0.14, 0.78, 0.5 + 0.5 * sin(vLocalPos.x * 2.2 + vLocalPos.y * 1.5 - w1)), uIsDark);
+      float gateB = mix(1.0, 0.46 + 0.54 * smoothstep(0.12, 0.76, 0.5 + 0.5 * sin(vLocalPos.y * 2.0 + vLocalPos.z * 1.7 + w1 * 0.8)), uIsDark);
+      float gateH = mix(1.0, 0.44 + 0.56 * smoothstep(0.14, 0.78, 0.5 + 0.5 * sin(-vLocalPos.x * 1.9 + vLocalPos.z * 1.8 - w2 * 0.9)), uIsDark);
 
-      float regionFocus = mix(smoothstep(1.38, -0.35, vLocalPos.y) * 0.40 + 0.60, 1.0, uIsDark);
-      float foldFocus = (mix(0.30, 0.25, uIsDark) + mix(0.70, 0.75, uIsDark) * sulcusMask) * regionFocus;
+      float regionFocus = mix(smoothstep(1.38, -0.35, vLocalPos.y) * 0.36 + 0.64, 1.0, uIsDark);
+      float foldFocus = (mix(0.38, 0.34, uIsDark) + mix(0.62, 0.66, uIsDark) * sulcusMask) * regionFocus;
 
-      float coreP = veinP.x * gateP * pulseP * foldFocus;
-      float coreA = veinA.x * gateA * pulseA * foldFocus;
-      float coreB = veinB.x * gateB * pulseB * foldFocus;
-      float coreH = veinH.x * gateH * pulseH * foldFocus;
+      float coreP = veinP.x * gateP * veinPulseP * foldFocus;
+      float coreA = veinA.x * gateA * veinPulseA * foldFocus;
+      float coreB = veinB.x * gateB * veinPulseB * foldFocus;
+      float coreH = veinH.x * gateH * veinPulseH * foldFocus;
 
-      float haloP = veinP.y * gateP * pulseP * foldFocus;
-      float haloA = veinA.y * gateA * pulseA * foldFocus;
-      float haloB = veinB.y * gateB * pulseB * foldFocus;
-      float haloH = veinH.y * gateH * pulseH * foldFocus;
+      float haloP = veinP.y * gateP * veinPulseP * foldFocus;
+      float haloA = veinA.y * gateA * veinPulseA * foldFocus;
+      float haloB = veinB.y * gateB * veinPulseB * foldFocus;
+      float haloH = veinH.y * gateH * veinPulseH * foldFocus;
 
-      float maskP = clamp(coreP * 0.96 + haloP * 0.17, 0.0, 0.95);
-      float maskA = clamp(coreA * 0.96 + haloA * 0.16, 0.0, 0.94);
-      float maskB = clamp(coreB * 0.92 + haloB * 0.16, 0.0, 0.90);
-      float maskH = clamp(coreH * 0.96 + haloH * 0.17, 0.0, 0.95);
+      float maskP = clamp(coreP * 1.05 + haloP * 0.22, 0.0, 0.96);
+      float maskA = clamp(coreA * 1.05 + haloA * 0.22, 0.0, 0.96);
+      float maskB = clamp(coreB * 0.98 + haloB * 0.20, 0.0, 0.92);
+      float maskH = clamp(coreH * 1.05 + haloH * 0.22, 0.0, 0.96);
 
       // Dominant-fiber weighting keeps crossing veins jewel-crisp with zero muddy mixing
       vec4 wVec = vec4(maskP, maskA, maskB, maskH);
@@ -516,28 +517,21 @@ function createSinglePassLiquidGlassMaterial(
       float wSum = wSharp.x + wSharp.y + wSharp.z + wSharp.w + 0.0001;
       float biocDom = wSharp.z / wSum;
 
-      // Linear-space calibrated 4-subject colors for Light Mode (jewel pearl) & Dark Mode (luminous neon crystal)
-      vec3 colPhys = mix(vec3(0.280, 0.115, 0.920), vec3(0.360, 0.155, 1.150), uIsDark); // Physiology #8B5CF6
-      vec3 colAnat = mix(vec3(0.860, 0.065, 0.068), vec3(1.120, 0.085, 0.098), uIsDark); // Anatomy    #EF4444
-      vec3 colBioc = mix(vec3(0.008, 0.365, 0.168), vec3(0.018, 0.820, 0.365), uIsDark); // Biochem    #10B981
-      vec3 colHist = mix(vec3(0.012, 0.385, 0.830), vec3(0.028, 0.580, 1.120), uIsDark); // Histology  #0EA5E9
+      // Dark Mode: vivid linear luminous neon veins under ACESFilmic
+      vec3 dColPhys = vec3(0.420, 0.165, 1.380); // Physiology #8B5CF6
+      vec3 dColAnat = vec3(1.380, 0.095, 0.115); // Anatomy    #EF4444
+      vec3 dColBioc = vec3(0.020, 1.050, 0.480); // Biochem    #10B981
+      vec3 dColHist = vec3(0.032, 0.720, 1.380); // Histology  #0EA5E9
+      vec3 darkVeinColor = (dColPhys * wSharp.x + dColAnat * wSharp.y + dColBioc * wSharp.z + dColHist * wSharp.w) / wSum;
+      darkVeinColor = mix(darkVeinColor, uTintColor, uTintStrength * 0.26);
 
-      vec3 veinColor = (colPhys * wSharp.x + colAnat * wSharp.y + colBioc * wSharp.z + colHist * wSharp.w) / wSum;
-      veinColor = mix(veinColor, uTintColor, uTintStrength * 0.28);
-
-      float maxMask = clamp(max(max(maskP, maskA), max(maskB, maskH)) * 1.04, 0.0, 0.98);
+      float maxMask = clamp(max(max(maskP, maskA), max(maskB, maskH)) * 1.08, 0.0, 0.98);
       float maxCore = max(max(coreP, coreA), max(coreB, coreH));
       float maxHalo = max(max(haloP, haloA), max(haloB, haloH));
 
-      // Blend veins cleanly onto Light Mode pearl glass & add luminous glow onto Dark Mode obsidian glass
-      float lightVeinOpacity = mix(0.84, 0.76, biocDom);
-      float lightVeinGlow = mix(0.40, 0.20, biocDom);
-      lightGlass = mix(lightGlass, veinColor * 1.18, maxMask * lightVeinOpacity);
-      lightGlass += veinColor * maxCore * lightVeinGlow;
+      darkGlass += darkVeinColor * (maxCore * 1.85 + maxHalo * 0.34);
 
-      darkGlass += veinColor * (maxCore * 1.48 + maxHalo * 0.22);
-
-      // Combine Light & Dark calibrated outputs seamlessly
+      // Combine Light & Dark glass body before ACESFilmic tone mapping
       vec3 finalLinear = mix(lightGlass, darkGlass, uIsDark);
 
       // ==================== TACTILE ACTION POTENTIAL CLICK RIPPLE ====================
@@ -556,11 +550,39 @@ function createSinglePassLiquidGlassMaterial(
       }
 
       // Exposure -> ACES Filmic -> sRGB output encoding
-      float exposure = mix(1.08, 1.18, uIsDark);
-      vec3 mapped = acesFilmic(finalLinear * exposure);
-      vec3 srgb = pow(mapped, vec3(1.0 / 2.2));
+      float exposure = mix(1.04, 1.14, uIsDark);
+      vec3 mapped = acesFilmic(max(finalLinear * exposure, vec3(0.0)));
+      vec3 srgb = pow(max(mapped, vec3(0.00001)), vec3(1.0 / 2.2));
 
-      gl_FragColor = vec4(srgb, 1.0);
+      // Light Mode Post-Tonemap Jewel Filaments + Prismatic Crystal Rim Refraction
+      // (Matches brain-poster-light.webp exact jewel clarity without ACES highlight desaturation)
+      if (uIsDark < 0.5) {
+        vec3 lColPhys = vec3(0.545, 0.361, 0.965); // Physiology #8B5CF6
+        vec3 lColAnat = vec3(0.937, 0.267, 0.267); // Anatomy    #EF4444
+        vec3 lColBioc = vec3(0.032, 0.635, 0.435); // Biochem    #059669 / #10B981
+        vec3 lColHist = vec3(0.055, 0.647, 0.914); // Histology  #0EA5E9
+        vec3 lightVeinSrgb = (lColPhys * wSharp.x + lColAnat * wSharp.y + lColBioc * wSharp.z + lColHist * wSharp.w) / wSum;
+        lightVeinSrgb = mix(lightVeinSrgb, pow(max(uTintColor, vec3(0.00001)), vec3(1.0 / 2.2)), uTintStrength * 0.30);
+
+        float veinOpacity = mix(0.84, 0.76, biocDom);
+        float veinGlow = mix(0.28, 0.14, biocDom);
+        srgb = mix(srgb, lightVeinSrgb, maxMask * veinOpacity);
+        srgb += lightVeinSrgb * maxCore * veinGlow;
+
+        // Crisp cyan / violet / rose Fresnel crystal iridescence hugging rims & sulci
+        vec3 rimCyan = vec3(0.220, 0.741, 0.973);
+        vec3 rimViolet = vec3(0.655, 0.545, 0.980);
+        vec3 rimRose = vec3(0.957, 0.447, 0.714);
+        vec3 lightPrism = mix(rimCyan, rimViolet, smoothstep(0.0, 0.54, filmPhase));
+        lightPrism = mix(lightPrism, rimRose, smoothstep(0.46, 1.0, filmPhase));
+        lightPrism = mix(lightPrism, pow(max(uTintColor, vec3(0.00001)), vec3(1.0 / 2.2)), uTintStrength * 0.74);
+
+        float lightPrismStrength = clamp(fresnel * (0.58 + 0.28 * valleyMask + uTintStrength * 0.18), 0.0, 0.84);
+        srgb = mix(srgb, lightPrism, lightPrismStrength * 0.62);
+        srgb += lightPrism * fresnel * (0.14 + uTintStrength * 0.10);
+      }
+
+      gl_FragColor = vec4(clamp(srgb, 0.0, 1.0), 1.0);
     }
   `;
 
